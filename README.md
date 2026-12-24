@@ -1,10 +1,31 @@
 # Love • Violão
 
-[Usar online](https://love.pro.br/) · [Baixar para Windows](https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/Love-Windows-x64.exe) · [Versões e downloads](https://github.com/andersomviolao/LOVE.PRO/releases)
+[Abrir o Love](https://love.pro.br/) · [Baixar para Windows x64](https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/Love-Windows-x64.exe) · [Versões e downloads](https://github.com/andersomviolao/LOVE.PRO/releases)
 
 Monte um acorde no braço do violão ou pesquise pela cifra. Explore inversões e escalas, crie progressões e pratique com o afinador e o metrônomo.
 
-![Love no Windows](preview/love.png)
+**[Versão 1.4.6](https://github.com/andersomviolao/LOVE.PRO/releases/tag/v1.4.6) · 24/12/2026** — A primeira casa fica à direita por padrão. O botão **Progressões** abre e recolhe o editor. Os quatro botões para explorar o acorde ganharam ícones, mais contraste e uma área de toque maior.
+
+[Primeiros passos](#primeiros-passos) · [Progressões](#progressões) · [Como a análise funciona](#como-a-análise-funciona) · [Compilar e testar](#compilar-e-testar) · [Fontes e licenças](#fontes-e-licenças)
+
+![Love com C7M no braço, primeira casa à direita e três inversões abaixo da progressão](preview/love.png)
+
+## Primeiros passos
+
+1. **Monte um acorde.** Toque em uma casa para prender a corda. Toque na mesma casa para abafá-la. Ao lado do nome da corda, o × indica uma corda abafada e o círculo claro indica uma corda solta. Toque no × ou no círculo cinza para soltar a corda.
+2. **Ouça um exemplo.** Em **Configurações → Como usar**, escolha **Carregar exemplo C7M**. Clique em **Ouvir acorde** para ouvir Dó maior com sétima maior. Compare as inversões pelos botões de reprodução. Use **Limpar** para recomeçar.
+3. **Guarde a posição.** Se houver mais de uma interpretação, clique na cifra para escolher. O coração salva a posição e a afinação nos favoritos. O histórico registra acordes com pelo menos duas notas distintas após uma breve pausa.
+
+### Orientação e afinação
+
+Ao reabrir o Love, o braço começa vazio, com todas as cordas abafadas, e as cifras voltam à notação brasileira. A afinação e a orientação do braço ficam salvas. Em **Configurações**, duas opções independentes vêm marcadas no primeiro acesso.
+
+| Opção | Marcada | Desmarcada |
+| --- | --- | --- |
+| **6ª corda no topo** | 6ª corda em cima, Mi grave na afinação padrão | 1ª corda em cima, Mi agudo na afinação padrão |
+| **Braço da direita para a esquerda** | Casa 1 à direita, **←** sobe meio tom | Casa 1 à esquerda, **→** sobe meio tom |
+
+Use **Casas** para mudar a região visível até a casa 24. Se uma nota ficar fora da tela, toque no número ao lado do nome da corda para voltar a ela. Em **Afinação padrão**, escolha outra afinação ou defina as seis alturas.
 
 ## Instalar no celular
 
@@ -15,30 +36,21 @@ Abra o [Love](https://love.pro.br/) ou leia o [QR Code](Love-celular.png). O bot
 
 Abra pelo ícone com internet. Em **Configurações**, aguarde a mensagem **Disponível offline neste dispositivo**. O afinador pede permissão para usar o microfone.
 
-Favoritos, progressões e preferências ficam armazenados localmente. Ao mudar de navegador, endereço ou dispositivo, você terá uma biblioteca separada. Limpar os dados do site pode apagar a biblioteca. Se o sistema remover o cache, abra o app com internet novamente.
+Favoritos, histórico, progressão e preferências ficam armazenados localmente. Cada navegador, domínio e dispositivo tem sua própria biblioteca. Para acessar os mesmos dados, use sempre [love.pro.br](https://love.pro.br/) no mesmo navegador e dispositivo.
 
-## Windows com Rust e Tauri 2
+**Para atualizar o Love**, feche todas as abas e janelas do aplicativo e abra-o novamente com internet. Evite limpar os dados do site, pois isso pode apagar sua biblioteca.
 
-[Baixe o executável portátil](https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/Love-Windows-x64.exe) e abra com dois cliques. A versão para Windows x64 requer WebView2 e funciona offline. O executável não possui assinatura digital. Você pode conferir seu SHA-256 no arquivo de verificação da mesma versão.
+## Windows
+
+[Baixe o executável portátil](https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/Love-Windows-x64.exe) e abra com dois cliques. A versão para Windows x64 requer WebView2 e funciona offline. O executável não possui assinatura digital. Para conferir o download mais recente, compare o SHA-256 do arquivo com o valor em [SHA256SUMS.txt](https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/SHA256SUMS.txt).
 
 A biblioteca desta versão fica em `%APPDATA%\br.app.acordes.violao\biblioteca.json`. Ela guarda os favoritos, o histórico, a progressão e os ajustes locais. Feche o programa antes de copiar esse arquivo para fazer um backup.
-
-## Primeiros passos
-
-1. O Love abre com a notação brasileira e todas as cordas abafadas, mesmo que você tenha montado um acorde ou escolhido a notação internacional na sessão anterior. Por padrão, a 6ª corda (Mi grave na afinação padrão) fica no topo e as casas são numeradas da direita para a esquerda.
-2. Para experimentar **C7M**, Dó maior com sétima maior, abra **Configurações → Como usar → Carregar exemplo C7M**. Clique em **Ouvir acorde** ou em um botão de reprodução nas inversões. Use **Limpar** para recomeçar.
-3. Clique em uma casa para selecionar uma nota. Clique na mesma casa para abafar. Ao lado do nome da corda, o × indica uma corda abafada e o círculo claro indica uma corda solta. Ao prender uma nota, o círculo fica menor e cinza. Clique nesse controle para soltar a corda.
-4. Use o menu **Casas** para mudar a região do braço até a casa 24. Um número ao lado do nome da corda indica uma nota fora da área visível. Clique nele para voltar àquela casa.
-5. Clique na cifra para escolher outra interpretação. Use o coração para guardar a posição e a afinação. O histórico registra acordes de pelo menos duas notas distintas após uma pausa.
-6. Em **Configurações**, desmarque **Braço da direita para a esquerda** para colocar a primeira casa à esquerda. Para colocar a 1ª corda no topo, desmarque **6ª corda no topo**. O Love salva as duas escolhas de forma independente no dispositivo. Ali também é possível ajustar a grafia, o volume e a reprodução. Use **Afinação padrão** para selecionar outra afinação ou definir seis alturas personalizadas.
-
-Para reproduzir o desenho de referência, comece em **Limpar** e marque a segunda casa das quatro cordas centrais. Na afinação padrão, a sequência da sexta para a primeira corda é **× 2 2 2 2 ×**. As notas são Si, Mi, Lá e Dó sustenido. A leitura sugerida é **B9sus4**, também exibida como **B7(4/9)** em *Configurações → Cifras → Brasileira*. A quarta substitui a terça e não há quinta nessa posição. A sétima é Lá.
 
 ## Buscar uma cifra e explorar o acorde
 
 Em **Buscar cifra**, digite por exemplo `C7M(9)`, `Dm7`, `G7(b9)`, `Bm7(b5)` ou `C/E` e pressione Enter. A busca aceita também símbolos internacionais como `Cmaj9`. Uma nona adicionada pode ser escrita como `C(9)` ou `Cadd9`. A cifra `C9` inclui a sétima menor.
 
-Depois de montar ou buscar um acorde, use os quatro botões abaixo de **Progressão**. O contorno rosa indica a opção selecionada.
+Ao montar um acorde no braço pela primeira vez, o Love mostra **Inversões**. A busca por cifra abre **Montagens**. Use os quatro botões abaixo de **Progressão** para mudar de vista. O contorno rosa indica a opção selecionada.
 
 - **Inversões** muda o baixo para a terça, quinta ou sétima.
 - **Montagens** mostra posições para as mesmas notas e o mesmo baixo, ordenadas pela facilidade estimada. O filtro de região considera a primeira casa pressionada. As posições são estimativas e a pestana é identificada pelo modelo de digitação. Uma quinta justa pode ser omitida se um acorde extenso não couber inteiro no braço.
@@ -53,19 +65,27 @@ Monte um acorde no braço. Na faixa **Progressão**, logo abaixo da cifra, cliqu
 
 Clique em **Progressões** no topo para abrir o editor. O botão fica rosa enquanto o editor está aberto. Clique nele novamente para recolher. Também é possível usar **Editar** e **Recolher** na própria seção ou a seta ao lado de **Tocar** no celular.
 
-No celular, toque em **Digitar cifras** para inserir uma ou várias cifras (por exemplo, `Dm7 G7 C7M`). O toque curto em um cartão abre **Acorde**. As outras opções do painel são **Ritmo**, **Sugestões** e **Escalas**.
+No computador, digite uma ou várias cifras no editor e pressione Enter. No celular, toque primeiro em **Digitar cifras**. Com a sequência vazia, você também pode escolher um dos exemplos, como `Dm7 G7 C7M`. Um toque curto em um cartão abre **Acorde**. As outras opções do painel móvel são **Ritmo**, **Sugestões** e **Escalas**.
 
 Para mudar a ordem, segure o cartão até ele se destacar, arraste até a posição desejada e solte. A duração, a afinação e a posição de cada acorde acompanham a mudança. Para cancelar, solte longe da sequência. Use a seta curva da progressão para desfazer. Também é possível mover o acorde selecionado pelas setas de edição. Durante a reprodução, pare primeiro para editar.
 
-Para recuperar uma posição, selecione seu cartão e clique em **No braço**. Também é possível ajustar a duração, trocar a cifra, mover, duplicar ou remover o acorde. **1 compasso** segue o compasso escolhido. Também é possível fixar o número de tempos. Cada clique corresponde à figura do denominador. As sugestões de próximos acordes acrescentam uma posição ao fim da sequência. Os substitutos trocam apenas a posição selecionada e preservam sua duração. Essas sugestões são possibilidades harmônicas, não garantem compatibilidade com uma melodia específica.
+Selecione um cartão para editar o acorde.
 
-Use **Tocar** para ouvir a sequência com batida, arpejo ou acorde sustentado. O metrônomo da progressão acompanha a sequência. Alterar os controles de transporte reinicia a reprodução. **Loop** repete a progressão. Ao tocar, o braço mostra a escala de improvisação. Também é possível estudá-la em silêncio com **Mostrar no braço**. As notas do acorde atual ganham um contorno turquesa e você pode tocar nas casas sem parar o acompanhamento. Ao parar, você recupera o desenho que estava montando.
+- **No braço** recupera a posição e a afinação salvas. Você também pode trocar a cifra, mover, duplicar ou remover o acorde.
+- **Duração** aceita um compasso ou um valor fixo de 1 a 16 tempos. Com **1 compasso**, a duração acompanha as mudanças de compasso.
+- **Sugestões** permite acrescentar um acorde ao fim da sequência ou substituir o selecionado mantendo a duração. Ouça a mudança junto com a melodia para avaliar o resultado.
+
+Use **Tocar** para ouvir a sequência com batida, arpejo ou acorde sustentado. Ative **Metrônomo** para ouvir a marcação e **Loop** para repetir a sequência.
+
+### Improvisar sobre a progressão
+
+Durante a reprodução, o braço mostra a escala de improvisação. O contorno rosa destaca as notas do acorde atual. Toque nas casas para improvisar sem parar o acompanhamento. Ao parar, você recupera o desenho que estava montando. Para estudar em silêncio, escolha **Mostrar no braço**.
 
 Em **Toda a sequência**, o programa compara a união das notas com as escalas disponíveis. Se não houver escala comum além da cromática, ativa **Acompanhar cada acorde**, que atualiza o mapa durante a reprodução. Você também pode escolher esse modo manualmente.
 
 ## Transposição, arpejos e escalas
 
-Use **←** e **→** acima do braço ou no teclado para transpor meio tom na direção da seta. Com a primeira casa à direita, **←** sobe meio tom e **→** desce. Com a primeira casa à esquerda, o sentido se inverte. As cordas soltas também são transpostas. Ao ultrapassar o limite de uma corda, o programa procura outra posição com as mesmas alturas. Quando isso é impossível, pode oferecer uma alternativa em outra oitava. Você decide se deseja usá-la.
+Use **←** e **→** acima do braço ou no teclado para transpor meio tom na direção da seta. A seta que aponta para as casas de número maior sobe meio tom. A outra desce. As cordas soltas também são transpostas. Ao ultrapassar o limite de uma corda, o programa procura outra posição com as mesmas alturas. Se necessário, pode oferecer uma alternativa em outra oitava.
 
 Com um acorde montado, clique em **Arpejo** ao lado de **Ouvir acorde**. O braço mostra as notas do acorde em todas as oitavas visíveis. Em **Escalas**, escolha a tônica e uma das 20 escalas. A seleção inicial usa a tônica do acorde atual, se houver.
 
@@ -80,6 +100,8 @@ Toque uma corda por vez. O afinador é cromático, com referência Lá4 = 440 Hz
 **Metrônomo** fica acima do braço. Use o interruptor para ligar e desligar. Digite de 20 a 300 BPM ou ajuste pelo − e +. Escolha o compasso na lista. O primeiro clique é mais forte. Em 6/8, 9/8 e 12/8, há um acento secundário a cada grupo de três colcheias. O BPM conta os cliques, um por figura do denominador. O andamento e o compasso ficam salvos, mas os dois recursos de áudio começam desligados.
 
 ## Como a análise funciona
+
+Na afinação padrão, marque a segunda casa das quatro cordas centrais e abafe as duas externas. Da sexta para a primeira corda, a posição é **× 2 2 2 2 ×**. As notas são Si, Mi, Lá e Dó sustenido. O Love mostra **B7(4/9)** na notação brasileira e **B9sus4** na internacional. A quarta substitui a terça e a quinta está ausente.
 
 Com **duas notas distintas**, o Love sugere a mais grave como fundamental, mesmo que uma delas se repita em outras oitavas. Clique na cifra para escolher a outra interpretação. A indicação dos graus abaixo da cifra continua mostrando o intervalo de cada nota.
 
@@ -98,7 +120,9 @@ Na busca ou ao digitar uma progressão, escreva a indicação na mesma linha, po
 
 O programa calcula a altura de cada corda ativa e usa a nota mais grave como baixo. Agrupa notas repetidas em oitavas diferentes e avalia cada nota presente como possível tônica. A classificação pondera a estrutura do acorde, as extensões, os graus ausentes e a posição do baixo. Sem o contexto da música, algumas formações admitem mais de uma cifra. Por exemplo, Dó, Mi, Sol e Lá podem ser C6 ou Am7/C.
 
-As inversões preservam as classes de altura selecionadas. Cada cartão procura uma posição com o baixo indicado, até quatro dedos e até cinco casas consecutivas, considerando a possibilidade de pestana. A busca não avalia o alcance individual da mão. Graus ausentes ficam indisponíveis. Nos diagramas, as seis cordas vão da sexta à primeira, da esquerda para a direita. O baixo aparece em turquesa. Clique no cartão para aplicar a posição ou use seu botão de reprodução para ouvir sem alterar o braço.
+As inversões preservam as classes de altura selecionadas. Cada cartão procura uma posição com o baixo indicado, até quatro dedos e até cinco casas consecutivas, considerando a possibilidade de pestana. A busca não avalia o alcance individual da mão. Graus ausentes ficam indisponíveis.
+
+Nos diagramas verticais, as cordas vão da sexta à primeira, da esquerda para a direita, independentemente da orientação escolhida para o braço. O baixo aparece em dourado. Clique no cartão para aplicar a posição ou use seu botão de reprodução para ouvir sem alterar o braço.
 
 ## Estrutura do projeto
 
@@ -134,14 +158,26 @@ Use `node tests/pwa.cjs --pages` para testar sob `/LOVE.PRO/`. O teste `node tes
 
 ## Créditos
 
-O processamento das notas acontece no dispositivo. O aplicativo usa 12 amostras de [Nylon Guitar Single Notes, de j_e_f_f_g](https://freesound.org/people/j_e_f_f_g/packs/20356/), disponibilizadas sob [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Os sons 361573, 361574, 361576, 361577, 361579, 361580, 361581, 361582, 361584, 361585, 361586 e 361588 foram convertidos para mono, normalizados e compactados em Vorbis. Cada nota usa a amostra mais próxima, com ajuste de altura. Há síntese local de reserva caso o navegador não decodifique Vorbis.
+As licenças abaixo se aplicam às fontes e às gravações indicadas. Elas não definem a licença do código do Love.
 
-O desenho original da escala usa como referências o [violão clássico Stella MR](https://www.kohno-guitar.org/so-kimishima-model-stella-mr.html) e as [cordas de nylon D’Addario EJ45](https://www.daddario.com/products/ej45-pro-arte-nylon-classical-guitar-strings-normal-tension).
+### Fontes e licenças
 
-**Tipografia.** Usar Outfit 750 no nome Love ao lado do símbolo, Onest nas áreas de maior peso visual (títulos, cifras e controles em destaque) e Figtree no corpo, nas descrições e nos controles comuns. As três famílias são locais e usam a SIL Open Font License. Os créditos e as licenças acompanham a distribuição em `web/assets/OFL.txt`.
+O Love inclui três fontes variáveis em formato WOFF2. Elas são carregadas localmente e ficam disponíveis offline. As três famílias usam a [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/).
 
-## Novidades da versão 1.4.6 · 24/12/2026
+| Família e projeto | Uso no Love | Direitos autorais | Arquivo local |
+| --- | --- | --- | --- |
+| [Outfit](https://github.com/Outfitio/Outfit-Fonts) | Nome Love ao lado do símbolo, peso 750 | © 2021 The Outfit Project Authors | [outfit.woff2](web/assets/outfit.woff2) |
+| [Onest](https://github.com/simpals/onest) | Títulos, cifras, notas no braço e controles em destaque | © 2021 The Onest Project Authors | [onest.woff2](web/assets/onest.woff2) |
+| [Figtree](https://github.com/erikdkennedy/figtree) | Textos, descrições e controles comuns | © 2022 The Figtree Project Authors | [figtree.woff2](web/assets/figtree.woff2) |
 
-O braço agora começa com a primeira casa à direita e a sexta corda no topo. As duas opções podem ser ajustadas separadamente em **Configurações**. As setas de transposição acompanham a direção do braço.
+Os avisos de direitos autorais e os textos integrais das licenças estão em [web/assets/OFL.txt](web/assets/OFL.txt). A exportação web inclui [a mesma cópia em docs/assets/OFL.txt](docs/assets/OFL.txt), também disponível [no site do Love](https://love.pro.br/assets/OFL.txt).
 
-Clique novamente em **Progressões** para recolher o editor. Os botões **Inversões**, **Montagens**, **Substitutos** e **Escalas compatíveis** ganharam ícones, mais contraste e uma área de toque maior.
+### Amostras de violão
+
+O timbre de nylon usa 12 gravações de [Nylon Guitar Single Notes, de j_e_f_f_g](https://freesound.org/people/j_e_f_f_g/packs/20356/), disponibilizadas sob [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Cada nota usa a amostra mais próxima, com ajuste de altura. Se a decodificação falhar, o Love pode sintetizar a nota localmente.
+
+Os sons 361573, 361574, 361576, 361577, 361579, 361580, 361581, 361582, 361584, 361585, 361586 e 361588 foram convertidos para mono e normalizados. O aplicativo para Windows usa Vorbis e a versão web usa MP3.
+
+### Referências visuais
+
+O desenho do braço tem como referências o [violão clássico Stella MR](https://www.kohno-guitar.org/so-kimishima-model-stella-mr.html) e as [cordas de nylon D’Addario EJ45](https://www.daddario.com/products/ej45-pro-arte-nylon-classical-guitar-strings-normal-tension).
