@@ -29,7 +29,7 @@ A biblioteca desta versão fica em `%APPDATA%\br.app.acordes.violao\biblioteca.j
 2. Para experimentar **C7M**, Dó maior com sétima maior, abra **Configurações → Como usar → Carregar exemplo C7M**. Clique em **Ouvir acorde** ou em um botão de reprodução nas inversões. Use **Limpar** para recomeçar.
 3. Clique em uma casa para selecionar uma nota. Clique na mesma casa para abafar. À esquerda, o × indica uma corda abafada e o círculo claro indica uma corda solta. Ao prender uma nota, o círculo fica menor e cinza. Clique nesse controle para soltar a corda.
 4. Use o menu **Casas** para mudar a região do braço até a casa 24. Um número à esquerda indica uma nota fora da área visível. Clique nele para voltar àquela casa.
-5. Clique na cifra para escolher outra interpretação. Use o coração para guardar a posição e a afinação. O histórico registra acordes de pelo menos três notas distintas após uma pausa.
+5. Clique na cifra para escolher outra interpretação. Use o coração para guardar a posição e a afinação. O histórico registra acordes de pelo menos duas notas distintas após uma pausa.
 6. Em **Configurações**, escolha a grafia, o volume, a reprodução simultânea, a batida ou o arpejo. Também é possível inverter a ordem das cordas. Use **Afinação padrão** para selecionar outra afinação ou definir seis alturas personalizadas.
 
 Para reproduzir o desenho de referência, comece em **Limpar** e marque a segunda casa das quatro cordas centrais. Na afinação padrão, a sequência da sexta para a primeira corda é **× 2 2 2 2 ×**. As notas são Si, Mi, Lá e Dó sustenido. A leitura sugerida é **B9sus4**, também exibida como **B7(4/9)** em *Configurações → Cifras → Brasileira*. A quarta substitui a terça e não há quinta nessa posição. A sétima é Lá.
@@ -77,7 +77,20 @@ Toque uma corda por vez. O afinador é cromático, com referência Lá4 = 440 Hz
 
 ## Como a análise funciona
 
-Quando há duas notas distintas, mesmo repetidas em outras oitavas, o Love mostra o nome do intervalo. Por exemplo, **3 × × 0 2 3** na afinação padrão mostra **Quinta diminuta**, de Sol a Ré bemol. A quinta justa mantém a cifra de duas notas, como **G5** para Sol e Ré.
+Com **duas notas distintas**, o Love sugere a mais grave como fundamental, mesmo que uma delas se repita em outras oitavas. Clique na cifra para escolher a outra interpretação. A indicação dos graus abaixo da cifra continua mostrando o intervalo de cada nota.
+
+Experimente **3 × × 0 2 3** na afinação padrão, da sexta para a primeira corda. Soam Sol, Sol, Ré bemol e Sol. Ré bemol é a quinta diminuta de Sol. Como não há Si nem Si bemol, a montagem não define se o acorde é maior ou menor. O Love mostra **G(♭5) <sup>(sem 3ª)</sup>** e a descrição *Sol com quinta diminuta, sem terça*.
+
+Em **Configurações → Cifras**, a opção **Brasileira** usa *sem* e a **Internacional** usa *omit*. A escolha vale para o resultado, o histórico, os favoritos e a progressão. As descrições continuam em português.
+
+| Posição | Brasileira | Internacional |
+| --- | --- | --- |
+| 3 × × 0 2 3 | G(♭5) <sup>(sem 3ª)</sup> | G(♭5) <sup>(omit3)</sup> |
+| 3 × × 0 0 3 | G <sup>(sem 5ª)</sup> | G <sup>(omit5)</sup> |
+| × 3 2 3 1 0 | C7 <sup>(sem 5ª)</sup> | C7 <sup>(omit5)</sup> |
+| 3 × 0 0 × × | G5 | G5 |
+
+Na busca ou ao digitar uma progressão, escreva a indicação na mesma linha, por exemplo `G(b5) (sem 3ª)` ou `G(b5) (omit3)`. O Love aplica o sobrescrito. A quinta justa em **G5** já pressupõe a ausência da terça. Em cifras com extensões, como **B7(4/9)**, a ausência da quinta pode aparecer apenas na descrição.
 
 O programa calcula a altura de cada corda ativa e usa a nota mais grave como baixo. Agrupa notas repetidas em oitavas diferentes e avalia cada nota presente como possível tônica. A classificação pondera a estrutura do acorde, as extensões, os graus ausentes e a posição do baixo. Sem o contexto da música, algumas formações admitem mais de uma cifra. Por exemplo, Dó, Mi, Sol e Lá podem ser C6 ou Am7/C.
 

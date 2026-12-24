@@ -7,6 +7,12 @@ use std::{collections::HashMap, sync::OnceLock};
 
 fn normalize(s: &str) -> String {
     let s = s
+        .replace([' ', 'ª'], "")
+        .replace('♯', "#")
+        .replace('♭', "b")
+        .replace("sem", "omit")
+        .replace("no3", "omit3")
+        .replace("no5", "omit5")
         .replace("maj", "M")
         .replace("Maj", "M")
         .replace("MAJ", "M")

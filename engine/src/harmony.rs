@@ -81,8 +81,6 @@ pub struct Chord {
     #[serde(rename = "symbolBR")]
     pub symbol_br: String,
     pub symbol: String,
-    #[serde(skip_serializing_if = "std::ops::Not::not")]
-    pub interval: bool,
 }
 fn join(words: &[&str]) -> String {
     if words.len() < 2 {
@@ -239,7 +237,7 @@ pub fn hypothesis(pcs: &[i32], bass: i32, root: i32, style: &str) -> Chord {
                 suffix += &number.to_string();
             }
         }
-    } else if has(9) && (major || minor) {
+    } else if has(9) && (major || minor || ints.len() == 2) {
         roles.insert(9, "6M");
         suffix.push('6');
         cost += 0.8;
@@ -278,12 +276,6 @@ pub fn hypothesis(pcs: &[i32], bass: i32, root: i32, style: &str) -> Chord {
         suffix += adds[0];
     } else if !adds.is_empty() {
         suffix += &format!("({})", adds.join(","));
-    }
-    if omit.contains(&"terça") {
-        suffix += "(no3)";
-    }
-    if omit.contains(&"quinta") && seventh == 0 {
-        suffix += "(no5)";
     }
     if ints.len() == 1 {
         quality = "· nota isolada";
@@ -351,8 +343,21 @@ pub fn hypothesis(pcs: &[i32], bass: i32, root: i32, style: &str) -> Chord {
     } else {
         String::new()
     };
-    let base = format!("{name}{suffix}");
-    let base_br = format!("{name}{}", brazil(&suffix));
+    let mut base = format!("{name}{suffix}");
+    let mut base_br = format!("{name}{}", brazil(&suffix));
+    // A quinta pode ficar implícita nas extensões, como B7(4/9).
+    let no_third = omit.contains(&"terça");
+    let no_fifth = omit.contains(&"quinta") && (seventh == 0 || ints.len() <= 3);
+    if no_third || no_fifth {
+        base = base.replace("b5", "♭5").replace("#5", "♯5");
+        base_br = base_br.replace("b5", "♭5").replace("#5", "♯5");
+        for (missing, degree) in [(no_third, 3), (no_fifth, 5)] {
+            if missing {
+                base += &format!(" (omit{degree})");
+                base_br += &format!(" (sem {degree}ª)");
+            }
+        }
+    }
     Chord {
         root,
         bass,
@@ -363,7 +368,6 @@ pub fn hypothesis(pcs: &[i32], bass: i32, root: i32, style: &str) -> Chord {
         symbol_br: format!("{base_br}{slash}"),
         base,
         base_br,
-        interval: false,
     }
 }
 const BASIC: [&str; 12] = [
@@ -377,26 +381,6 @@ pub fn analyze(pitches: &[i32], style: &str) -> Vec<Chord> {
     let mut pcs = pitches.iter().copied().map(pc).collect::<Vec<_>>();
     pcs.sort_unstable();
     pcs.dedup();
-    if pcs.len() == 2 {
-        let n = if pcs[0] == bass { pcs[1] } else { pcs[0] };
-        let diff = pc(n - bass);
-        if diff != 7 {
-            let base = note(bass, style);
-            let other = Tone::new(n, BASIC[diff as usize], base);
-            let title = format!("Intervalo de {} a {}", full(base), full(&other.name));
-            let symbol = format!("{} e {}", base, other.name);
-            return vec![Chord {
-                root: bass,
-                bass,
-                tones: vec![Tone::new(bass, "T", base), other],
-                title,
-                base: symbol.clone(),
-                symbol,
-                interval: true,
-                ..Chord::default()
-            }];
-        }
-    }
     let mut candidates = pcs
         .iter()
         .map(|r| hypothesis(&pcs, bass, *r, style))
@@ -406,6 +390,11 @@ pub fn analyze(pitches: &[i32], style: &str) -> Vec<Chord> {
             .total_cmp(&b.cost)
             .then(pc(a.root - bass).cmp(&pc(b.root - bass)))
     });
+    // Em uma díade, a nota mais grave é a referência inicial. Uma inversão
+    // escolhida pelo músico ainda pode usar a outra fundamental.
+    if pcs.len() == 2 && candidates[0].root != bass {
+        candidates.swap(0, 1);
+    }
     candidates
 }
 pub fn scale(root: i32, kind: &str, style: &str) -> Vec<Tone> {

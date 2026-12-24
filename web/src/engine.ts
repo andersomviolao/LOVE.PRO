@@ -2,7 +2,7 @@
 // separado para evitar converter as leituras do microfone em texto.
 type Frets = number[];
 type Tone = {pc:number;label:string;degree:number;description:string;name:string};
-type Chord = {root:number;bass:number;tones:Tone[];symbol:string;symbolBR:string;base:string;baseBR:string;title:string;alias?:string;interval?:boolean};
+type Chord = {root:number;bass:number;tones:Tone[];symbol:string;symbolBR:string;base:string;baseBR:string;title:string;alias?:string};
 type Shape = {root:number|null;frets:Frets;tuning:Frets;style?:string;beats?:number};
 type Formula = {root:number;bass:number;pcs:number[];style:string};
 type Position = {frets:Frets;score:number;start:number;barre:boolean};

@@ -9,6 +9,17 @@ function chord(name){
   assert.ok(s,name);
   return H.analyze(H.pitches(s.frets,tuning),s.style).find(x=>x.root===s.root);
 }
+test("Cifras com omissões voltam às mesmas notas na busca",()=>{
+  for(let root=0;root<12;root++)for(let d=1;d<12;d++){
+    const [c]=H.analyze([root,root+d]);
+    for(const symbol of [c.symbol,c.symbolBR]){
+      assert.deepEqual(T.parse(symbol).pcs,[root,(root+d)%12],symbol);
+    }
+  }
+  for(const s of ["G(b5)(no3)","G(♭5) (sem 3ª)","G(b5)(omit3)"]){
+    assert.equal(chord(s).symbolBR,"G(♭5) (sem 3ª)");
+  }
+});
 test("Busca por cifragem brasileira e internacional",()=>{
   const cases={
     "":[0,4,7],m:[0,3,7],"7":[0,4,7,10],"m7":[0,3,7,10],"7M":[0,4,7,11],

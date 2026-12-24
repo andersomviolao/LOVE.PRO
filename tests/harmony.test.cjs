@@ -6,7 +6,7 @@ function notes(s) {return H.pitches([...s].map(f=>f==="x"?-1:Number(f)),standard
 test("Posições do violão",()=>{
   for (const [s,want] of Object.entries({
     x35453:"Cmaj7", x32010:"C", x02210:"Am", "022000":"Em", xx0232:"D",
-    x2222x:"B9sus4",x02010:"Am7", x32310:"C7",x32000:"Cmaj7",320003:"G",
+    x2222x:"B9sus4",x02010:"Am7", x32310:"C7 (omit5)",x32000:"Cmaj7",320003:"G",
     xx0212:"D7", x21202:"B7", "032010":"C/E",332010:"C/G",x02200:"Asus2",
     x02230:"Asus4",x2323x:"Bm7(b5)",x3424x:"Cdim7",133211:"F",x13331:"Bb",
     "022100":"E",x24232:"Bm7",x24242:"B7", xx0233:"Dsus4",x355xx:"C5"
@@ -16,17 +16,26 @@ test("Posições do violão",()=>{
   assert.equal(H.analyze([55,52,60])[0].symbol,"C/E");
   assert.equal(H.analyze([48,52,55,59])[0].title,"Dó maior com sétima maior");
 });
-test("Duas notas distintas formam um intervalo ou uma quinta justa com cifra",()=>{
+test("Duas notas distintas usam o baixo real, mesmo com oitavas e cordas fora de ordem",()=>{
   const [tritone]=H.analyze(notes("3xx023"));
-  assert.equal(tritone.interval,true);
-  assert.equal(tritone.symbol,"G e Db");
-  assert.equal(tritone.title,"Intervalo de Sol a Ré bemol");
+  assert.equal(tritone.symbol,"G(♭5) (omit3)");
+  assert.equal(tritone.symbolBR,"G(♭5) (sem 3ª)");
+  assert.equal(tritone.title,"Sol com quinta diminuta, sem terça");
   assert.equal(tritone.tones[1].description,"quinta diminuta");
+  assert.equal(H.analyze(notes("3x00xx"))[0].symbolBR,"G5");
+  assert.equal(H.analyze([43,47,53])[0].symbolBR,"G7 (sem 5ª)");
+  assert.equal(H.analyze([43,46])[0].symbolBR,"Gm (sem 5ª)");
   for(let bass=48;bass<60;bass++) for(let distance=1;distance<12;distance++){
-    const [result]=H.analyze([bass+12,bass,bass+distance]);
-    assert.equal(result.interval??false,distance!==7);
-    const [low,high]=result.tones;
-    assert.equal(result.symbol,distance===7?low.name+"5":low.name+" e "+high.name);
+    const [result,alternative]=H.analyze([bass+12,bass,bass+distance]);
+    assert.equal(result.root,bass%12);
+    assert.equal(alternative.root,(bass+distance)%12);
+    assert.equal(result.bass,bass%12);
+    assert.equal(result.tones.length,2);
+    if(distance===7)assert.equal(result.symbol,result.tones[0].name+"5");
+    else {
+      assert.match(result.symbol,/\(omit[35]\)/);
+      assert.match(result.symbolBR,/\(sem [35]ª\)/);
+    }
   }
 });
 test("Extensões e alterações em doze tonalidades",()=>{

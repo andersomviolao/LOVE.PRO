@@ -80,6 +80,9 @@ let syncProgression = () => {
 };
 if (!Object.hasOwn(H.scales, mapType)) mapType = "Maior";
 const notesOf = (s) => H.pitches(s.frets, s.tuning);
+function symbolHTML(text) {
+  return text.replace(/\((?:sem [35]ª|omit[35])\)/g, '<sup class="omission">$&</sup>');
+}
 function identify(s) {
   const list = H.analyze(notesOf(s), prefs.style === "auto" && s.style ? s.style : prefs.style);
   for (const c of list) {
@@ -104,7 +107,7 @@ function toast(message) {
   timerToast = setTimeout(() => $("toast").classList.remove("show"), message.length > 48 ? 5200 : 2100);
 }
 function remember() {
-  if (!chord || chord.tones.length < 3) return;
+  if (!chord || chord.tones.length < 2) return;
   recent = [state, ...recent.filter((s) => keyOf(s) !== keyOf(state))].slice(0, 40);
   write("recent", recent);
 }
@@ -316,7 +319,7 @@ function inversions() {
   $("cards").replaceChildren();
   for (const [degree, word] of [[3, "terça"], [5, "quinta"], [7, "sétima"]]) {
     const target = chord?.tones.find((t) => t.degree === degree);
-    const frets = target && !chord.interval && H.findShape(chord.tones, target.pc, state.tuning);
+    const frets = target && H.findShape(chord.tones, target.pc, state.tuning);
     const card = document.createElement("article");
     card.className = "invCard";
     const caption = `<div class="caption">Baixo na ${word}</div>`;
@@ -324,12 +327,12 @@ function inversions() {
       card.classList.add("empty");
       card.innerHTML = `<div>${caption}<span>${(degree - 1) / 2}ª inversão</span></div>`;
     } else if (!frets) {
-      const msg = !chord || chord.interval || chord.tones.length < 2 ? "Selecione mais notas no braço." : !target ? "O acorde não contém " + word + "." : "Sem posição na extensão pesquisada.";
+      const msg = chord.tones.length < 2 ? "Selecione mais notas no braço." : !target ? "O acorde não contém " + word + "." : "Sem posição na extensão pesquisada.";
       card.innerHTML = `<div class="unavailable">${caption}<p>${msg}</p></div>`;
     } else {
       const name = chord.base + "/" + target.name;
       card.innerHTML = `<div>${caption}
-        <h3 class="${name.length > 9 ? "small" : ""}">${chord.base}<span>/${target.name}</span></h3>
+        <h3 class="${name.length > 9 ? "small" : ""}">${symbolHTML(chord.base)}<span>/${target.name}</span></h3>
         <button class="load" aria-label="Aplicar ${name}" title="Aplicar ${name} · ${shapeText(frets)}"></button>
         <button class="preview" title="Ouvir ${name}" aria-label="Ouvir ${name}">${icon("play", 15)}</button></div>${diagram(frets, target.pc)}`;
       card.querySelector(".load").onclick = () => {
@@ -378,7 +381,7 @@ $("scaleRoot").onchange = () => {
 function render() {
   candidates = identify(state);
   chord = candidates.find((c) => c.root === state.root) || candidates[0];
-  const returnLabel = chord?.interval ? "Voltar ao intervalo" : chord ? "Voltar ao acorde" : "Voltar";
+  const returnLabel = chord ? "Voltar ao acorde" : "Voltar";
   const scale = mapMode === "scale";
   if (scale) {
     chord = H.scale(mapRoot, mapType, prefs.style);
@@ -403,13 +406,13 @@ function render() {
   $("undo").hidden = $("clear").hidden = $("mutedKey").hidden = !!mapMode;
   $("arpeggio").hidden = !!mapMode || !chord || chord.tones.length < 2;
   $("wave").toggleAttribute("hidden", !!mapMode || !$("arpeggio").hidden);
-  if (!currentPlay) $("play").innerHTML = icon("play", 18) + (scale ? "Ouvir escala" : mapMode ? "Ouvir arpejo" : chord?.interval ? "Ouvir intervalo" : "Ouvir acorde");
+  if (!currentPlay) $("play").innerHTML = icon("play", 18) + (scale ? "Ouvir escala" : mapMode ? "Ouvir arpejo" : "Ouvir acorde");
   drawBoard();
   $("result").classList.toggle("empty", !chord);
-  const intervalName = chord?.interval && chord.tones[1].description;
-  const text = intervalName ? intervalName[0].toUpperCase() + intervalName.slice(1) : chord?.symbol || "Monte um acorde";
-  $("symbol").innerHTML = text + (!mapMode && candidates.length > 1 ? icon("down", 20) : "");
-  $("symbol").className = text.length >= 11 ? "long" : text.length >= 7 ? "medium" : "";
+  const text = chord?.symbol || "Monte um acorde";
+  $("symbol").innerHTML = "<span>" + symbolHTML(text) + "</span>" + (!mapMode && candidates.length > 1 ? icon("down", 20) : "");
+  const width = text.replace(/ \((?:sem [35]ª|omit[35])\)/g, "....").length;
+  $("symbol").className = width >= 11 ? "long" : width >= 7 ? "medium" : "";
   $("symbol").disabled = !!mapMode || candidates.length < 2;
   $("symbol").title = $("symbol").disabled ? "" : "Ver interpretações";
   $("symbol").setAttribute("aria-label", text + (!$("symbol").disabled ? " · Ver interpretações" : ""));
@@ -430,7 +433,7 @@ $("save").onclick = () => {
   favorites = saved ? favorites.filter((s) => keyOf(s) !== keyOf(state)) : [state, ...favorites];
   write("favorites", favorites);
   syncSave();
-  toast(saved ? "Removido dos favoritos" : chord.interval ? "Intervalo salvo nos favoritos" : "Acorde salvo nos favoritos");
+  toast(saved ? "Removido dos favoritos" : "Acorde salvo nos favoritos");
 };
 $("wave").innerHTML = Array.from({ length: 49 }, (_, i) => {
   const env = Math.sin(i * Math.PI / 48);
@@ -452,7 +455,7 @@ $("modal").onclick = (e) => {
 function entry(title, details, apply, remove) {
   const el = document.createElement("div");
   el.className = "entry";
-  el.innerHTML = `<button><strong>${title}</strong><small>${details}</small></button>${remove ? `<button class="icon" aria-label="Remover ${title}">${icon("x", 17)}</button>` : ""}`;
+  el.innerHTML = `<button><strong>${symbolHTML(title)}</strong><small>${symbolHTML(details)}</small></button>${remove ? `<button class="icon" aria-label="Remover ${title}">${icon("x", 17)}</button>` : ""}`;
   el.firstElementChild.onclick = () => {
     closeModal();
     apply();
@@ -466,7 +469,7 @@ $("symbol").onclick = () => {
 };
 function library(isFav) {
   const list = isFav ? favorites : recent;
-  modal(isFav ? "Favoritos" : "Histórico", list.length ? "" : isFav ? "<p>Use o coração ao lado da cifra para guardar uma posição aqui.</p>" : "<p>Os acordes com três ou mais notas aparecem aqui após uma breve pausa.</p>");
+  modal(isFav ? "Favoritos" : "Histórico", list.length ? "" : isFav ? "<p>Use o coração ao lado da cifra para guardar uma posição aqui.</p>" : "<p>Os acordes com duas ou mais notas distintas aparecem aqui após uma breve pausa.</p>");
   list.forEach((s, i) => {
     const guesses = identify(s);
     const result = guesses.find((c) => c.root === s.root) || guesses[0];
@@ -503,6 +506,7 @@ $("settings").onclick = () => {
     modal("Como usar", `<p>Clique em uma casa para prender a corda. Clique na mesma nota para abafar. Use os círculos ou × à esquerda para alternar entre corda solta e abafada.</p>
     <p>As setas transpõem todas as notas em meio tom. Use o menu Casas para mudar a área visível sem alterar o acorde. Clique em um número à esquerda para ver uma nota fora da área.</p>
     <p>Em Escalas, escolha a tônica e o tipo. Em Arpejo, veja todas as posições das notas do acorde. Toque em uma casa para ouvi-la ou use a reprodução para acompanhar a sequência. Voltar restaura a posição inicial.</p>
+    <p>Com duas notas distintas, a nota mais grave sugere a fundamental. Em G(♭5) <sup class="omission">(sem 3ª)</sup>, o Ré bemol é a quinta diminuta de Sol. Na cifra internacional, a indicação é <sup class="omission">(omit3)</sup>.</p>
     <p>Clique na cifra para mudar a interpretação. Os intervalos são relativos à tônica. M e m indicam maior e menor, J indica justo, A indica aumentado e d indica diminuto.</p>
     <p>Use a barra de espaço para ouvir, Ctrl + Z para desfazer e Esc para fechar um painel.</p>
     <p>Ative o afinador e toque uma corda por vez. A barra mostra o desvio da nota mais próxima em cents. À esquerda, aperte a corda. À direita, afrouxe. O centro verde indica afinação.</p>

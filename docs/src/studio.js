@@ -37,7 +37,7 @@
     el.className = "invCard positionCard";
     const bass = H.mod(Math.min(...notesOf(shape)));
     el.innerHTML = `<div><div class="caption">${label}</div>
-      <h3 class="${title.length > 10 ? "small" : ""}">${title}</h3>
+      <h3 class="${title.length > 10 ? "small" : ""}">${symbolHTML(title)}</h3>
       <button class="load" aria-label="Aplicar ${title}" title="${detail}"></button>
       <button class="preview" aria-label="Ouvir ${title}" title="Ouvir">${icon("play", 15)}</button>
       <small>${detail}</small></div>${diagram(shape.frets, bass, shape.tuning)}`;
@@ -185,7 +185,7 @@
     commit([...items, ...list], items.length + list.length - 1);
   }
   function addInput(text) {
-    const names = text.trim().split(/[\s|;→]+/).filter(Boolean);
+    const names = text.trim().replace(/\s*\((sem\s*[35]ª?|omit[35])\)/g, (_, mark2) => "(" + mark2.replace(/\s/g, "") + ")").split(/[\s|;→]+/).filter(Boolean);
     if (!names.length) {
       $("addSymbols").focus();
       return;
@@ -211,7 +211,7 @@
     const canAdd = !mapMode && !!chord && chord.tones.length >= 2;
     const add = $("sendChord");
     add.disabled = !canAdd;
-    add.textContent = canAdd ? "+ Adicionar " + chord.symbol : "+ Adicionar acorde";
+    add.innerHTML = canAdd ? "<span>+ Adicionar " + symbolHTML(chord.symbol) + "</span>" : "+ Adicionar acorde";
     add.title = canAdd ? "Adicionar " + chord.symbol + " à progressão com esta posição e afinação" : "Monte um acorde no braço para adicioná-lo";
     const notation = prefs.notation + "|" + prefs.style;
     if (lastNotation !== notation) {
@@ -374,7 +374,7 @@
       card.dataset.size = analyses[i].symbol.length > 7 ? "long" : analyses[i].symbol.length > 4 ? "medium" : "normal";
       card.setAttribute("aria-label", i + 1 + " de " + items.length + ", " + analyses[i].symbol + ", " + count + (count === 1 ? " tempo" : " tempos"));
       card.setAttribute("aria-pressed", String(i === selected));
-      card.innerHTML = `<small>${String(i + 1).padStart(2, "0")}</small><strong>${analyses[i].symbol}</strong><span>${count} ${count === 1 ? "tempo" : "tempos"}</span><b></b>`;
+      card.innerHTML = `<small>${String(i + 1).padStart(2, "0")}</small><strong>${symbolHTML(analyses[i].symbol)}</strong><span>${count} ${count === 1 ? "tempo" : "tempos"}</span><b></b>`;
       card.onclick = () => {
         if (playing) return;
         selected = i;
@@ -390,7 +390,7 @@
     const item = items[selected];
     $("editBar").innerHTML = `<div class="stepProperties">
       ${editButton("previewStep", icon("play", 16), "Ouvir acorde selecionado")}
-      <strong class="${analyses[selected].symbol.length > 4 ? "wide" : ""}">${analyses[selected].symbol}</strong>
+      <strong class="${analyses[selected].symbol.length > 4 ? "wide" : ""}">${symbolHTML(analyses[selected].symbol)}</strong>
       <select id="duration" aria-label="Duração do acorde"><option value="0">1 compasso</option>${Array.from({ length: 16 }, (_, i) => '<option value="' + (i + 1) + '">' + (i + 1) + (i ? " tempos" : " tempo") + "</option>").join("")}</select>
       ${editButton("moveLeft", icon("back", 16), "Mover para a esquerda", !selected)}
       ${editButton("moveRight", icon("forward", 16), "Mover para a direita", selected === items.length - 1)}</div>
@@ -415,7 +415,7 @@
     };
     $("replaceStep").onclick = () => {
       modal("Trocar cifra", '<form id="swapForm"><input id="swap" aria-label="Nova cifra" autocomplete="off" maxlength="28"><button class="primary">Aplicar</button></form><p id="swapError"></p>');
-      $("swap").value = analyses[selected].interval ? "" : analyses[selected].symbol;
+      $("swap").value = analyses[selected].symbol;
       $("swap").select();
       $("swapForm").onsubmit = (e) => {
         e.preventDefault();
@@ -438,12 +438,12 @@
     if (!items.length) return;
     function group(title, choices, next2) {
       const section = document.createElement("section");
-      section.innerHTML = `<h3>${title}</h3><div></div>`;
+      section.innerHTML = `<h3>${symbolHTML(title)}</h3><div></div>`;
       const row = section.lastElementChild;
       for (const rec of choices) {
         const el = document.createElement("button");
         el.title = next2 ? "Adicionar ao fim" : "Trocar o acorde selecionado";
-        el.innerHTML = `<strong>${next2 ? "+ " : ""}${rec.analysis.symbol}</strong><small>${rec.why}</small>`;
+        el.innerHTML = `<strong>${next2 ? "+ " : ""}${symbolHTML(rec.analysis.symbol)}</strong><small>${rec.why}</small>`;
         el.onclick = () => next2 ? push([rec.shape]) : replace(rec.shape);
         row.append(el);
       }
@@ -485,7 +485,7 @@
   function updateNow(index) {
     const name = analyses[index].symbol;
     const next = analyses[index + 1] || (config.loop && items.length > 1 ? analyses[0] : null);
-    $("nowPlaying").innerHTML = `<strong>${name}</strong>${next ? " → " + next.symbol : ""}`;
+    $("nowPlaying").innerHTML = `<strong>${symbolHTML(name)}</strong>${next ? " → " + symbolHTML(next.symbol) : ""}`;
     const current = analyses[index].tones.map((t) => t.pc);
     $("board").querySelectorAll(".cell[aria-pressed=true]").forEach((el) => {
       const pc = H.mod(state.tuning[+el.dataset.i] + Number(el.dataset.f));
