@@ -19,6 +19,25 @@ const assert=require("node:assert/strict");
    assert.equal(await page.textContent("#expandSequence span"),open?"Recolher":"Editar");
  };
  const shot=async id=>{await page.waitForTimeout(200);await page.screenshot({path:path.join(process.env.TEMP,"acordes-"+id+".png"),fullPage:true});};
+ async function checkProgressionLayout(width) {
+  const result=await page.evaluate(()=>{
+    const tempo=document.querySelector(".parameters span"),meter=document.querySelector("#seqMeter");
+    const controls=document.querySelectorAll("#studio .sub,#studio select,.transport button,#addSymbols,.parameters span");
+    const different=[...controls].filter(el=>el.offsetHeight && el.offsetHeight!==meter.offsetHeight);
+    const timeline=document.querySelector("#timeline"),head=document.querySelector("#playhead");
+    const bounds=()=>[timeline.scrollWidth,timeline.offsetHeight,document.querySelector(".transport").offsetTop];
+    // O último quadro antes da volta pode durar menos que uma atualização da tela.
+    const initial=head.style.left,start=bounds();
+    head.style.left="99.99%";
+    const end=bounds();
+    head.style.left=initial;
+    return {aligned:tempo.offsetTop===meter.offsetTop && tempo.offsetWidth<=tempo.parentElement.offsetWidth,
+      different:different.map(el=>el.id||el.className),start,end};
+  });
+  assert(result.aligned,"BPM desalinhado em "+width+" px");
+  assert.deepEqual(result.different,[],"Alturas dos controles em "+width+" px");
+  assert.deepEqual(result.end,result.start,"Deslocamento no fim do loop em "+width+" px");
+ }
  async function checkWidths(mode) {
   for(const width of [320,360,375,390,430,480,540,580,650,735,760,780,820,835,865,918,960,1024,1280,1366]){
    await page.setViewportSize({width,height:900});
@@ -32,6 +51,7 @@ const assert=require("node:assert/strict");
      return list;
    });
    if(overflow.length)issues.push([mode,width,overflow]);
+   if(mode==="studio")await checkProgressionLayout(width);
    if(width===390||width===1366)await shot(mode+width);
   }
  }
@@ -96,14 +116,26 @@ const assert=require("node:assert/strict");
  await checkWidths("studio");
  await page.fill("#seqTempo","240");await page.press("#seqTempo","Enter");
  await page.selectOption("#seqMeter","2/4");
- await click("#pulse");await click("#runLoop");await shot("running");
+ const pulse=page.locator("#pulse");
+ await pulse.hover();
+ const before=await pulse.boundingBox();
+ await page.mouse.down();
+ assert.deepEqual(await pulse.boundingBox(),before,"O botão se deslocou durante o clique");
+ await page.mouse.up();
+ const playWidth=()=>page.locator("#runLoop").evaluate(button=>button.offsetWidth);
+ const initialWidth=await playWidth();
+ await click("#runLoop");await shot("running");
+ assert.equal(await playWidth(),initialWidth);
  await page.waitForSelector(".step:nth-child(2).running");
+ const tops=await page.locator(".step strong").evaluateAll(labels=>labels.map(el=>el.getBoundingClientRect().top));
+ assert.equal(new Set(tops).size,1,"A cifra em reprodução mudou de altura");
  await page.waitForSelector(".step:nth-child(3).running");
  await page.waitForSelector(".step:nth-child(1).running");
  await page.selectOption("#scope","each");
  await click('.cell[aria-pressed="true"]');
  await page.waitForSelector(".step:nth-child(2).running");
- await click("#runLoop");await click("#duplicate");await click("#moveLeft");
+ await click("#runLoop");assert.equal(await playWidth(),initialWidth);
+ await click("#duplicate");await click("#moveLeft");
  await click("#removeStep");await page.selectOption("#duration","3");
  await click("#replaceStep");await page.fill("#swap","Am");await click("#swapForm button");
  assert.equal(await page.locator('.step[aria-pressed="true"] strong').textContent(),"Am");
