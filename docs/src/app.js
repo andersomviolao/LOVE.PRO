@@ -518,7 +518,7 @@ $("settings").onclick = () => {
   };
   $("ok").onclick = closeModal;
   $("help").onclick = () => {
-    modal("Como usar", `<p><strong>Love ${"1.5.0"}</strong> · Monte um acorde no braço ou digite uma cifra em <strong>Buscar cifra</strong>.</p>
+    modal("Como usar", `<p><strong>Love ${"1.5.1"}</strong> · Monte um acorde no braço ou digite uma cifra em <strong>Buscar cifra</strong>.</p>
     <p>Toque em uma casa para prender a corda. Toque nela de novo para abafar. Use o círculo ou o × para alternar entre solta e abafada. Cada toque em <strong>Ouvir acorde</strong> soma um novo ataque ao som anterior.</p>
     <details open><summary>Progressão de acordes</summary>
       <p>Abra <strong>Progressões</strong> e escolha 4/4. Digite <strong>Am — Gm —</strong> e pressione Enter. Cada traço é uma pausa. Arraste a borda direita de Am sobre a primeira pausa para fazê-lo durar dois tempos.</p>

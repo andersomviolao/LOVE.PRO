@@ -50,12 +50,23 @@ O script `compilar.ps1` verifica os tipos antes de compilar e interrompe a gera�
 
 | Verificação individual | Comando |
 | --- | --- |
+| Conferir a altura dos controles, o alinhamento do BPM e a virada do loop em 20 larguras | `node tests/studio.cjs` |
 | Arrastar por toque, editar durante a reprodução e verificar a largura da tela | `node tests/reorder.cjs` |
 | Grade, pausas, migração, instrumentos, inversões, temporização e loop | `node tests/timeline.cjs` |
 | Instalação e cache no caminho `/LOVE.PRO/` do GitHub Pages | `node tests/pwa.cjs --pages` |
 | Interface e cache no WebKit do Playwright | `node tests/pwa.cjs --webkit` |
 
 O teste com WebKit exige o navegador de teste instalado. No Windows, ele pode não oferecer Web Audio. Confira a reprodução, o microfone e o uso em modo avião em um aparelho físico.
+
+### Conferir o editor de progressões
+
+Na versão 1.5.1, [studio.css](web/src/studio.css) define a altura dos campos e botões do editor em `--control-height`. São 36 px em janelas acima de 625 px e 40 px nas menores. O campo **Andamento** inclui o valor e a unidade BPM na mesma caixa. Compare a borda dessa caixa com a do seletor **Compasso**.
+
+1. Com a grade vazia em **4/4**, siga o [exemplo do guia](README.md#progressões). Deixe a sequência repetir algumas vezes. Na virada, confira se os botões abaixo da grade permanecem na mesma posição.
+2. Pressione **Metrônomo** e alterne entre **Pausar** e **Retomar**. Confira o alinhamento dos botões e a altura das cifras quando o destaque verde muda de bloco.
+3. Acrescente compassos até a grade ultrapassar a largura do painel. Confira se ainda é possível deslizar a linha do tempo e editar os blocos durante a reprodução.
+
+Veja [como o cursor acompanha o relógio de áudio](AUDIO.md#virada-do-loop). Para testar as duas situações no Windows, deixe as barras de rolagem do sistema visíveis.
 
 ## Publicar o site e os downloads
 
@@ -65,7 +76,14 @@ A branch `main` alimenta o [Cloudflare Pages](https://love.pro.br/) e o [GitHub 
 2. Para uma nova versão, alinhe a numeração em `package.json`, `package-lock.json`, nos arquivos `Cargo.toml` e `Cargo.lock` de `engine/` e `src-tauri/`, e em `src-tauri/tauri.conf.json`. A ajuda do aplicativo recebe o número de `package.json` durante a compilação. Atualize o [README](README.md), as notas de versão, o [guia de áudio](AUDIO.md) e as imagens afetadas.
 3. Compile e teste as versões afetadas. Para mudanças no site, gere `docs/` pelo script e inclua a saída no mesmo commit das fontes. Confira `git status` e `git diff` antes de enviar para `origin/main`.
 4. Após o envio, compare a revisão `acordes-version` de [docs/index.html](docs/index.html) com a servida por [love.pro.br](https://love.pro.br/), [www.love.pro.br](https://www.love.pro.br/) e pelo [GitHub Pages](https://andersomviolao.github.io/LOVE.PRO/). Essa revisão identifica o conteúdo do cache e pode permanecer igual em atualizações só de documentação.
-5. Para distribuir uma nova versão, publique a tag correspondente em [GitHub Releases](https://github.com/andersomviolao/LOVE.PRO/releases). Anexe `Love-Windows-x64.exe`, `Love-Web.zip` com o conteúdo de `docs/` e `SHA256SUMS.txt`. Confira os downloads e os hashes. O botão de download do site usa o nome fixo do executável. O ZIP deve abrir diretamente em `index.html` e incluir os subdiretórios `src/` e `assets/`, o manifesto, o service worker e `.nojekyll`.
+5. Crie a tag da versão no mesmo commit de `main` que contém a exportação testada. Por exemplo, a [versão 1.5.1](https://github.com/andersomviolao/LOVE.PRO/releases/tag/v1.5.1) usa a tag `v1.5.1`.
+6. Prepare um rascunho em [GitHub Releases](https://github.com/andersomviolao/LOVE.PRO/releases) com as notas da versão e os três arquivos abaixo. Publique como versão mais recente depois de conferir os anexos. Baixe os arquivos publicados e [verifique os hashes](#verificar-os-downloads).
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| `Love-Windows-x64.exe` | Cópia de `Love.exe` gerada pela compilação testada. O site usa esse nome fixo no botão de download. |
+| `Love-Web.zip` | Conteúdo de `docs/` com `index.html` na raiz, `src/`, `assets/`, manifesto, service worker e `.nojekyll`. |
+| `SHA256SUMS.txt` | Uma linha por pacote, com o SHA-256 em minúsculas, dois espaços e o nome do arquivo. |
 
 ### Verificar os downloads
 

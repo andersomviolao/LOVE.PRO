@@ -4,9 +4,9 @@ Monte um acorde no braço ou digite a cifra para explorar posições, inversões
 
 **[Abrir o Love](https://love.pro.br/)** · [Instalar no celular](#instalar-no-celular) · [Baixar para Windows x64](https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/Love-Windows-x64.exe) · [Todas as versões](https://github.com/andersomviolao/LOVE.PRO/releases)
 
-**[Versão 1.5.0](https://github.com/andersomviolao/LOVE.PRO/releases/tag/v1.5.0) · 24/12/2026**
+**[Versão 1.5.1](https://github.com/andersomviolao/LOVE.PRO/releases/tag/v1.5.1) · 24/12/2026**
 
-Edite acordes e pausas durante a reprodução, experimente 12 batidas e 8 timbres e escolha a orientação do braço com prévia ao vivo. [Experimente o editor em quatro passos](#progressões).
+O editor de progressões agora mantém os controles no lugar quando o loop volta ao início. O campo de BPM está alinhado aos seletores e os botões mantêm o tamanho ao tocar, pausar e retomar. [Experimente o editor em quatro passos](#progressões).
 
 [Primeiros passos](#primeiros-passos) · [Buscar cifras](#buscar-uma-cifra-e-explorar-o-acorde) · [Progressões](#progressões) · [Afinador e metrônomo](#afinador-e-metrônomo) · [Análise musical](#como-a-análise-funciona) · [Desenvolvimento](DESENVOLVIMENTO.md) · [Créditos](#créditos)
 
@@ -41,13 +41,13 @@ Abra pelo ícone com internet. Em **Configurações**, aguarde a mensagem **Disp
 
 Favoritos, histórico, progressão e preferências ficam armazenados localmente. Cada navegador, domínio e dispositivo tem sua própria biblioteca. Para acessar os mesmos dados, use sempre [love.pro.br](https://love.pro.br/) no mesmo navegador e dispositivo.
 
-**Para atualizar o Love**, feche todas as abas e janelas do aplicativo e abra-o novamente com internet. Evite limpar os dados do site, pois isso pode apagar sua biblioteca.
+**Para atualizar o Love**, feche todas as abas e janelas do aplicativo e abra-o novamente com internet. Confira a versão em **Configurações → Como usar**. Evite limpar os dados do site, pois isso pode apagar sua biblioteca.
 
 ## Windows
 
 [Baixe o executável portátil](https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/Love-Windows-x64.exe) e abra com dois cliques. A versão para Windows x64 requer WebView2 e funciona offline. O executável não possui assinatura digital. Consulte a versão instalada em **Configurações → Como usar**. Para [conferir o download](DESENVOLVIMENTO.md#verificar-os-downloads), compare o SHA-256 do arquivo com o valor em [SHA256SUMS.txt](https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/SHA256SUMS.txt).
 
-A biblioteca desta versão fica em `%APPDATA%\br.app.acordes.violao\biblioteca.json`. Ela guarda os favoritos, o histórico, a progressão e os ajustes locais. Feche o programa antes de copiar esse arquivo para fazer um backup.
+Para atualizar, feche o Love e substitua o executável pelo novo. A biblioteca fica em `%APPDATA%\br.app.acordes.violao\biblioteca.json`. Ela guarda os favoritos, o histórico, a progressão e os ajustes locais. Para fazer um backup, copie esse arquivo com o programa fechado.
 
 ## Buscar uma cifra e explorar o acorde
 
@@ -69,7 +69,7 @@ Ao montar um acorde no braço pela primeira vez, o Love mostra **Inversões**. A
 
 ![Dois compassos na linha do tempo. O cursor amarelo passa por Am em verde enquanto Dm7 está selecionado em rosa.](preview/progressao.png)
 
-O cursor amarelo mostra onde a sequência está. O verde indica o bloco em execução e o contorno rosa identifica a seleção para edição. Clique na régua para escolher o ponto de partida. Com o painel recolhido, toque em uma cifra para editá-la. Expandir ou recolher mantém a reprodução na mesma posição.
+O cursor amarelo marca a posição na sequência. O bloco verde indica o que está tocando e o contorno rosa identifica a seleção para edição. Na imagem, você pode editar **Dm7** enquanto ouve **Am**. Clique na régua para escolher o ponto de partida. Com o painel recolhido, toque em uma cifra para editá-la. Expandir ou recolher mantém a reprodução na mesma posição.
 
 ### Editar a sequência
 
@@ -87,6 +87,8 @@ O cursor amarelo mostra onde a sequência está. O verde indica o bloco em execu
 
 ### Reprodução e acompanhamento
 
+Em **Andamento**, digite de 20 a 300 BPM. Para ouvir um clique junto com a progressão, ative **Metrônomo** ao lado de **Loop** ou, em telas estreitas, na linha de baixo.
+
 **Tocar** inicia a sequência. **Pausar** guarda a posição para **Retomar** e **Parar** volta ao início. **Loop** inclui as pausas e os compassos que você acrescentou. As células vazias desenhadas apenas para completar o último compasso ficam fora da repetição.
 
 A duração **1 compasso** acompanha a fórmula escolhida. Durações numéricas permanecem fixas em tempos. Em 6/8, 9/8 e 12/8, o BPM da progressão conta respectivamente dois, três e quatro tempos por compasso, cada um com três colcheias. O [metrônomo acima do braço](#afinador-e-metrônomo) conta cada colcheia separadamente.
@@ -97,11 +99,11 @@ A duração **1 compasso** acompanha a fórmula escolhida. Durações numéricas
 
 Abra **Sugestões e substituições** para acrescentar um acorde ou substituir o selecionado sem mudar sua duração. **Escalas para improvisar** permite escolher o mapa do braço.
 
-A progressão e os controles ficam salvos neste dispositivo. O Love lê as sequências antigas e grava o novo formato na próxima edição. Para voltar a usar uma versão anterior no Windows, guarde antes uma [cópia da biblioteca](#windows). Consulte os [detalhes da migração e do áudio](AUDIO.md#tempo-musical-e-armazenamento).
+A progressão e os controles ficam salvos neste dispositivo. As versões 1.5.0 e 1.5.1 usam o mesmo formato. Se você usa a 1.4.7 ou uma versão anterior e pretende voltar a ela, guarde uma [cópia da biblioteca](#windows) antes de editar. O Love converte as sequências antigas ao abri-las e grava o novo formato na próxima edição. Consulte os [detalhes da migração e do áudio](AUDIO.md#tempo-musical-e-armazenamento).
 
 ### Improvisar sobre a progressão
 
-Durante a reprodução, o braço mostra a escala de improvisação. O contorno rosa destaca as notas do acorde atual. Toque nas casas para improvisar sem parar o acompanhamento. Ao parar, você recupera o desenho que estava montando. Para estudar em silêncio, escolha **Mostrar no braço**.
+Durante a reprodução, o braço mostra a escala de improvisação. Acima dele aparecem o acorde atual e, quando houver, o próximo. Em telas de até 480 px, as cifras ocupam uma linha própria. O contorno rosa destaca as notas do acorde atual. Toque nas casas para improvisar sem parar o acompanhamento. Ao parar, você recupera o desenho que estava montando. Para estudar em silêncio, escolha **Mostrar no braço**.
 
 Em **Toda a sequência**, o programa compara a união das notas com as escalas disponíveis. Se não houver escala comum além da cromática, ativa **Acompanhar cada acorde**, que atualiza o mapa durante a reprodução. Você também pode escolher esse modo manualmente.
 

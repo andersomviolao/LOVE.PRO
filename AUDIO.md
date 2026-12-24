@@ -2,7 +2,7 @@
 
 [Guia da progressão](README.md#progressões) · [Compilação e testes](DESENVOLVIMENTO.md#compilar-e-testar) · [Ritmos](#ritmos) · [Bancos e licenças](#bancos-de-notas-isoladas)
 
-A partir da versão 1.5.0, o Love representa a progressão em uma linha do tempo. O usuário pode alterar o arranjo durante a reprodução. A seleção para edição, a posição do cursor e o acorde que soa são independentes.
+Desde a versão 1.5.0, o Love permite editar a progressão na linha do tempo durante a reprodução. A seleção para edição, a posição do cursor e o acorde que soa são independentes. A versão 1.5.1 corrige o deslocamento visual na volta do loop e mantém o mesmo relógio de áudio e o mesmo formato de armazenamento.
 
 ## Organização
 
@@ -12,6 +12,7 @@ O editor compartilha o mesmo código no Windows e na PWA. Não há dependência 
 | --- | --- |
 | [sequence.ts](web/src/sequence.ts) | Grade, migração, duração, encaixe, pausas, colisões, compassos e reordenação. |
 | [timeline.ts](web/src/timeline.ts) | Régua, células, blocos, arraste, bordas, rolagem, sequência compacta e cursor. |
+| [studio.css](web/src/studio.css) | Dimensões dos controles, limites visuais do cursor e destaque do bloco em reprodução. |
 | [studio.ts](web/src/studio.ts) | Seleção, histórico de 60 edições, persistência, transporte, sugestões e estudo. |
 | [rhythm.ts](web/src/rhythm.ts) | Configuração, instrumentos, modos, vozes do baixo e adaptação dos gestos MIDI aos acordes. |
 | [playback.ts](web/src/playback.ts) | Relógio, agendamento, pausa, busca, repetição e aplicação de edições em andamento. |
@@ -32,6 +33,12 @@ A chave `transport` guarda BPM, compasso, estilo, instrumento, modo, metrônomo 
 O motor de harmonia em Rust continua calculando notas, baixos, graus, posições e escalas. A marcação simples reutiliza o planejador Rust via WebAssembly nas duas interfaces. O planejamento dos eventos da grade e o agendamento ficam na interface compartilhada. Cada evento tem instante, duração, intensidade e alturas calculadas com a posição salva. O baixo toca uma nota por vez. O ponto de partida é o baixo real do acorde, incluindo inversões. Os arpejos selecionam notas da análise, priorizando fundamental, terça e alterações e completando em oitavas quando necessário.
 
 Os disparos usam `AudioContext.currentTime`, `AudioBufferSourceNode.start` e automação de ganho. Um temporizador de 35 ms abastece uma janela de 350 ms. O relógio segue avançando na virada do loop. A animação lê esse relógio a cada quadro. Uma edição cancela os disparos futuros do plano anterior, mantém ataques ainda válidos e recompõe o trecho restante. A pausa guarda a fração do tempo e a retomada usa o deslocamento dentro das amostras. Acordes completos recebem um ataque único e decaem naturalmente. O wah-wah usa um filtro de pico com frequência automatizada por ataque.
+
+### Virada do loop
+
+Em [playback.ts](web/src/playback.ts), o relógio de áudio avança continuamente. Com **Loop** ativo, o resto da divisão da posição pela duração da sequência determina onde desenhar o cursor. Assim, na virada, o cursor retorna ao primeiro tempo e o agendamento continua.
+
+Nos últimos pixels da grade, a ponta triangular do cursor podia ultrapassar a borda e fazer o navegador exibir uma barra de rolagem por um instante. Desde a versão 1.5.1, `#track` recorta o desenho na borda da grade. O contêiner `#timeline` continua permitindo a rolagem horizontal de sequências longas. A faixa verde do bloco em execução é desenhada sobre o bloco para manter a cifra e a duração na mesma altura.
 
 ## Ritmos
 
@@ -74,4 +81,8 @@ As 64 notas novas foram convertidas em mono, aparadas no início e no fim, limit
 
 ## Verificação
 
-[tests/timeline.cjs](tests/timeline.cjs) verifica os cliques sobrepostos, a primeira abertura, as bordas, pausas e colisões, a edição durante o transporte, a persistência, o compasso composto, as inversões e os instantes agendados em loop. [tests/reorder.cjs](tests/reorder.cjs) exercita o toque e a rolagem no site gerado. [tests/pwa.cjs](tests/pwa.cjs) desliga o servidor antes de reabrir a aplicação. Esses testes medem o comportamento do navegador e do agendamento. A latência física da saída depende do dispositivo. Consulte os [comandos de teste e os pré-requisitos](DESENVOLVIMENTO.md#compilar-e-testar).
+- [tests/timeline.cjs](tests/timeline.cjs) verifica os instantes agendados em loop, o compasso composto, as inversões, os cliques sobrepostos, a edição durante a reprodução e a persistência.
+- [tests/studio.cjs](tests/studio.cjs) posiciona o cursor em 99,99% da grade para verificar se a largura de rolagem, a altura da linha do tempo e a posição dos controles permanecem estáveis. Também compara a altura das cifras durante a reprodução.
+- [tests/reorder.cjs](tests/reorder.cjs) exercita o toque e a rolagem no site gerado. [tests/pwa.cjs](tests/pwa.cjs) desliga o servidor antes de reabrir a aplicação.
+
+Esses testes medem o comportamento do navegador e do agendamento. A latência física da saída depende do dispositivo. Consulte os [comandos de teste e os pré-requisitos](DESENVOLVIMENTO.md#compilar-e-testar).
