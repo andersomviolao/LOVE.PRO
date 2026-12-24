@@ -14,6 +14,7 @@ const safari=process.argv.includes("--webkit");
     p.on("pageerror",e=>{errors.push(e.message);console.log(e.message.slice(0,140))});
     await p.goto(url);
     await p.waitForSelector("#stepCount");
+    assert.match(await p.locator("#board .state").first().getAttribute("aria-label"),/^6ª corda/);
     const tap=sel=>p.locator(sel).first().tap();
     const check=async()=>{
       const width=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);
@@ -53,6 +54,8 @@ const safari=process.argv.includes("--webkit");
     await tap("#installAndroid summary"); await check();
     await tap("#installPanel button");
     await tap("#settings");await p.waitForSelector("#offlineStatus");
+    assert.equal(await p.isChecked("#flip"),true);
+    await tap("#flip");
     await p.waitForFunction(()=>document.querySelector("#offlineStatus").textContent.includes("Disponível offline"));
     await tap("#ok");
     await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
@@ -73,6 +76,7 @@ const safari=process.argv.includes("--webkit");
     offline.on("pageerror",e=>errors.push(e.message));
     await offline.goto(url);
     await offline.waitForSelector(".step strong");
+    assert.match(await offline.locator("#board .state").first().getAttribute("aria-label"),/^1ª corda/);
     const icons=await offline.evaluate(async()=>{
       const app=await (await fetch(document.querySelector('link[rel=manifest]').href)).json();
       const urls=[document.querySelector('.brand img').src,document.querySelector('#installTitle img').src,

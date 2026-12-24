@@ -15,7 +15,7 @@ try {
  const symbol=async want=>assert.equal(await page.textContent("#symbol"),want);
  const cell=async(i,f)=>click('[data-i="'+i+'"][data-f="'+f+'"]');
  assert.ok(await page.locator(".brand img").evaluate(img=>img.complete && img.naturalWidth>0));
- const startup=async()=>{
+ const startup=async(sixthOnTop=true)=>{
    await symbol("Monte um acorde");
    assert.equal(await page.locator(".cell[aria-pressed=true]").count(),0);
    assert.equal(await page.locator(".state .x").count(),6);
@@ -23,6 +23,8 @@ try {
    assert.equal(await page.getAttribute("#tuner","aria-pressed"),"false");
    await click("#settings");
    assert.equal(await page.inputValue("#notation"),"br");
+   assert.equal(await page.isChecked("#flip"),sixthOnTop);
+   assert.match(await page.locator("#board .state").first().getAttribute("aria-label"),sixthOnTop?/^6ª corda/:/^1ª corda/);
    await click("#ok");
  };
  await startup();
@@ -62,7 +64,7 @@ try {
  await click("#settings");await page.selectOption("#notation","international");await click("#ok");
  await symbol("B9sus4");
  assert.equal(await page.locator(".invCard .unavailable").count(),2);
- await click("#intervals"); assert.equal(await page.locator('[aria-pressed=true].cell').first().textContent(),"9M");
+ await click("#intervals"); assert.equal(await page.locator('[aria-pressed=true].cell[data-i="4"]').textContent(),"9M");
  await click("#symbol");await page.getByText("Aadd9/B",{exact:true}).click();await symbol("Aadd9/B");
  await click("#undo");await symbol("B9sus4");
  await click("#play");assert.ok(await page.isVisible("#play.playing"));
@@ -110,6 +112,9 @@ try {
    });
    assert.deepEqual(overflow,[],String(width)+"px");
  }
+ // A opção desmarcada pelo usuário deve prevalecer sobre o padrão na reabertura.
+ await page.reload();
+ await startup(false);
  assert.deepEqual(errors,[]);
  console.log("Interface offline aprovada",source);
 } finally {await browser.close();}

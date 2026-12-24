@@ -25,12 +25,12 @@ A biblioteca desta versão fica em `%APPDATA%\br.app.acordes.violao\biblioteca.j
 
 ## Primeiros passos
 
-1. O Love abre com a notação brasileira e todas as cordas abafadas, mesmo que você tenha montado um acorde ou escolhido a notação internacional na sessão anterior. A primeira corda, mais aguda na afinação padrão, fica no topo.
+1. O Love abre com a notação brasileira e todas as cordas abafadas, mesmo que você tenha montado um acorde ou escolhido a notação internacional na sessão anterior. No primeiro acesso, a 6ª corda (Mi grave na afinação padrão) fica no topo do braço.
 2. Para experimentar **C7M**, Dó maior com sétima maior, abra **Configurações → Como usar → Carregar exemplo C7M**. Clique em **Ouvir acorde** ou em um botão de reprodução nas inversões. Use **Limpar** para recomeçar.
 3. Clique em uma casa para selecionar uma nota. Clique na mesma casa para abafar. À esquerda, o × indica uma corda abafada e o círculo claro indica uma corda solta. Ao prender uma nota, o círculo fica menor e cinza. Clique nesse controle para soltar a corda.
 4. Use o menu **Casas** para mudar a região do braço até a casa 24. Um número à esquerda indica uma nota fora da área visível. Clique nele para voltar àquela casa.
 5. Clique na cifra para escolher outra interpretação. Use o coração para guardar a posição e a afinação. O histórico registra acordes de pelo menos duas notas distintas após uma pausa.
-6. Em **Configurações**, escolha a grafia, o volume, a reprodução simultânea, a batida ou o arpejo. Também é possível inverter a ordem das cordas. Use **Afinação padrão** para selecionar outra afinação ou definir seis alturas personalizadas.
+6. Em **Configurações**, escolha a grafia, o volume, a reprodução simultânea, a batida ou o arpejo. Para colocar a 1ª corda no topo, desmarque **6ª corda no topo**. O Love guarda essa escolha no dispositivo. Use **Afinação padrão** para selecionar outra afinação ou definir seis alturas personalizadas.
 
 Para reproduzir o desenho de referência, comece em **Limpar** e marque a segunda casa das quatro cordas centrais. Na afinação padrão, a sequência da sexta para a primeira corda é **× 2 2 2 2 ×**. As notas são Si, Mi, Lá e Dó sustenido. A leitura sugerida é **B9sus4**, também exibida como **B7(4/9)** em *Configurações → Cifras → Brasileira*. A quarta substitui a terça e não há quinta nessa posição. A sétima é Lá.
 

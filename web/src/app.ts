@@ -42,7 +42,7 @@ const tunings = {
 const H = Harmony;
 const standard = tunings["Padrão"];
 const demo = {frets:[-1,3,5,4,5,3], tuning:standard, root:null};
-const defaults = {style:"auto", volume:70, delay:0.045, sound:true, intervals:false, flip:false, bpm:90, meter:"4/4"};
+const defaults = {style:"auto", volume:70, delay:0.045, sound:true, intervals:false, flip:true, bpm:90, meter:"4/4"};
 // No desktop, a biblioteca é carregada pelo Tauri antes de criar a janela.
 // Os testes de navegador usam um armazenamento isolado.
 const libraryData=window.__ACORDES_DATA__;
