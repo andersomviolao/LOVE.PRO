@@ -10,7 +10,12 @@
 <link rel="stylesheet" href="src/studio.css">
 <script defer src="src/engine.js"></script>
 <script defer src="assets/nylon.js"></script>
+<script defer src="assets/instruments.js"></script>
 <script defer src="src/sound.js"></script>
+<script defer src="src/sequence.js"></script>
+<script defer src="src/rhythm.js"></script>
+<script defer src="src/playback.js"></script>
+<script defer src="src/timeline.js"></script>
 <script defer src="src/practice.js"></script>
 <script defer src="src/bootstrap.js"></script>
 </head>
@@ -114,43 +119,57 @@
   <section id="studio" class="panel arrangement" aria-label="Progressão">
     <div class="sequenceBar">
       <h2><i data-icon="sequence"></i>Progressão <span id="stepCount"></span></h2>
-      <button id="sendChord" class="sub" title="Adicionar o acorde atual à progressão" disabled>+ Adicionar acorde</button>
-      <button id="typeChords" class="sub" aria-expanded="false" aria-controls="addForm">Digitar cifras</button>
-      <div id="timeline" role="group" aria-label="Acordes da progressão"></div>
-      <button class="primary" id="runLoop" disabled><i data-icon="play"></i>Tocar</button>
+      <div id="quickActions">
+        <button id="sendChord" class="sub" title="Adicionar posição do braço" disabled>+ Adicionar acorde</button>
+        <button class="primary" id="runLoop" disabled><i data-icon="play"></i>Tocar</button>
+      </div>
       <button id="expandSequence" class="sub" aria-controls="editor" aria-expanded="false" title="Editar progressão"><span>Editar</span><i data-icon="down"></i></button>
     </div>
-    <div id="orderHint"><span>Segure e arraste para reordenar</span></div>
-    <div id="editor" data-tool="chord" hidden>
-      <div id="sequenceTools" role="group" aria-label="Controles da progressão">
-        <button data-tool="chord" aria-pressed="true">Acorde</button>
-        <button data-tool="rhythm" aria-pressed="false">Ritmo</button>
-        <button data-tool="ideas" aria-pressed="false">Sugestões</button>
-        <button data-tool="scales" aria-pressed="false">Escalas</button>
+    <div id="sequenceLine" aria-label="Sequência de acordes"></div>
+    <div id="editor" hidden>
+      <div class="parameters">
+        <label>Andamento<span><input id="seqTempo" type="number" min="20" max="300" aria-label="BPM da progressão"> BPM</span></label>
+        <label>Compasso<select id="seqMeter" aria-label="Compasso da progressão"></select></label>
+        <label>Batida<select id="rhythm" aria-label="Estilo de batida" title="Padrão rítmico do acompanhamento"></select></label>
+        <label>Timbre<select id="instrument" aria-label="Timbre"></select></label>
+        <label>Execução<select id="mode" aria-label="Modo de execução"></select></label>
+      </div>
+      <div id="timeline" role="group" aria-label="Linha do tempo da progressão">
+        <div id="track">
+          <div id="ruler"></div><div id="slots"></div><div id="blocks"></div>
+          <div id="playhead" aria-hidden="true"></div>
+        </div>
       </div>
       <div class="transport">
-        <button class="sub" aria-pressed="true" id="loop"><i data-icon="repeat"></i>Loop</button>
-        <label class="control tempoLabel"><input id="seqTempo" type="number" min="20" max="300" aria-label="BPM da progressão">BPM</label>
-        <select id="seqMeter" aria-label="Compasso da progressão"></select>
-        <select id="rhythm" aria-label="Ritmo de acompanhamento"><option value="strum">Batida</option><option value="arp">Arpejado</option><option value="hold">Sustentado</option></select>
-        <button class="sub" id="pulse" aria-pressed="false" title="Clique do metrônomo">Metrônomo</button>
-        <button id="seqUndo" class="icon" title="Desfazer" aria-label="Desfazer edição"><i data-icon="undo"></i></button>
-        <button id="seqClear" title="Limpar progressão"><i data-icon="eraser"></i>Limpar</button>
+        <button id="stopSequence" class="sub" title="Parar e voltar ao início" aria-label="Parar"><i data-icon="stop"></i>Parar</button>
+        <button class="sub" aria-pressed="true" id="loop" title="Repetir a progressão"><i data-icon="repeat"></i>Loop</button>
+        <button class="sub" id="pulse" aria-pressed="false" title="Clique do metrônomo"><i data-icon="tune"></i>Metrônomo</button>
+        <output id="position" aria-live="off"></output>
+        <div class="historyActions">
+          <button id="seqUndo" class="icon" title="Desfazer" aria-label="Desfazer edição"><i data-icon="undo"></i></button>
+          <button id="seqRedo" class="icon" title="Refazer" aria-label="Refazer edição"><i data-icon="undo"></i></button>
+          <button id="seqClear" title="Limpar progressão" aria-label="Limpar progressão" class="icon"><i data-icon="eraser"></i></button>
+        </div>
       </div>
-      <div id="editBar"></div>
-      <form id="addForm">
-        <input id="addSymbols" aria-label="Cifras da sequência" placeholder="Digite cifras, como Dm7 G7 C7M" autocomplete="off" spellcheck="false" maxlength="600">
-        <button class="sub">+ Adicionar cifras</button>
-      </form>
+      <div id="entryRow">
+        <form id="addForm">
+          <input id="addSymbols" aria-label="Cifras da sequência" placeholder="Cifras ou − para pausa" autocomplete="off" spellcheck="false" maxlength="600">
+          <button class="sub" title="Adicionar uma ou mais cifras">+ Cifras</button>
+        </form>
+        <button id="addRest" class="sub" title="Inserir um tempo de silêncio">+ Pausa</button>
+        <button id="addBar" class="sub" title="Acrescentar um compasso vazio ao fim">+ Compasso</button>
+        <button id="removeBar" class="sub" title="Remover o último compasso" aria-label="Remover o último compasso">− Compasso</button>
+      </div>
+      <div id="editBar" hidden></div>
       <div class="starter"><span>Exemplos</span><div></div></div>
-      <div id="suggestions"></div>
+      <details id="ideas"><summary>Sugestões e substituições</summary><div id="suggestions"></div></details>
+      <details id="improvise"><summary>Escalas para improvisar</summary>
       <div id="studyBar">
-        <h2>Escalas para improvisar</h2>
         <select id="scope" aria-label="Contexto da escala"><option value="all">Toda a sequência</option><option value="each">Acompanhar cada acorde</option></select>
         <select id="studyScale" aria-label="Escala para improvisar"></select>
         <button id="studyToggle" class="sub" aria-pressed="false">Mostrar no braço</button>
       </div>
-      <div id="studyHint"></div>
+      <div id="studyHint"></div></details>
     </div>
     <div id="seqError" role="status"></div>
     <div id="orderStatus" role="status" class="screenReader"></div>
@@ -176,6 +195,22 @@
     <div id="cards"></div>
   </section>
 </main>
+<dialog id="welcome" aria-labelledby="welcomeTitle">
+  <form method="dialog" id="orientation">
+    <h2 id="welcomeTitle">Como você prefere ver o braço?</h2>
+    <div id="neckPreview" role="img"></div>
+    <fieldset><legend>Direção do braço</legend>
+      <label><input type="radio" name="side" value="left" checked>← Para a esquerda</label>
+      <label><input type="radio" name="side" value="right">Para a direita →</label>
+    </fieldset>
+    <fieldset><legend>Posição da 6ª corda</legend>
+      <label><input type="radio" name="six" value="top" checked>Em cima</label>
+      <label><input type="radio" name="six" value="bottom">Embaixo</label>
+    </fieldset>
+    <p>Você pode mudar essas opções em <strong>Configurações</strong> a qualquer momento.</p>
+    <button id="confirmOrientation" class="primary">Confirmar</button>
+  </form>
+</dialog>
 <dialog id="modal" aria-labelledby="modalTitle">
   <div class="modalHead"><h2 id="modalTitle"></h2><button class="icon" id="close" aria-label="Fechar"><i data-icon="x"></i></button></div>
   <div id="content"></div>

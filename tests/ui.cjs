@@ -10,6 +10,7 @@ try {
  page.on("pageerror",e=>errors.push(e.message));
  const source = path.resolve("dist/index.html");
  await page.goto(pathToFileURL(source).href);
+ await page.click("#confirmOrientation");
  page.setDefaultTimeout(2500);
  const click=async q=>page.locator(q).first().click();
  const symbol=async want=>assert.equal(await page.textContent("#symbol"),want);
@@ -103,7 +104,10 @@ try {
  await click("#tuning");await page.selectOption("#preset","Drop D");await click("#apply");
  assert.match(await page.textContent("#tuning"),/Drop D/);
  await page.selectOption("#range","13");await cell(0,24);
- await click("#settings");await click("#flip");await click("#help");await click("#example");await symbol("C7M");
+ await click("#settings");await click("#flip");await click("#help");
+ assert((await page.textContent("#content")).includes("Love "+require("../package.json").version));
+ assert.match(await page.textContent("#content details[open]"),/Am — Gm —/);
+ await click("#example");await symbol("C7M");
  await click("#metronome");
  assert.equal(await page.getAttribute("#metronome","aria-checked"),"true");
  await page.fill("#bpm","350");await page.press("#bpm","Enter");

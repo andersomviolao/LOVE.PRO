@@ -33,6 +33,7 @@ for(let i=0;i<frames;i++){
    page.on("pageerror",e=>errors.push(e.message));
    const source=path.resolve("dist/index.html");
    await page.goto(pathToFileURL(source).href);
+ await page.click("#confirmOrientation");
    await page.evaluate(()=>{
      const acquire=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
      navigator.mediaDevices.getUserMedia=async constraints=>{

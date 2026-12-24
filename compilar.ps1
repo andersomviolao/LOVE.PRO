@@ -39,6 +39,8 @@ try {
         if ($Testar) {
             node tests/pwa.cjs
             if ($LASTEXITCODE) { throw 'Falha no teste offline.' }
+            node tests/reorder.cjs
+            if ($LASTEXITCODE) { throw 'Falha no teste de toque.' }
         }
         return
     }
@@ -51,7 +53,7 @@ try {
         if ($LASTEXITCODE) { throw 'Falha nos testes do Tauri.' }
         node --test tests/harmony.test.cjs tests/practice.test.cjs tests/theory.test.cjs
         if ($LASTEXITCODE) { throw 'Falha nos testes do WebAssembly.' }
-        foreach ($name in 'ui','studio','maps','microphone') {
+        foreach ($name in 'ui','studio','timeline','maps','microphone') {
             node "tests/$name.cjs"
             if ($LASTEXITCODE) { throw "Falha no teste $name." }
         }

@@ -149,6 +149,10 @@ dialog{color:var(--text);background:#1e1928;width:min(450px,94vw);max-height:85d
 dialog::backdrop{background:#050507aa;backdrop-filter:blur(4px)}
 .modalHead{margin-bottom:18px}
 #content{display:grid;gap:12px}
+#content details{border-top:1px solid var(--line);padding-top:11px}
+#content summary{font:600 15px Onest,sans-serif;cursor:pointer}
+#content details[open] summary{color:var(--accent)}
+#content details p{margin-top:9px;font-size:14px;line-height:1.5}
 #content p{line-height:1.6;color:#c6c6cc;margin:0}
 .row,.entry{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .entry{background:#2b2537;border-radius:10px;padding-right:9px}

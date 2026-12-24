@@ -20,14 +20,11 @@ input::placeholder{color:#ada5bb;opacity:1}
 .inStudio #nowPlaying{display:block;color:#beb5cf;overflow-wrap:anywhere;text-align:right}
 #nowPlaying strong{color:var(--accent);font-size:19px;margin-right:6px}
 .inStudio .chordTone .marker{box-shadow:0 0 0 1.5px #100e15,0 0 0 3.5px var(--accent)}
-.practicing :is(#editBar,#addForm,#suggestions,#seqUndo,#seqClear){display:none}
-.practicing #timeline .step{cursor:default}
 #related{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 #related button{min-height:48px;padding:6px 12px;border-radius:12px;border:1px solid #51455f;background:#282234;color:var(--text);font:650 16px Onest,'Segoe UI',sans-serif}
 #related svg{color:var(--accent)}
 #related button:hover{background:#372b43;border-color:#ac73ae}
 #related button[aria-pressed=true]{background:#482349;border-color:var(--accent);color:#ffbcf9;box-shadow:inset 0 -2px var(--accent)}
-#sendChord{border-color:#463d52;color:var(--accent);font-size:13px;padding:7px 13px}
 #shapeFilters{gap:12px;margin:8px 0 15px}
 #shapeFilters select{padding:6px 10px;font-size:13px}
 .paging{margin-left:auto;gap:6px;font-size:13px;color:#c9c0d8}
@@ -42,89 +39,6 @@ input::placeholder{color:#ada5bb;opacity:1}
 .scaleResult span,.emptyRelated{color:#b9b0c8;font-size:14px}
 .emptyRelated{grid-column:1/-1;margin:14px 0}
 .scaleResult:hover,.step:hover,#suggestions button:hover{border-color:#90528f;background:#312035}
-/* Progressões */
-
-
-.arrangement{margin-top:16px;padding:14px 18px;scroll-margin:12px}
-.sequenceBar{display:grid;align-items:center;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:12px}
-.sequenceBar h2{font-size:16px;letter-spacing:-.35px;gap:8px}
-.sequenceBar h2 i{color:var(--accent)}
-#stepCount{display:inline-grid;place-items:center;min-width:23px;height:22px;padding-inline:5px;border-radius:7px;background:#332c3f;color:#d4cde1;font-size:12px}
-#studio #sendChord{min-height:38px;min-width:155px;background:#38213d;border-color:#764376;font-size:14px;white-space:normal;overflow-wrap:anywhere;max-width:220px}
-#studio #sendChord:enabled:hover{background:#542c57;border-color:var(--accent)}
-#studio #sendChord:disabled{background:#2a2435;color:#bfb6cc;border-color:#443d50;opacity:.75}
-#expandSequence{height:38px;gap:5px;padding-inline:12px}
-#expandSequence svg{width:16px}
-#expandSequence[aria-expanded=true] svg{transform:rotate(180deg)}
-#editor{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
-#editBar:not([hidden]){margin-top:14px}
-#addForm{margin-top:14px}
-#studyToggle[aria-pressed=true]{color:var(--accent);border-color:#764376}
-#studyHint{margin-bottom:2px}
-.inStudio #sendChord{display:none}
-.inStudio .sequenceBar{grid-template-columns:auto minmax(0,1fr) auto auto}
-.inStudio #result,.inStudio .inversions{display:none}
-.inStudio .actions{min-width:0}
-#nowPlaying{font-size:13px}
-#studio #timeline{display:flex;min-width:0;align-items:stretch;gap:7px;margin:0;position:relative;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#504661 transparent}
-#timeline .emptySequence{align-self:center;font-size:13px;color:#b4aac5;padding:0 8px}
-#studio .step{flex:0 0 auto;grid-template-columns:auto auto;grid-template-rows:auto auto;align-items:center;gap:0 9px;padding:6px 14px;border-radius:9px;min-width:94px}
-#studio .step small{grid-row:span 2;color:#aa9dbe;font-size:11px}
-#studio .step strong{font-size:17px;letter-spacing:-.3px;line-height:1.2}
-#studio .step span{font-size:11px}
-#studio .step.running{border-color:var(--accent)}
-#studio .step.running:after{display:none}
-#studio .starter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:12px}
-#studio .starter div{display:flex;gap:8px;flex-wrap:wrap}
-#studio .starter button{font-size:13px;padding:6px 10px;color:var(--accent)}
-.transport{gap:10px;flex-wrap:wrap}
-.transport :is(select,button,label),#addForm button{height:38px}
-#runLoop{min-width:98px;height:38px;border-radius:9px;padding:0 16px;font-size:14px}
-.transport .sub,#addForm button{padding-inline:14px}
-.transport .sub[aria-pressed=true]{border-color:#764376;color:var(--accent);background:#38213d}
-.transport .sub svg{width:17px}
-#seqUndo{margin-left:auto}
-.tempoLabel{display:flex;align-items:center;gap:4px;padding:0 11px;color:#b7aec6;font-weight:600;font-size:12px}
-.tempoLabel input{width:38px;text-align:center;font-weight:700;appearance:textfield}
-.tempoLabel input::-webkit-inner-spin-button{appearance:none}
-#studio select,#shapeFilters select{background-color:#272133;border-color:#40394f;cursor:pointer}
-.transport select{padding:0 8px}
-
-
-
-
-
-.step{position:relative;text-align:left;display:grid;gap:4px;justify-content:stretch;padding:14px 18px 16px;background:#161220;border:1px solid #403750;overflow:hidden;border-radius:12px}
-.step strong{color:var(--text);font-size:26px;letter-spacing:-.65px;white-space:normal;overflow-wrap:anywhere}
-.step small,.step span{color:#b4aac6;font-size:12px;font-weight:500}
-.step[aria-pressed=true]{border-color:#da67d8;background:#342038}
-.step[aria-pressed=true] strong,.step.running strong{color:var(--accent)}
-.step b{display:none;position:absolute;bottom:0;left:0;height:4px;background:var(--accent)}
-.step.running b{display:block}
-.step.running{background:#402546}
-.practicing .step[aria-pressed=true]:not(.running){border-color:#403750;background:#161220}
-.practicing .step:not(.running) strong{color:var(--text)}
-.step.running:after{content:"";position:absolute;top:17px;right:18px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px #ec73e480}
-#editBar{flex-wrap:wrap;gap:8px;margin-bottom:16px}
-#editBar button,#editBar select{height:32px;font-size:13px;min-width:32px;padding:0 10px}
-#editBar button svg{width:15px}
-#editBar strong{color:var(--accent);margin-right:4px}
-#editBar #removeStep{border-color:transparent;background:transparent;color:#d9a4a9}
-#editBar #removeStep:hover{background:#41232a}
-#addForm,#swapForm{gap:10px}
-#addSymbols,#swap{background:#16121f;border-radius:9px;border:1px solid #433b51;height:39px;padding:0 14px;flex:1}
-#swapForm .primary{height:40px}
-#seqError:not(:empty){margin-top:10px;color:#ffafb5;font-size:14px}
-#suggestions{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-#suggestions h3{font-size:16px;margin:19px 0 10px;font-weight:600;letter-spacing:-.3px}
-#suggestions section>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-#suggestions button{white-space:normal;align-content:start;text-align:left;display:grid;justify-content:stretch;padding:12px 14px;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:11px}
-#suggestions button strong{font-size:17px;color:var(--accent)}
-#suggestions small{color:#beb5cd;font-size:12px;line-height:1.4}
-#studyBar{margin:24px 0 10px;gap:10px;flex-wrap:wrap}
-#studyBar h2{font-size:18px;margin-right:auto}
-#studyBar select{max-width:100%;font-size:13px;padding:7px}
-#studyHint{font-size:13px;color:#bbb1ca;margin-bottom:12px}
 .inStudio .toolbar{display:flex;justify-content:space-between}
 .inStudio .instrument{padding-block:10px 14px}
 .inStudio #board{margin:8px 0 12px}
@@ -133,22 +47,13 @@ input::placeholder{color:#ada5bb;opacity:1}
   nav{gap:18px}
   #searchForm input{width:108px}
   .practice{gap:9px}
-  #suggestions{gap:14px}
-  #suggestions button{padding:10px}
-  #suggestions small{font-size:11px}
-
   .positionCard small{font-size:11px}
-  #studyBar h2{width:100%}
 }
 @media(max-width:920px){
   .practice:not(:has(#scaleChooser:not([hidden]))){flex-wrap:wrap}
   #related{gap:8px}
   #related button{font-size:14px;gap:7px;padding-inline:8px}
   #searchForm input{width:95px}
-  #suggestions{grid-template-columns:1fr;gap:0}
-  .transport{gap:8px}
-  .transport .sub{padding-inline:9px}
-  .transport :is(select,button,label){font-size:13px}
   #cards:not([data-view=inv]){grid-template-columns:repeat(2,minmax(0,1fr))}
   .positionCard{flex-direction:row;text-align:left;gap:5px}
   .positionCard .diagram{max-width:38%}
@@ -168,10 +73,6 @@ input::placeholder{color:#ada5bb;opacity:1}
   .practice #tuning{justify-content:space-between}
   #shapeFilters{flex-wrap:wrap;gap:8px}
   .paging{margin:0}
-  #editBar button,#editBar select{padding-inline:7px}
-  #addForm{flex-wrap:wrap}
-  #addSymbols{flex-basis:100%;width:100%}
-  #seqUndo{margin-left:0}
 }
 @media(max-width:650px){
   .practice:not(:has(#scaleChooser:not([hidden]))){grid-template-columns:minmax(0,1fr) auto}
@@ -183,17 +84,6 @@ input::placeholder{color:#ada5bb;opacity:1}
   #progressions svg,#scales svg{display:none}
   .bar nav{gap:10px}
   #cards:not([data-view=inv]){grid-template-columns:1fr}
-  #studyBar select{width:100%;height:38px}
-
-  .step{padding:10px 12px 12px}
-  .step strong{font-size:21px}
-  .arrangement{padding-inline:12px}
-
-  #suggestions button{padding:10px 8px}
-  #suggestions section>div{gap:6px}
-  #suggestions small{overflow-wrap:anywhere}
-
-
   .inStudio .under{flex-direction:column}
   .inStudio .instrument .seg{width:100%}
 }
@@ -204,18 +94,9 @@ input::placeholder{color:#ada5bb;opacity:1}
   nav #settings svg,nav #history svg,nav #favorites svg{width:18px}
   #related button{padding-inline:5px;gap:5px}
   .invHeading{margin-bottom:12px}
-
   #shapeFilters select{flex:1;width:44%;padding:7px 4px;font-size:12px}
   .paging{margin:auto;flex-basis:100%;justify-content:center}
-  .transport{gap:7px}
-  .transport #seqClear{font-size:12px}
-  #seqClear svg{display:none}
-  .transport #seqUndo{width:24px}
-  .transport .sub,.transport select{padding-inline:6px;font-size:12px}
-  .transport #runLoop{min-width:89px;padding-inline:10px}
-
   .inStudio .legend{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-
 }
 @media(max-width:380px){
   #related button{font-size:13px}
@@ -224,132 +105,191 @@ input::placeholder{color:#ada5bb;opacity:1}
   #searchForm>svg{display:none}
   .practice #tuning{max-width:134px}
   .practice #tuning span{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
-  #addForm button{padding-inline:8px;font-size:12px}
-  #runLoop{min-width:84px;padding-inline:8px}
 }
-@media(max-width:960px){
-  #studio .sequenceBar{grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px}
-  #studio #timeline{grid-column:1/-1;grid-row:2}
-  #timeline .emptySequence{padding:2px 0}
-  .inStudio #studio .sequenceBar{grid-template-columns:minmax(0,1fr) auto auto}
+/* Primeiro acesso */
+#orientation{display:grid;gap:18px}
+#orientation fieldset{border:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0}
+#orientation legend{padding:0;margin-bottom:8px;font-weight:650}
+#orientation label{display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;min-height:43px;padding:7px;border-radius:9px;background:var(--bg);border:1px solid var(--line);color:var(--muted);font-size:14px}
+#orientation label:has(:checked){background:color-mix(in srgb,var(--accent) 13%,var(--panel));color:var(--accent);border-color:var(--accent)}
+#orientation label:has(:focus-visible){outline:2px solid var(--text)}
+#orientation input{position:absolute;opacity:0;width:1px;height:1px}
+#orientation p{font-size:14px;color:var(--muted);line-height:1.45;margin:0}
+#neckPreview{padding-inline-start:44px;padding-bottom:22px}
+#neckPreview div{display:flex;align-items:center;position:relative;background:url('../assets/ebony.webp') center/cover;height:21px}
+#neckPreview[dir=rtl] bdi{right:-43px}
+#neckPreview[dir=ltr] bdi{left:-43px}
+#neckPreview bdi{position:absolute;font-weight:600;font-size:12px}
+#neckPreview div:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 2px),#b3a499 calc(25% - 2px) 25%)}
+#neckPreview div:after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:6px;background:#dfd3bf}
+#neckPreview i{width:100%;height:var(--gauge);background:linear-gradient(#807462,#f5e4c3,#897764);box-shadow:0 2px 2px #0009;z-index:1}
+#neckPreview footer{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;height:0;font-size:12px;color:var(--muted);padding-top:4px}
+/* Progressão */
+.arrangement{margin-top:16px;padding:16px 20px;scroll-margin:12px;--inset:#14111c;--field:#272133;--edge:#463e52;--active:#76dec5;--block:#34294b;--block-edge:#61517c}
+.screenReader{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.inStudio .actions{min-width:0}
+#nowPlaying{font-size:13px}
+.sequenceBar,#quickActions,#entryRow,.historyActions,.stepProperties,#studio .starter,#studio .starter div{display:flex;align-items:center;gap:8px}
+.sequenceBar h2{font-size:18px;margin-right:auto;gap:8px}
+.sequenceBar h2 svg,#sendChord:enabled,.starter .sub,#editBar strong{color:var(--accent)}
+#stepCount{font-size:12px;padding:3px 7px;background:var(--field);color:var(--muted);border-radius:6px}
+#studio :is(.sub,select),#swap{font-size:13px;min-width:0;background:var(--field,#282235);color:var(--text);border:1px solid var(--edge,#463e52);padding:0 11px;height:36px;gap:5px}
+#studio :is(select,.sub):enabled:hover,#swap:focus,#addSymbols:focus{border-color:var(--accent)}
+#studio #sendChord:enabled,#studio [aria-pressed=true].sub{background:color-mix(in srgb,var(--accent) 11%,var(--panel));color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,var(--panel))}
+#studio #sendChord{max-width:220px}
+#sendChord span{overflow:hidden;text-overflow:ellipsis}
+.inStudio #sendChord,#quickActions #sendChord:disabled{display:none}
+#expandSequence[aria-expanded=true] svg{transform:rotate(180deg)}
+#sequenceLine{display:flex;gap:12px;overflow-x:auto;position:relative;scrollbar-width:thin;font-size:14px;color:var(--muted);margin:6px 0 0}
+#sequenceLine button{font:630 16px Onest,sans-serif;gap:12px;color:var(--text);min-height:29px}
+#sequenceLine button+button:before{content:"";height:12px;width:1px;background:var(--edge)}
+#sequenceLine button:hover{color:var(--accent)}
+#sequenceLine button.running{color:var(--active)}
+#editor{margin-top:12px}
+.parameters{display:grid;grid-template-columns:100px 94px 1fr 1.22fr 1.17fr;gap:10px;margin-bottom:15px}
+.parameters label{display:grid;min-width:0;gap:5px;color:var(--muted);font-size:12px;font-weight:600}
+.parameters span{border:1px solid var(--edge);display:flex;align-items:center;background:var(--field);border-radius:8px;padding:0 7px;gap:2px}
+.parameters input{border:none;background:none;color:var(--text);font-weight:650;font-size:14px;width:55px}
+.parameters select{width:100%;font-weight:550;text-overflow:ellipsis}
+#timeline,#sequenceLine{scrollbar-color:var(--edge) transparent;overscroll-behavior-x:contain}
+#timeline{border-radius:11px;border:1px solid var(--edge);overflow-x:auto;overflow-y:hidden;background:var(--inset);scrollbar-width:thin;position:relative}
+#track{position:relative;min-width:100%;width:calc(var(--cells)*70px);padding-bottom:6px}
+#ruler,#slots{display:grid;grid-template-columns:repeat(var(--cells),1fr)}
+#ruler{background:color-mix(in srgb,var(--field) 61%,var(--inset));border-bottom:1px solid var(--line)}
+#ruler button,.slot{border-inline-start:1px solid var(--line);position:relative;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums;height:32px}
+#ruler strong{color:var(--text);font-size:13px;position:absolute;left:8px}
+#ruler button:hover,.slot:enabled:hover{color:var(--accent);background:var(--field)}
+#ruler button.barStart,.slot.barStart{border-color:var(--block-edge)}
+.slot{height:78px;font-size:21px;opacity:.75;background:repeating-linear-gradient(to right,transparent 0 calc(100% / var(--parts) - 1px),color-mix(in srgb,var(--edge) 40%,transparent) calc(100% / var(--parts) - 1px) calc(100% / var(--parts)))}
+.slot:disabled{opacity:.68}
+.step{position:absolute;display:flex;flex-direction:column;gap:4px;align-items:center;top:40px;height:68px;padding:4px 11px;overflow:hidden;background:var(--block);border:1px solid var(--block-edge);border-radius:9px;color:var(--text);touch-action:pan-x pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:inset 0 0 0 2px var(--inset)}
+.step strong,.step span{max-width:100%;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.step strong{font:680 21px Onest,sans-serif;letter-spacing:-.5px}
+.step span{font-size:11px;color:var(--muted)}
+.step[data-short=true] strong{font-size:17px}
+.step.rest{border-style:dashed;background:repeating-linear-gradient(-45deg,var(--inset) 0 5px,var(--field) 5px 7px);color:var(--muted)}
+.step:hover{border-color:var(--accent)}
+.step[aria-pressed=true]{border-color:var(--accent);background-color:color-mix(in srgb,var(--accent) 16%,var(--inset));box-shadow:inset 0 0 0 1px var(--accent)}
+.step[aria-pressed=true] strong{color:var(--accent)}
+.step.running{background-color:color-mix(in srgb,var(--active) 18%,var(--inset));border-bottom:4px solid var(--active)}
+.step.running strong{color:var(--active)}
+.step i{position:absolute;inset-block:0;width:14px;touch-action:none;cursor:ew-resize;display:grid;place-items:center}
+.step i:after{content:"";background:currentColor;border-radius:3px;height:17px;width:2px;opacity:.35}
+.step i:hover:after{opacity:1}
+.step i:first-child{left:0}.step i:last-child{right:0}
+.step.lifted{opacity:.24}
+.stepGhost{position:fixed;pointer-events:none;z-index:1000;opacity:.9;box-shadow:0 6px 20px #0005;--block:#42335c;--block-edge:var(--accent);--active:#76dec5}
+.stepGhost.blocked{background:#622d38;border-color:#ff818e}
+#playhead{position:absolute;pointer-events:none;top:0;bottom:0;width:2px;background:var(--gold);box-shadow:0 0 8px #f2c67555;z-index:3}
+#playhead:before{content:"";position:absolute;left:-4px;border:5px solid transparent;border-top:7px solid var(--gold)}
+.transport,#editBar,#entryRow,#studyBar,.starter,.starter div{flex-wrap:wrap;gap:8px}
+.transport{margin:12px 0}
+#runLoop{min-width:99px;height:36px;padding:0 13px;border-radius:9px;font-size:14px}
+.transport svg,#expandSequence svg{width:16px}
+#position{font:620 13px Onest,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;margin-inline:5px}
+.historyActions{gap:2px;margin-left:auto}
+#seqRedo svg{transform:scaleX(-1)}
+#entryRow{padding-top:12px;border-top:1px solid var(--line)}
+#addForm,#swapForm{gap:7px;min-width:0;flex:1 1 230px}
+#addSymbols,#swap{background:var(--inset,#16121f);border-radius:8px;border:1px solid var(--edge,#433b51);height:36px;padding:0 11px;flex:1;min-width:0}
+#swapForm .primary{height:38px}
+#seqError:not(:empty),#swapError:not(:empty){margin-top:10px;color:#ffafb5;font-size:14px}
+#editBar,.starter{padding:12px 0 0;font-size:13px;color:var(--muted)}
+#editBar strong{overflow-wrap:anywhere;font-size:15px}
+#studio #editBar :is(button,select){height:32px;padding-inline:9px}
+#editBar #removeStep{color:#f0a5b3}
+#editBar #previewStep{color:var(--accent)}
+#studio details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+#studio summary{font-weight:600;cursor:pointer;color:var(--muted);font-size:14px}
+#studio summary:hover{color:var(--text)}
+#suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#suggestions h3{font-size:14px;margin:14px 0 8px;font-weight:600}
+#suggestions section>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#suggestions button{white-space:normal;text-align:left;display:grid;justify-content:stretch;align-content:start;padding:10px;gap:3px;border:1px solid var(--line);border-radius:9px;overflow-wrap:anywhere}
+#suggestions strong{font-size:15px;color:var(--accent)}
+#suggestions small,#studyHint{color:var(--muted);font-size:12px;line-height:1.4}
+#studyBar{margin:14px 0 7px}
+#studyBar select{max-width:100%}
+@media(max-width:870px){
+  .parameters{grid-template-columns:1fr 1fr 2fr;gap:8px}
+  .parameters label:nth-child(4){grid-column:span 2}
+  #suggestions{grid-template-columns:1fr;gap:0}
+  #quickActions #sendChord{max-width:175px}
 }
-@media(max-width:650px){
-  #studio{padding:12px}
-  #studio .sequenceBar{grid-template-columns:minmax(0,1fr) auto auto;gap:10px 8px}
-  #studio #timeline{grid-row:3}
-  #studio #sendChord{grid-column:1/-1;grid-row:2;max-width:none;width:100%}
-  .inStudio #studio #timeline{grid-row:2}
-  .sequenceBar h2{font-size:15px;gap:5px}
-  .sequenceBar h2 i,#expandSequence span{display:none}
-  #studio #expandSequence{width:34px;padding:0}
-  #studio #runLoop{min-width:78px;padding:0 9px;gap:5px;font-size:13px}
-  #studio .step{min-width:82px;padding:6px 10px;column-gap:6px}
-  #studio #addForm{gap:6px}
-  #studio #addSymbols{font-size:13px}
-  #studio #addForm button,#studyToggle{width:100%;height:34px;font-size:13px}
-  #studio .starter div{gap:5px}
-  #studio .starter button{font-size:12px;padding:6px}
-  .inStudio #nowPlaying{font-size:12px}
-  .inStudio #nowPlaying strong{font-size:15px}
+@media(max-width:625px){
+  .arrangement{padding:12px}
+  .sequenceBar h2{font-size:16px;gap:5px}
+  .sequenceBar h2 svg{display:none}
+  .sequenceBar,#quickActions{gap:6px}
+  #quickActions{display:contents}
+  .sequenceBar{display:grid;grid-template-columns:minmax(0,1fr) auto auto}
+  .sequenceBar:has(#quickActions[hidden]){grid-template-columns:minmax(0,1fr) auto}
+  #quickActions #sendChord{grid-row:2;grid-column:1/-1;max-width:none}
+  #studio .parameters select,#studio .sub{font-size:12px;padding-inline:7px}
+  #studio :is(.sub,select),#runLoop,#addSymbols{height:39px}
+  #runLoop{min-width:79px;padding:0 9px;font-size:13px;gap:5px}
+  #track{width:calc(var(--cells)*64px)}
+  .step[data-short=true]{padding-inline:6px}
+  .step[data-short=true] span{font-size:10px}
+  .step[data-short=true] i:after{height:12px}
+  .step[data-short=true] strong{font-size:15px}
+  #ruler .barStart strong{left:5px}
+  #studio .transport{display:grid;grid-template-columns:auto auto auto 1fr}
+  .transport #position{text-align:right}
+  .transport .historyActions{grid-column:3/-1}
+  .transport #pulse{grid-column:1/3;justify-self:start}
+  .parameters{grid-template-columns:minmax(82px,1fr) minmax(65px,.85fr) minmax(0,1.75fr);gap:8px 6px}
+  .parameters span{padding:0 4px;font-size:11px}
+  .parameters input{width:44px}
+  .parameters label{font-size:11px}
+  .transport,#entryRow,#editBar,.stepProperties{gap:6px}
+  .transport #pulse{order:1}
+  .historyActions{order:2}
+  #entryRow #sendChord{display:none}
+  #entryRow #sendChord:enabled{display:flex;flex:1 1 100%;max-width:none}
+  #addForm{flex:1 1 100%}
+  #entryRow>button{flex:1}
+  #editBar .stepProperties{width:100%;flex-wrap:wrap}
+  #editBar select{margin-left:auto;max-width:112px}
+  #studio #editBar :is(button,select){height:36px;padding-inline:6px}
+  #editBar>button{flex:1}
+  #studyBar select,#studyToggle{width:100%}
+  #suggestions button{padding:8px}
+  #studio .starter button{font-size:12px}
 }
-
-/* Organização da progressão em telas estreitas */
-#sequenceTools,#typeChords,#orderHint{display:none}
-.screenReader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#timeline .step,.stepGhost{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-#timeline .step *{pointer-events:none}
-#studio #timeline.ordering{scroll-snap-type:none;overscroll-behavior:contain}
-#studio #timeline.ordering .step.lifted{background:#ec73e410;border:1px dashed var(--accent);transform:none}
-.step.lifted>*{visibility:hidden}
-button.stepGhost{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;background:#422349;border:1.5px solid var(--accent);color:var(--accent);box-shadow:0 8px 24px #08060b99;display:flex;flex-direction:column;gap:2px;padding:4px;align-items:center;justify-content:center}
-button.stepGhost small{display:none}
-button.stepGhost strong{max-width:100%;color:var(--accent);font-size:17px;overflow-wrap:anywhere;text-align:center}
-button.stepGhost span{font-size:11px}
-button.stepGhost.outside{opacity:.45}
-#studio.compact{padding:14px;--thin:#383146}
-#studio.compact .sequenceBar{grid-template-columns:minmax(0,1fr) auto auto auto;gap:12px 8px}
-.compact .sequenceBar h2{grid-row:1;grid-column:1;font-size:16px;gap:7px}
-.compact .sequenceBar h2 i,.compact #expandSequence span{display:none}
-#studio.compact #seqUndo{grid-row:1;grid-column:2;width:34px;height:38px;margin:0}
-#studio.compact #seqUndo svg{width:18px}
-#studio.compact #runLoop{grid-row:1;grid-column:3;min-width:82px;height:38px;padding:0 11px;gap:6px}
-#studio.compact #expandSequence{grid-row:1;grid-column:4;width:36px;padding:0}
-#studio.compact #sendChord,#studio.compact #typeChords{grid-row:2;min-width:0;max-width:none;width:100%;min-height:40px;font-size:14px;padding:7px 4px}
-#studio.compact #sendChord{grid-column:1/3}
-#studio.compact #typeChords{grid-column:3/5;display:flex;background:transparent;border:1px solid #473e56;color:#cfc7dd}
-#studio.compact #typeChords[aria-expanded=true]{color:var(--accent);border-color:#9b569c}
-#studio.compact #timeline{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;overflow-x:hidden;overflow-y:auto;max-height:254px;scrollbar-width:thin;scroll-snap-type:none}
-#studio.compact:not(.hasSteps) #timeline,#studio.compact:not(.hasSteps) #sequenceTools{display:none}
-#studio.compact .step{min-width:0;width:100%;padding:9px 2px;display:flex;gap:3px;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:57px}
-#studio.compact .step small{display:none}
-#studio.compact .step strong{font-size:19px;max-width:100%;line-height:1.12;overflow-wrap:anywhere}
-#studio.compact .step[data-size=medium] strong,.stepGhost[data-size=medium] strong{font-size:15px}
-#studio.compact .step[data-size=long] strong,.stepGhost[data-size=long] strong{font-size:13px}
-#studio.compact .step span{font-size:11px;font-weight:500;color:#b4aac5}
-#studio.compact .step[aria-pressed=true]{background:#39203c}
-#studio.compact .step[aria-pressed=true] span{color:#e7b5e5}
-#studio.compact.hasSteps #orderHint{display:flex;align-items:center;justify-content:flex-end;min-height:32px;margin:4px 0 -6px;color:#aca1bf;gap:6px;font-size:12px}
-#orderHint:not(.canMove) span{display:none}
-#orderHint #seqClear{font-size:12px;margin-left:auto;min-height:34px;color:#c2b9d2;padding-inline:5px;gap:5px}
-#orderHint #seqClear svg{display:block;width:15px}
-#studio.compact #editor{padding:0;margin-top:14px;border-top:1px solid var(--thin)}
-.compact #sequenceTools{display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr;margin-bottom:14px;border-bottom:1px solid var(--thin)}
-#sequenceTools button{height:43px;font-size:14px;color:#afa6bf;font-weight:600;letter-spacing:-.15px}
-#sequenceTools button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
-#studio.compact #editor:not([data-tool=chord]) #editBar,
-#studio.compact #editor:not([data-tool=rhythm]) .transport,
-#studio.compact #editor:not([data-tool=ideas]) #suggestions,
-#studio.compact #editor:not([data-tool=scales]) :is(#studyBar,#studyHint),
-#studio.compact #editor:not([data-tool=input]) :is(#addForm,.starter),
-#studio.compact #editor[data-tool=input] #sequenceTools{display:none}
-#studio.compact #editBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px;align-items:center;margin:0}
-#studio.compact #editBar .stepProperties{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(108px,auto) 36px 36px;align-items:center;gap:6px}
-#studio.compact #editBar strong{font-size:17px;overflow-wrap:anywhere;margin:0;line-height:1.2}
-#studio.compact #editBar .stepProperties:has(strong.wide) strong{grid-column:1/-1;grid-row:1;text-align:center;font-size:16px}
-#studio.compact #editBar .stepProperties:has(strong.wide) select{grid-column:2/4}
-#studio.compact #editBar :is(button,select){min-width:0;padding:0 3px;height:38px;font-size:13px;font-weight:550}
-#studio.compact #editBar :is(#moveLeft,#moveRight,#previewStep){width:36px;border-color:var(--thin)}
-#studio.compact #previewStep{color:var(--accent)}
-#studio.compact #editBar select{background:#191423;border-color:var(--thin);width:100%}
-#studio.compact #editBar>button{background:#2a2337;border:0}
-#studio.compact #editBar #removeStep{color:#edabb2;background:#33262f}
-#studio.compact .transport{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#studio.compact .transport :is(button,select,label){height:42px;font-size:14px;min-width:0;width:100%;justify-content:center}
-#studio.compact .tempoLabel{grid-row:1;grid-column:1}
-#studio.compact #seqMeter{grid-row:1;grid-column:2}
-#studio.compact #rhythm{grid-row:2;grid-column:1/-1}
-#studio.compact .transport select{text-align:center}
-#studio.compact #addForm{display:flex;flex-wrap:nowrap;gap:7px}
-#studio.compact #addForm input{flex:1;width:0;padding-inline:10px;font-size:16px;height:42px}
-#studio.compact #addForm button{width:auto;height:42px;padding-inline:12px;font-size:13px;color:var(--accent)}
-#studio.compact #suggestions{grid-template-columns:1fr;gap:16px}
-#studio.compact #suggestions h3{margin:0 0 9px;font-size:14px;color:#d4cce2}
-#studio.compact #suggestions section>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-#studio.compact #suggestions button{background:#181322;padding:10px 8px;overflow-wrap:anywhere}
-#studio.compact #suggestions button strong{font-size:16px}
-#studio.compact #studyBar{margin:0;gap:9px}
-#studio.compact #studyBar h2{display:none}
-#studio.compact #studyBar :is(select,button){width:100%;height:41px;font-size:14px}
-#studio.compact #studyHint{margin:9px 0 0}
-.inStudio #studio.compact #typeChords,.practicing #studio.compact :is(#seqUndo,#orderHint),
-.practicing #sequenceTools :is([data-tool=chord],[data-tool=ideas]){display:none}
-.inStudio #studio.compact #timeline{grid-row:2}
-.practicing #studio.compact #sequenceTools{grid-template-columns:1fr 1fr}
-@media(min-width:550px){
-  #studio.compact #timeline{grid-template-columns:repeat(6,minmax(0,1fr))}
-  #studio.compact #sendChord{justify-self:stretch}
+@media(max-width:390px){
+  #welcome{padding:18px}
+  #orientation label{font-size:13px}
+  #studio #expandSequence{width:36px}
+  #expandSequence span{display:none}
+  .transport #pulse{order:1}
+  .transport .historyActions{order:2}
+  #studio .sub{padding-inline:5px}
+  #studio .parameters select{padding-inline:3px}
+  .stepProperties strong{max-width:66px}
+  #studio #editBar select{max-width:108px}
+  #editBar>button{font-size:11px}
 }
-@media(max-width:370px){
-  #studio.compact{padding:10px}
-  #studio.compact .sequenceBar{gap:10px 5px}
-  #studio.compact .sequenceBar h2{gap:4px;font-size:14px}
-  #studio.compact #runLoop{font-size:13px;min-width:72px;padding:0 6px}
-  #studio.compact #timeline{gap:5px}
-  #studio.compact .step span{font-size:10px}
-  #studio.compact .step[data-size=medium] strong{font-size:12.5px}
-  #studio.compact #editBar .stepProperties{gap:4px;grid-template-columns:31px minmax(0,1fr) 99px 31px 31px}
-  #studio.compact #editBar :is(#moveLeft,#moveRight,#previewStep){width:31px}
-  #studio.compact #editBar :is(button,select),#sequenceTools button{font-size:12px}
-  #studio.compact #orderHint{font-size:11px}
+/* O contraste acompanha a preferência do sistema, inclusive nos diálogos. */
+@media(prefers-color-scheme:light){
+  :root{color-scheme:light;--bg:#f5f2f8;--panel:#fff;--line:#dfd9e7;--muted:#645972;--text:#271c31;--accent:#9c278f;--gold:#895716}
+  html:root,body header,body dialog{background:var(--panel);border-color:var(--line)}
+  .arrangement,.stepGhost{--inset:#f6f4fa;--field:#f5f1fa;--edge:#d6cde0;--active:#087561;--block:#eee9fa;--block-edge:#b9abd3}
+  body button,body button:hover,#range,.stringName,.state,.legend,.legend svg,.fretNumbers span,.transpose span,.transpose strong,#description,#result.empty #description,.tone,.invCard .caption,#arpeggio,.emptyRelated,.scaleResult span,.scaleResult strong,.unavailable,.paging,.positionCard small,#content p,.entry small,.custom label,.inStudio #nowPlaying,body .appInfo p,body #installPanel p,body #installPanel li{color:var(--muted)}
+  .primary,.primary:hover,#play,#runLoop,.transpose button:enabled:hover{color:white}
+  .control,.sub,select,.entry,.seg,#related button,#searchForm,#tuner,.paging button,.preview,.transpose button,#swap,.tone strong{background:var(--bg);border-color:var(--line);color:var(--text)}
+  #related button:hover,#related button[aria-pressed=true],.scaleResult:hover,.entry:hover,.invCard:has(.load:hover),#suggestions button:hover,.sub:hover,#tuner:hover,#tuning:hover{background:#fceafa;color:var(--accent)}
+  .seg button,.fretNumbers .guide,#seqError:not(:empty),#swapError:not(:empty){color:var(--text)}
+  .seg button[aria-pressed=true]{background:var(--accent)}
+  .tone:first-child strong,.tone:first-child{color:var(--gold)}
+  .marker.root,.tonic{background:#f2c675}
+  .legend .dot,.open,.ring{border:1px solid var(--muted)}
+  .diagram{background:#302839;border-radius:10px}
+  .switch:after,#metronome[aria-checked=true] .switch:after{background:#fff}
+  #tones{border-color:var(--line)}
+  input::placeholder{color:#796989}
+  #editBar #removeStep{color:#ac2748}
+  #beats b{background:#c5bdce}
+  #beats b.on{background:#8a7698}
+  #beats b:first-child.on{background:var(--accent)}
 }
-#editBar .stepProperties{display:contents}

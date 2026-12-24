@@ -10,6 +10,7 @@ const assert=require("node:assert/strict");
  page.on("pageerror",e=>errors.push(e.message));
  const source=path.resolve("dist/index.html");
  await page.goto(pathToFileURL(source).href);
+ await page.click("#confirmOrientation");
  await page.evaluate(()=>document.fonts.ready);
  const durations=await page.evaluate(async()=>{
    const ctx=new AudioContext();

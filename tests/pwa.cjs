@@ -13,6 +13,7 @@ const safari=process.argv.includes("--webkit");
     const errors=[];
     p.on("pageerror",e=>{errors.push(e.message);console.log(e.message.slice(0,140))});
     await p.goto(url);
+    await p.tap("#confirmOrientation");
     await p.waitForSelector("#stepCount");
     assert.match(await p.locator("#board .state").first().getAttribute("aria-label"),/^6ª corda/);
     const tap=sel=>p.locator(sel).first().tap();
@@ -44,7 +45,7 @@ const safari=process.argv.includes("--webkit");
     assert.equal(await p.textContent(".entry strong sup"),"(omit3)");
     await tap(".entry button");
     await tap("#settings");await p.selectOption("#notation","br");await tap("#ok");
-    await tap("#seqClear");
+    await tap("#expandSequence");await tap("#seqClear");await tap("#expandSequence");
     await tap("#arpeggio");
     assert.equal(await p.textContent("#leaveMap"),"Voltar ao acorde");
     await tap("#leaveMap");
@@ -73,7 +74,7 @@ const safari=process.argv.includes("--webkit");
       const cache=await caches.open((await caches.keys()).find(x=>x.startsWith("acordes-static-")));
       return (await cache.keys()).length;
     });
-    assert.equal(count,22);
+    assert.equal(count,27);
     for(const font of ["750 24px Outfit","700 18px Onest","400 15px Figtree"]){
       assert.ok(await p.evaluate(async spec=>(await document.fonts.load(spec)).length>0,font),font);
     }
@@ -87,7 +88,7 @@ const safari=process.argv.includes("--webkit");
     const offline=await ctx.newPage();offline.setDefaultTimeout(12000);
     offline.on("pageerror",e=>errors.push(e.message));
     await offline.goto(url);
-    await offline.waitForSelector(".step strong");
+    await offline.waitForSelector("#sequenceLine button");
     assert.match(await offline.locator("#board .state").first().getAttribute("aria-label"),/^1ª corda/);
     assert.equal(await offline.getAttribute("#board","dir"),"ltr");
     const icons=await offline.evaluate(async()=>{

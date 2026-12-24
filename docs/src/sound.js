@@ -3,14 +3,17 @@ const Guitar = /* @__PURE__ */ (() => {
   const buffers = /* @__PURE__ */ new Map();
   let lights = [];
   const recordings = /* @__PURE__ */ new Map();
-  async function voice(pitch) {
+  async function voice(pitch, instrument = "nylon") {
     if (typeof nylonSamples !== "undefined") {
-      const key = Object.keys(nylonSamples).map(Number).reduce((a, b) => Math.abs(pitch - a) <= Math.abs(pitch - b) ? a : b);
-      if (!recordings.has(key)) {
-        const data = Uint8Array.from(atob(nylonSamples[key]), (c) => c.charCodeAt(0));
-        recordings.set(key, ctx.decodeAudioData(data.buffer).catch(() => null));
+      const bank = instrument === "wah" ? "electric" : instrument;
+      const samples = bank === "nylon" ? nylonSamples : instrumentSamples[bank];
+      const key = Object.keys(samples).map(Number).reduce((a, b) => Math.abs(pitch - a) <= Math.abs(pitch - b) ? a : b);
+      const id = bank + key;
+      if (!recordings.has(id)) {
+        const data = Uint8Array.from(atob(samples[key]), (c) => c.charCodeAt(0));
+        recordings.set(id, ctx.decodeAudioData(data.buffer).catch(() => null));
       }
-      const buffer = await recordings.get(key);
+      const buffer = await recordings.get(id);
       if (buffer) return { buffer, rate: 2 ** ((pitch - key) / 12) };
     }
     return { buffer: pluck(pitch), rate: 1 };
@@ -41,6 +44,17 @@ const Guitar = /* @__PURE__ */ (() => {
     return buffer;
   }
   function stop() {
+    if (layers.size) {
+      for (const bus of layers) {
+        bus.gain.setTargetAtTime(0, ctx.currentTime, 0.012);
+        setTimeout(() => bus.disconnect(), 90);
+      }
+      layers.clear();
+      settled();
+    }
+    stopPreview();
+  }
+  function stopPreview() {
     clearTimeout(timer);
     lights.forEach(clearTimeout);
     lights = [];
@@ -79,7 +93,7 @@ const Guitar = /* @__PURE__ */ (() => {
     sourceBus.connect(output);
     reset = onEnd;
     const bus = sourceBus;
-    const voices = await Promise.all(pitches.map(voice));
+    const voices = await Promise.all(pitches.map((p) => voice(p)));
     if (bus !== sourceBus) return;
     const start = ctx.currentTime + 0.015;
     voices.forEach(({ buffer, rate }, i) => {
@@ -91,76 +105,39 @@ const Guitar = /* @__PURE__ */ (() => {
       if (onNote) lights.push(setTimeout(() => onNote(pitches[i]), (i * delay + 0.015) * 1e3));
     });
     const duration = Math.max(...voices.map(({ buffer, rate }, i) => buffer.duration / rate + i * delay));
-    timer = setTimeout(stop, Math.min(duration, 3.5 + delay * (pitches.length - 1)) * 1e3 + 20);
+    timer = setTimeout(stopPreview, Math.min(duration, 3.5 + delay * (pitches.length - 1)) * 1e3 + 20);
   }
-  let session;
-  function stopBacking() {
-    if (!session) return;
-    const old = session;
-    session = null;
-    clearInterval(old.timer);
-    old.bus.gain.setTargetAtTime(0, ctx.currentTime, 9e-3);
-    setTimeout(() => old.bus.disconnect(), 65);
+  const layers = /* @__PURE__ */ new Set();
+  let settled;
+  async function layer(pitches, volume, delay, done) {
+    if (!pitches.length) return done();
+    ready(volume);
+    const bus = ctx.createGain();
+    bus.gain.value = 0.67 / Math.sqrt(pitches.length);
+    bus.connect(output);
+    layers.add(bus);
+    settled = done;
+    const voices = await Promise.all(pitches.map((p) => voice(p)));
+    if (!layers.has(bus)) return;
+    const start = ctx.currentTime + 0.01;
+    let left = voices.length;
+    voices.forEach(({ buffer, rate }, i) => {
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.playbackRate.value = rate;
+      src.connect(bus);
+      src.onended = () => {
+        if (--left === 0 && layers.delete(bus)) {
+          bus.disconnect();
+          if (!layers.size) settled();
+        }
+      };
+      src.start(start + i * delay);
+    });
   }
-  async function backing(items, options, show, done) {
-    stopBacking();
-    stop();
-    ready(options.volume);
-    const current = session = { bus: ctx.createGain(), timer: 0 };
-    current.bus.connect(output);
-    const banks = await Promise.all(items.map((item) => Promise.all(item.pitches.map(voice))));
-    if (current !== session) return;
-    const timeline = await MusicAudio.arrange(items.map((item) => ({ beats: item.beats, voices: item.pitches.length })), options.bpm, options.meter, options.rhythm);
-    if (current !== session || !timeline.length) return;
-    const beatDuration = 60 / options.bpm;
-    const start = ctx.currentTime + 0.05;
-    let scheduled = 0, shown = -1;
-    function schedule(pos) {
-      const cursor = pos % timeline.length;
-      const { index, strong, length, notes, release, level } = timeline[cursor];
-      const when = start + pos * beatDuration;
-      if (options.click) {
-        const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.frequency.value = strong ? 1540 : 980;
-        gain.gain.setValueAtTime(strong ? 0.28 : 0.17, when);
-        gain.gain.exponentialRampToValueAtTime(1e-4, when + 0.05);
-        osc.connect(gain).connect(current.bus);
-        osc.start(when);
-        osc.stop(when + 0.055);
-      }
-      if (!notes.length) return;
-      const envelope = ctx.createGain();
-      envelope.gain.setValueAtTime(level, when);
-      envelope.gain.setTargetAtTime(0, when + release, 0.018);
-      envelope.connect(current.bus);
-      notes.forEach(([i, offset]) => {
-        const { buffer, rate } = banks[index][i];
-        const src = ctx.createBufferSource();
-        src.buffer = buffer;
-        src.playbackRate.value = rate;
-        src.connect(envelope);
-        src.start(when + offset);
-        src.stop(when + length + 0.04);
-      });
-    }
-    function tick() {
-      if (current !== session) return;
-      const exact = (ctx.currentTime - start) / beatDuration;
-      const pos = Math.floor(exact);
-      if (!options.loop && pos >= timeline.length) {
-        stopBacking();
-        done();
-        return;
-      }
-      scheduled = Math.max(scheduled, pos);
-      while (scheduled <= exact + 1.1 / beatDuration && (options.loop || scheduled < timeline.length)) schedule(scheduled++);
-      if (pos >= 0 && pos !== shown) {
-        shown = pos;
-        show(timeline[pos % timeline.length]);
-      }
-    }
-    current.timer = setInterval(tick, 30);
-    tick();
+  function audio(volume) {
+    ready(volume);
+    return { ctx, output };
   }
-  return { play, stop, backing, stopBacking };
+  return { play, stop, layer, voice, audio };
 })();

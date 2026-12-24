@@ -23,6 +23,7 @@ const paths = {
   eraser: '<path d="m3 12 9-9q1.5-1.5 3 0l6 6q1.5 1.5 0 3l-8.5 8.5H8.4L3 15q-1.5-1.5 0-3M7.5 7.5l9 9M12 20.5h10"/>',
   x: '<path d="m6 6 12 12M6 18 18 6"/>',
   play: '<path fill="currentColor" stroke="none" d="M5.5 4.5q0-2.8 2.5-1.4L21 11q1.7 1 0 2L8 20.9q-2.5 1.4-2.5-1.4Z"/>',
+  pause: '<path d="M8 5v14m8-14v14" stroke-width="4"/>',
   stop: '<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>'
 };
 function icon(name, size = 20) {
@@ -297,6 +298,11 @@ function diagram(frets, target, tuning = state.tuning) {
   return svg + "</svg>";
 }
 function listen(btn, frets, tuning = state.tuning) {
+  if (btn.id === "play" && !mapMode) {
+    btn.classList.add("playing");
+    Guitar.layer(H.pitches(frets, tuning), prefs.volume, prefs.delay, () => btn.classList.remove("playing"));
+    return;
+  }
   const same = btn === currentPlay;
   Guitar.stop();
   if (same) return;
@@ -512,16 +518,31 @@ $("settings").onclick = () => {
   };
   $("ok").onclick = closeModal;
   $("help").onclick = () => {
-    modal("Como usar", `<p>Clique em uma casa para prender a corda. Clique na mesma nota para abafar. Use o círculo ou o × ao lado do nome da corda para alternar entre solta e abafada.</p>
-    <p>As setas transpõem o acorde em meio tom na direção indicada. Use o menu Casas para mudar a área visível sem alterar o acorde. Se aparecer um número ao lado do nome da corda, clique nele para ver a nota fora da área.</p>
-    <p>Em Escalas, escolha a tônica e o tipo. Em Arpejo, veja todas as posições das notas do acorde. Toque em uma casa para ouvi-la ou use a reprodução para acompanhar a sequência. Voltar restaura a posição inicial.</p>
-    <p>Com duas notas distintas, a nota mais grave sugere a fundamental. Em G(♭5) <sup class="omission">(sem 3ª)</sup>, o Ré bemol é a quinta diminuta de Sol. Na cifra internacional, a indicação é <sup class="omission">(omit3)</sup>.</p>
-    <p>Clique na cifra para mudar a interpretação. Os intervalos são relativos à tônica. M e m indicam maior e menor, J indica justo, A indica aumentado e d indica diminuto.</p>
-    <p>Use a barra de espaço para ouvir, Ctrl + Z para desfazer e Esc para fechar um painel.</p>
-    <p>Ative o afinador e toque uma corda por vez. A barra mostra o desvio da nota mais próxima em cents. À esquerda, aperte a corda. À direita, afrouxe. O centro verde indica afinação.</p>
-    <p>O metrônomo destaca o início do compasso. Cada clique corresponde à figura indicada pelo denominador, por exemplo, uma colcheia em 6/8.</p>
+    modal("Como usar", `<p><strong>Love ${"1.5.0"}</strong> · Monte um acorde no braço ou digite uma cifra em <strong>Buscar cifra</strong>.</p>
+    <p>Toque em uma casa para prender a corda. Toque nela de novo para abafar. Use o círculo ou o × para alternar entre solta e abafada. Cada toque em <strong>Ouvir acorde</strong> soma um novo ataque ao som anterior.</p>
+    <details open><summary>Progressão de acordes</summary>
+      <p>Abra <strong>Progressões</strong> e escolha 4/4. Digite <strong>Am — Gm —</strong> e pressione Enter. Cada traço é uma pausa. Arraste a borda direita de Am sobre a primeira pausa para fazê-lo durar dois tempos.</p>
+      <p>Sem barras ou traços, cada cifra ocupa um compasso. Toque no + de uma célula para inserir um acorde ou uma pausa de um tempo. Para mover um bloco no celular, segure e arraste pelo centro.</p>
+      <p>Escolha a batida, o timbre e a execução. Toque na régua para definir o início e em <strong>Tocar</strong> para ouvir. Você pode editar ou recolher o painel enquanto a sequência toca.</p>
+      <p><strong>Pausar</strong> guarda a posição. <strong>Parar</strong> volta ao início. <strong>Loop</strong> repete a sequência. As setas curvas desfazem e refazem edições.</p>
+      <p>Em 6/8, 9/8 e 12/8, cada tempo da progressão reúne três colcheias. Os baixos tocam uma nota por vez e respeitam a inversão da cifra.</p>
+    </details>
+    <details><summary>Braço e transposição</summary>
+      <p>Mude a direção do braço e a posição da 6ª corda em Configurações. As setas transpõem o acorde em meio tom. Use Casas para mudar a região visível. Se uma nota ficar fora da tela, toque no número ao lado do nome da corda para voltar a ela.</p>
+      <p>Use a barra de espaço para ouvir, Ctrl + Z para desfazer e Esc para fechar um painel.</p>
+    </details>
+    <details><summary>Cifras, intervalos e escalas</summary>
+      <p>Toque na cifra para escolher uma interpretação. Os intervalos são relativos à tônica. M e m indicam maior e menor, J indica justo, A indica aumentado e d indica diminuto.</p>
+      <p>Com duas notas distintas, o Love sugere a mais grave como fundamental. Em G(♭5) <sup class="omission">(sem 3ª)</sup>, o Ré bemol é a quinta diminuta de Sol. Na cifra internacional, a indicação é <sup class="omission">(omit3)</sup>.</p>
+      <p>Em Escalas, escolha a tônica e o tipo. Em Arpejo, veja todas as posições das notas do acorde. Toque em uma casa para ouvi-la. Voltar restaura a posição inicial.</p>
+    </details>
+    <details><summary>Afinador e metrônomo</summary>
+      <p>Ative o afinador e toque uma corda por vez. A barra indica o desvio em cents. À esquerda, aperte a corda. À direita, afrouxe. O centro verde indica afinação.</p>
+      <p>O metrônomo acima do braço destaca o início do compasso e conta a figura do denominador. Em 6/8, ele marca seis colcheias por compasso.</p>
+    </details>
     <button id="info" class="sub">Sobre as inversões</button>
     <button id="example" class="primary">Carregar exemplo ${prefs.notation === "br" ? "C7M" : "Cmaj7"}</button>`);
+    $("modal").scrollTop = 0;
     $("info").onclick = showInversionsHelp;
     $("example").onclick = () => {
       closeModal();
@@ -555,7 +576,15 @@ $("tuning").onclick = () => {
   };
 };
 document.addEventListener("keydown", (e) => {
-  if ($("modal").open || e.target.matches("input,select")) return;
+  if (e.defaultPrevented || $("modal").open || e.target.matches("input,select")) return;
+  if (e.target.closest("#studio") && !e.altKey) {
+    if ((e.ctrlKey || e.metaKey) && ["z", "y"].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+      $(e.shiftKey || e.key.toLowerCase() === "y" ? "seqRedo" : "seqUndo").click();
+      return;
+    }
+    if (e.key.startsWith("Arrow")) return;
+  }
   if (studioMode) {
     if (e.key === "Escape") closeStudy();
     if (e.code === "Space" && !e.repeat && !e.target.matches("button:focus-visible")) {
@@ -583,3 +612,29 @@ window.addEventListener("resize", sizeBoard);
 sizeBoard();
 render();
 Practice.connect(prefs, () => write("prefs", prefs), toast);
+function chooseOrientation() {
+  const saved = read("prefs", {});
+  if (saved.orientationSet || typeof saved.flip === "boolean" || typeof saved.rightToLeft === "boolean") return;
+  const form = $("orientation"), dialog = $("welcome");
+  const preview = $("neckPreview");
+  const left = () => form.elements.namedItem("side").value === "left";
+  const top = () => form.elements.namedItem("six").value === "top";
+  function update() {
+    preview.dir = left() ? "rtl" : "ltr";
+    preview.setAttribute("aria-label", `Casa 1 à ${left() ? "direita" : "esquerda"}, sexta corda ${top() ? "em cima" : "embaixo"}`);
+    preview.innerHTML = Array.from({ length: 6 }, (_, i) => {
+      const n = top() ? 6 - i : i + 1;
+      return `<div style="--gauge:${0.8 + n * 0.44}px"><bdi>${n}ª  ${H.note(state.tuning[6 - n])}</bdi><i></i></div>`;
+    }).join("") + "<footer><b>1</b><b>2</b><b>3</b><b>4</b></footer>";
+  }
+  form.onchange = update;
+  dialog.oncancel = (e) => e.preventDefault();
+  form.onsubmit = () => {
+    Object.assign(prefs, { rightToLeft: left(), flip: top(), orientationSet: true });
+    write("prefs", prefs);
+    render();
+  };
+  update();
+  dialog.showModal();
+}
+chooseOrientation();

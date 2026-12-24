@@ -1,24 +1,27 @@
 # Love • Violão
 
-[Abrir o Love](https://love.pro.br/) · [Baixar para Windows x64](https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/Love-Windows-x64.exe) · [Versões e downloads](https://github.com/andersomviolao/LOVE.PRO/releases)
+Monte um acorde no braço ou digite a cifra para explorar posições, inversões e escalas. Crie uma progressão, escolha o acompanhamento e improvise enquanto ela toca. O Love também inclui afinador e metrônomo.
 
-Monte um acorde no braço do violão ou pesquise pela cifra. Explore inversões e escalas, crie progressões e pratique com o afinador e o metrônomo.
+**[Abrir o Love](https://love.pro.br/)** · [Instalar no celular](#instalar-no-celular) · [Baixar para Windows x64](https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/Love-Windows-x64.exe) · [Todas as versões](https://github.com/andersomviolao/LOVE.PRO/releases)
 
-**[Versão 1.4.7](https://github.com/andersomviolao/LOVE.PRO/releases/tag/v1.4.7) · 24/12/2026** — O executável para Windows ficou menor com a remoção de arquivos antigos. A análise musical mantém os resultados da versão anterior nas 2.509 combinações de notas e nas 240 escalas verificadas.
+**[Versão 1.5.0](https://github.com/andersomviolao/LOVE.PRO/releases/tag/v1.5.0) · 24/12/2026**
 
-[Primeiros passos](#primeiros-passos) · [Progressões](#progressões) · [Como a análise funciona](#como-a-análise-funciona) · [Compilar e testar](#compilar-e-testar) · [Publicar](#publicar-o-site-e-os-downloads) · [Fontes e licenças](#fontes-e-licenças)
+Edite acordes e pausas durante a reprodução, experimente 12 batidas e 8 timbres e escolha a orientação do braço com prévia ao vivo. [Experimente o editor em quatro passos](#progressões).
+
+[Primeiros passos](#primeiros-passos) · [Buscar cifras](#buscar-uma-cifra-e-explorar-o-acorde) · [Progressões](#progressões) · [Afinador e metrônomo](#afinador-e-metrônomo) · [Análise musical](#como-a-análise-funciona) · [Desenvolvimento](DESENVOLVIMENTO.md) · [Créditos](#créditos)
 
 ![Love com C7M no braço, primeira casa à direita e três inversões abaixo da progressão](preview/love.png)
 
 ## Primeiros passos
 
-1. **Monte um acorde.** Toque em uma casa para prender a corda. Toque na mesma casa para abafá-la. Ao lado do nome da corda, o × indica uma corda abafada e o círculo claro indica uma corda solta. Toque no × ou no círculo cinza para soltar a corda.
-2. **Ouça um exemplo.** Em **Configurações → Como usar**, escolha **Carregar exemplo C7M**. Clique em **Ouvir acorde** para ouvir Dó maior com sétima maior. Compare as inversões pelos botões de reprodução. Use **Limpar** para recomeçar.
-3. **Guarde a posição.** Se houver mais de uma interpretação, clique na cifra para escolher. O coração salva a posição e a afinação nos favoritos. O histórico registra acordes com pelo menos duas notas distintas após uma breve pausa.
+1. **Escolha a orientação.** Na primeira abertura, indique para que lado o braço se estende e onde fica a 6ª corda. Confira a posição da casa 1 na prévia e clique em **Confirmar**. Se já houver uma orientação salva, o Love a mantém.
+2. **Monte um acorde.** Toque em uma casa para prender a corda e de novo para abafá-la. Ao lado do nome da corda, o × indica uma corda abafada e o círculo claro indica uma corda solta. Toque no × ou no círculo cinza para soltar a corda.
+3. **Ouça um exemplo.** Em **Configurações → Como usar**, escolha **Carregar exemplo C7M**. Clique em **Ouvir acorde** para ouvir Dó maior com sétima maior. Cada clique acrescenta um novo ataque enquanto o anterior ainda soa. Compare as inversões pelos botões de reprodução.
+4. **Guarde a posição.** Se houver mais de uma interpretação, clique na cifra para escolher. O coração salva a posição e a afinação nos favoritos. O histórico registra acordes com pelo menos duas notas distintas após uma breve pausa.
 
 ### Orientação e afinação
 
-Ao reabrir o Love, o braço começa vazio, com todas as cordas abafadas, e as cifras voltam à notação brasileira. A afinação e a orientação do braço ficam salvas. Em **Configurações**, duas opções independentes vêm marcadas no primeiro acesso.
+Você pode mudar as duas opções em **Configurações**. Ao reabrir o Love, o braço começa com as cordas abafadas e as cifras voltam à notação brasileira. A afinação e a orientação ficam salvas. A interface acompanha o tema claro ou escuro do sistema.
 
 | Opção | Marcada | Desmarcada |
 | --- | --- | --- |
@@ -42,7 +45,7 @@ Favoritos, histórico, progressão e preferências ficam armazenados localmente.
 
 ## Windows
 
-[Baixe o executável portátil](https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/Love-Windows-x64.exe) e abra com dois cliques. A versão para Windows x64 requer WebView2 e funciona offline. O executável não possui assinatura digital. Para conferir o download mais recente, compare o SHA-256 do arquivo com o valor em [SHA256SUMS.txt](https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/SHA256SUMS.txt).
+[Baixe o executável portátil](https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/Love-Windows-x64.exe) e abra com dois cliques. A versão para Windows x64 requer WebView2 e funciona offline. O executável não possui assinatura digital. Consulte a versão instalada em **Configurações → Como usar**. Para [conferir o download](DESENVOLVIMENTO.md#verificar-os-downloads), compare o SHA-256 do arquivo com o valor em [SHA256SUMS.txt](https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/SHA256SUMS.txt).
 
 A biblioteca desta versão fica em `%APPDATA%\br.app.acordes.violao\biblioteca.json`. Ela guarda os favoritos, o histórico, a progressão e os ajustes locais. Feche o programa antes de copiar esse arquivo para fazer um backup.
 
@@ -59,23 +62,42 @@ Ao montar um acorde no braço pela primeira vez, o Love mostra **Inversões**. A
 
 ## Progressões
 
-![Painel de edição no celular com quatro acordes](preview/progressao-celular.png)
+1. Abra **Progressões** no topo ou toque em **Editar**. Em telas pequenas, use a seta ao lado de **Tocar**.
+2. Escolha **4/4**, digite `Am — Gm —` no campo de cifras e pressione Enter. Os traços reservam o segundo e o quarto tempos para pausas.
+3. Arraste a borda direita de **Am** até o fim do segundo tempo. O acorde passa a ocupar dois tempos. **Gm** continua no terceiro.
+4. Ative **Loop** e clique em **Tocar**. Durante a reprodução, experimente trocar **Gm**, mover a pausa ou mudar a batida.
 
-Monte um acorde no braço. Na faixa **Progressão**, logo abaixo da cifra, clique em **+ Adicionar** seguido do nome do acorde. A posição entra no fim da lista e permanece no braço. Você pode alterar as notas e adicionar a próxima posição. Cada entrada guarda as casas, as cordas soltas ou abafadas, a afinação e a interpretação escolhida. O programa salva a sequência e seus controles neste dispositivo.
+![Dois compassos na linha do tempo. O cursor amarelo passa por Am em verde enquanto Dm7 está selecionado em rosa.](preview/progressao.png)
 
-Clique em **Progressões** no topo para abrir o editor. O botão fica rosa enquanto o editor está aberto. Clique nele novamente para recolher. Também é possível usar **Editar** e **Recolher** na própria seção ou a seta ao lado de **Tocar** no celular.
+O cursor amarelo mostra onde a sequência está. O verde indica o bloco em execução e o contorno rosa identifica a seleção para edição. Clique na régua para escolher o ponto de partida. Com o painel recolhido, toque em uma cifra para editá-la. Expandir ou recolher mantém a reprodução na mesma posição.
 
-No computador, digite uma ou várias cifras no editor e pressione Enter. No celular, toque primeiro em **Digitar cifras**. Com a sequência vazia, você também pode escolher um dos exemplos, como `Dm7 G7 C7M`. Um toque curto em um cartão abre **Acorde**. As outras opções do painel móvel são **Ritmo**, **Sugestões** e **Escalas**.
+### Editar a sequência
 
-Para mudar a ordem, segure o cartão até ele se destacar, arraste até a posição desejada e solte. A duração, a afinação e a posição de cada acorde acompanham a mudança. Para cancelar, solte longe da sequência. Use a seta curva da progressão para desfazer. Também é possível mover o acorde selecionado pelas setas de edição. Durante a reprodução, pare primeiro para editar.
+| Ação | Como fazer |
+| --- | --- |
+| Adicionar a posição do braço | Monte o acorde e use **+ Adicionar**. O Love guarda as casas, as cordas abafadas, a afinação e a interpretação escolhida. |
+| Digitar várias cifras | Separe as cifras por espaços para dar um compasso a cada uma. Se a entrada contiver uma barra vertical ou uma pausa, cada item ocupa um tempo. A barra inclinada em `C/E` continua indicando o baixo. |
+| Preencher uma célula | Toque no **+** da célula vazia e informe uma cifra ou escolha **Inserir pausa**. Uma pausa tem listras e um traço. **+ Pausa** acrescenta um tempo de silêncio ao fim. |
+| Mover ou reordenar | Arraste o centro do bloco. No celular, segure antes de mover. Solte sobre outro acorde para reordenar. Para cancelar, solte fora da faixa ou pressione Esc. |
+| Mudar a duração | Arraste a borda esquerda ou direita ou use o seletor de duração. Acordes podem atravessar compassos e ocupar pausas disponíveis. A borda para antes de outro acorde. |
+| Trocar, duplicar ou remover | Selecione o bloco e use os controles abaixo da linha do tempo. **No braço** recupera a posição e a afinação salvas. As setas curvas desfazem e refazem edições. |
+| Alterar a extensão | **+ Compasso** acrescenta espaço ao fim. **− Compasso** remove o último compasso e pede confirmação se houver conteúdo. Deslize a linha do tempo para navegar. |
 
-Selecione um cartão para editar o acorde.
+[Ver o editor no celular](preview/progressao-celular.png)
 
-- **No braço** recupera a posição e a afinação salvas. Você também pode trocar a cifra, mover, duplicar ou remover o acorde.
-- **Duração** aceita um compasso ou um valor fixo de 1 a 16 tempos. Com **1 compasso**, a duração acompanha as mudanças de compasso.
-- **Sugestões** permite acrescentar um acorde ao fim da sequência ou substituir o selecionado mantendo a duração. Ouça a mudança junto com a melodia para avaliar o resultado.
+### Reprodução e acompanhamento
 
-Use **Tocar** para ouvir a sequência com batida, arpejo ou acorde sustentado. Ative **Metrônomo** para ouvir a marcação e **Loop** para repetir a sequência.
+**Tocar** inicia a sequência. **Pausar** guarda a posição para **Retomar** e **Parar** volta ao início. **Loop** inclui as pausas e os compassos que você acrescentou. As células vazias desenhadas apenas para completar o último compasso ficam fora da repetição.
+
+A duração **1 compasso** acompanha a fórmula escolhida. Durações numéricas permanecem fixas em tempos. Em 6/8, 9/8 e 12/8, o BPM da progressão conta respectivamente dois, três e quatro tempos por compasso, cada um com três colcheias. O [metrônomo acima do braço](#afinador-e-metrônomo) conta cada colcheia separadamente.
+
+- **Batidas** — Marcação simples, pop, pop rock, rock, reggae, samba, bossa nova, blues, funk, balada, country e dedilhado simples.
+- **Violões, guitarras e pianos** — Escolha violão de nylon ou de aço, guitarra limpa ou com wah-wah, piano acústico ou elétrico. Use batida rítmica, acorde completo, dedilhado, arpejo ascendente, descendente ou alternado, ou a fundamental. O seletor de batida fica desativado nas opções **Acorde completo** e **Dedilhado**, que têm articulação própria.
+- **Contrabaixo elétrico e baixo acústico** — Toque a fundamental, combine-a com a quinta ou a oitava ou use arpejos de duas, três ou quatro notas. O baixo toca uma nota por vez e respeita inversões. Em `C/E`, começa em Mi.
+
+Abra **Sugestões e substituições** para acrescentar um acorde ou substituir o selecionado sem mudar sua duração. **Escalas para improvisar** permite escolher o mapa do braço.
+
+A progressão e os controles ficam salvos neste dispositivo. O Love lê as sequências antigas e grava o novo formato na próxima edição. Para voltar a usar uma versão anterior no Windows, guarde antes uma [cópia da biblioteca](#windows). Consulte os [detalhes da migração e do áudio](AUDIO.md#tempo-musical-e-armazenamento).
 
 ### Improvisar sobre a progressão
 
@@ -97,7 +119,7 @@ Nos dois modos, as setas mudam a tonalidade do mapa. Clique nas casas para ouvir
 
 Toque uma corda por vez. O afinador é cromático, com referência Lá4 = 440 Hz. Confira a nota e a oitava antes de ajustar a corda. Na afinação padrão, as cordas da sexta para a primeira são **E2, A2, D3, G3, B3 e E4**. O indicador mostra o desvio da nota mais próxima em cents (100 cents = 1 semitom). À esquerda o som está abaixo da nota e à direita, acima. O centro verde indica até 4 cents de desvio. Em ambiente ruidoso, aproxime o violão do microfone e pause o metrônomo ou use fones.
 
-**Metrônomo** fica acima do braço. Use o interruptor para ligar e desligar. Digite de 20 a 300 BPM ou ajuste pelo − e +. Escolha o compasso na lista. O primeiro clique é mais forte. Em 6/8, 9/8 e 12/8, há um acento secundário a cada grupo de três colcheias. O BPM conta os cliques, um por figura do denominador. O andamento e o compasso ficam salvos, mas os dois recursos de áudio começam desligados.
+**Metrônomo** fica acima do braço. Use o interruptor para ligar e desligar. Digite de 20 a 300 BPM ou ajuste pelo − e +. Escolha o compasso na lista. O primeiro clique é mais forte. Em 6/8, 9/8 e 12/8, há um acento secundário a cada grupo de três colcheias. Nesse metrônomo, o BPM conta os cliques, um por figura do denominador. O andamento e o compasso ficam salvos, mas os dois recursos de áudio começam desligados.
 
 ## Como a análise funciona
 
@@ -126,64 +148,15 @@ Nos diagramas verticais, as cordas vão da sexta à primeira, da esquerda para a
 
 ## Estrutura do projeto
 
-O [repositório LOVE.PRO](https://github.com/andersomviolao/LOVE.PRO) reúne o código, a documentação, os testes e o site. A pasta local `LOVE.PRO` é a própria cópia de trabalho do GitHub. Faça as alterações nessa pasta e envie os commits para o mesmo repositório.
+A aplicação usa Rust, WebAssembly, TypeScript e Tauri. Consulte a [organização do repositório](DESENVOLVIMENTO.md#estrutura-do-projeto) e o [guia de progressões, áudio e licenças](AUDIO.md).
 
-| Caminho a partir da raiz | Função |
-| --- | --- |
-| [engine/](engine/) | Motor musical em Rust, compilado para código nativo e WebAssembly. |
-| [web/](web/) | Interface compartilhada, estilos, TypeScript, imagens, sons e fontes. |
-| [src-tauri/](src-tauri/) | Janela do Windows, biblioteca local e planejamento da reprodução em Rust nativo. |
-| [mobile/](mobile/) | Instalação do aplicativo web, ajustes para telas móveis, manifesto e cache offline. |
-| [tests/](tests/) | Testes de interface, áudio, gestos e funcionamento offline. Os testes nativos acompanham o código Rust. |
-| [docs/](docs/) | Site pronto para publicação, gerado por [pwa.cjs](pwa.cjs) e versionado no GitHub. |
-| `dist/` e `Love.exe` | Interface gerada por [build.cjs](build.cjs) e executável portátil. Ambos ficam fora do controle de versão. |
+### Compilar e testar
 
-Edite a interface em `web/` e as adaptações para celular em `mobile/`. A compilação recria `dist/` do zero para impedir que arquivos antigos entrem no executável. Guarde os arquivos de origem fora dessa pasta. Para atualizar o site, gere `docs/` a partir das fontes.
+O [guia de desenvolvimento](DESENVOLVIMENTO.md#compilar-e-testar) reúne os pré-requisitos, os comandos para Windows e PWA e os testes de interface, áudio e funcionamento offline.
 
-## Compilar e testar
+### Publicar o site e os downloads
 
-Em um novo ambiente Windows x64, instale Git, Node.js com npm, Rust estável via rustup, as ferramentas de C++ do Visual Studio com Windows SDK e o WebView2. Para obter a primeira cópia, execute no PowerShell os comandos abaixo. Se a pasta `LOVE.PRO` já existe, abra o PowerShell nela e prossiga com a instalação das dependências.
-
-```powershell
-git clone https://github.com/andersomviolao/LOVE.PRO.git
-Set-Location -LiteralPath .\LOVE.PRO
-```
-
-Instale as dependências na raiz do projeto, onde fica [compilar.ps1](compilar.ps1).
-
-```powershell
-rustup target add wasm32-unknown-unknown
-npm.cmd ci
-```
-
-Feche o executável antes de substituí-lo. O primeiro comando compila o Love para Windows e executa os testes nativos, musicais e de interface. O segundo gera o site e testa a reabertura offline. Os testes da interface usam o Edge com Playwright e simulam a entrada de microfone.
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\compilar.ps1 -Testar
-powershell -NoProfile -ExecutionPolicy Bypass -File .\compilar.ps1 -Pwa -Testar
-```
-
-Para gerar apenas o executável, use o primeiro comando sem `-Testar`. Para exportar apenas o site com as ferramentas disponíveis no PATH, use `npm run pwa`.
-
-O script `compilar.ps1` verifica os tipos antes de compilar e interrompe a geração se o TypeScript detectar variáveis locais ou parâmetros sem uso. Para executar só essa verificação após instalar as dependências, use `npx tsc`.
-
-| Verificação adicional | Comando |
-| --- | --- |
-| Arrastar cartões entre fileiras, desfazer e preservar a duração | `node tests/reorder.cjs` |
-| Instalação e cache no caminho `/LOVE.PRO/` do GitHub Pages | `node tests/pwa.cjs --pages` |
-| Interface e cache no WebKit do Playwright | `node tests/pwa.cjs --webkit` |
-
-O teste com WebKit exige o navegador de teste instalado. No Windows, ele pode não oferecer Web Audio. Confira a reprodução, o microfone e o uso em modo avião em um aparelho físico.
-
-## Publicar o site e os downloads
-
-A branch `main` alimenta o [Cloudflare Pages](https://love.pro.br/) e o [GitHub Pages](https://andersomviolao.github.io/LOVE.PRO/). Os dois servem a pasta `docs/` do mesmo repositório. O pacote já contém o motor WebAssembly, os ícones, o manifesto, as amostras em MP3 e os arquivos para uso offline.
-
-1. Edite os arquivos de origem. Se alterar [o símbolo do Love](web/assets/icon.svg), execute `node icons.cjs` antes da compilação. Ao alterar as fontes, confira os [créditos e as licenças](#fontes-e-licenças).
-2. Para uma nova versão, alinhe a numeração em `package.json`, `package-lock.json`, nos arquivos `Cargo.toml` e `Cargo.lock` de `engine/` e `src-tauri/`, e em `src-tauri/tauri.conf.json`. Atualize as notas da versão e as imagens do guia quando necessário.
-3. Compile e teste as versões afetadas. Para mudanças no site, gere `docs/` pelo script e inclua a saída no mesmo commit das fontes. Confira `git status` e `git diff` antes de enviar para `origin/main`.
-4. Após o envio, compare a revisão `acordes-version` de [docs/index.html](docs/index.html) com a servida por [love.pro.br](https://love.pro.br/), [www.love.pro.br](https://www.love.pro.br/) e pelo [GitHub Pages](https://andersomviolao.github.io/LOVE.PRO/). Essa revisão identifica o conteúdo do cache e pode permanecer igual em atualizações só de documentação.
-5. Para distribuir uma nova versão, publique a tag correspondente em [GitHub Releases](https://github.com/andersomviolao/LOVE.PRO/releases). Anexe `Love-Windows-x64.exe`, `Love-Web.zip` com o conteúdo de `docs/` e `SHA256SUMS.txt`. Confira os downloads e os hashes. O botão de download do site usa o nome fixo do executável.
+Consulte o [processo de publicação](DESENVOLVIMENTO.md#publicar-o-site-e-os-downloads). Para hospedar uma cópia, baixe o [pacote web](https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/Love-Web.zip) e sirva o conteúdo por HTTPS.
 
 ## Créditos
 
@@ -206,6 +179,10 @@ Os avisos de direitos autorais e os textos integrais das licenças estão em [we
 O timbre de nylon usa 12 gravações de [Nylon Guitar Single Notes, de j_e_f_f_g](https://freesound.org/people/j_e_f_f_g/packs/20356/), disponibilizadas sob [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Cada nota usa a amostra mais próxima, com ajuste de altura. Se a decodificação falhar, o Love pode sintetizar a nota localmente.
 
 Os sons 361573, 361574, 361576, 361577, 361579, 361580, 361581, 361582, 361584, 361585, 361586 e 361588 foram convertidos para mono e normalizados. O aplicativo para Windows usa Vorbis e a versão web usa MP3.
+
+### Novos timbres e ritmos
+
+A progressão inclui 64 notas isoladas CC0 de Meta Creative Audio, FreePats e Karoryfer Samples e 11 padrões MIDI transcritos de gravações originais geradas com o Sound. Veja [fontes, créditos, licenças e alterações](AUDIO.md#bancos-de-notas-isoladas).
 
 ### Referências visuais
 

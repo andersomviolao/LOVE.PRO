@@ -7,6 +7,7 @@ try {
  const page=await browser.newPage();
  page.on('pageerror',e=>console.error(e));
  await page.goto(pathToFileURL(path.resolve("dist/index.html")).href);
+ await page.click("#confirmOrientation");
  await page.evaluate(()=>document.fonts.ready);
  for(let [width,height] of [[1440,900],[1280,720],[390,844],[1024,768],[1920,1080]]) {
    await page.setViewportSize({width,height});

@@ -122,43 +122,71 @@
     change(found.shape,{fit:true});
   };
 
-  // A sequência guarda a posição e a afinação de cada acorde, inclusive
-  // quando o músico volta ao braço e muda a afinação para o próximo.
-  let items=read("sequence",[]),selected=0,playing=false,active=-1,prior;
-  let config={bpm:prefs.bpm,meter:prefs.meter,click:false,loop:true,rhythm:"strum",...read("transport",{})};
-  const history=[];
-  let analyses=[],whole=[],following=[],scaleChoice="",contextIndex=-1;
-  const barLength=()=>parseInt(config.meter,10);
-  const duration=s=>s.beats||barLength();
+  const S=Sequence;
+  const config=Rhythm.settings(read("transport",{}),prefs.bpm,prefs.meter);
+  let track=S.load(read("sequence",[]),config.meter);
+  config.meter=track.meter;
+  let selected=0,active=-1,prior;
+  type Revision={track:Track;selected:number};
+  const history:Revision[]=[],future:Revision[]=[];
+  let analyses:Chord[]=[],whole=[],following=[],scaleChoice="",contextIndex=-1;
+  const timeline=new Timeline({
+    select:i=>{
+      selected=i;scaleChoice="";
+      expand(true);drawStudio();timeline.reveal(track.clips[i].start);
+    },
+    insert:tick=>symbolDialog(tick),
+    seek:tick=>{
+      if(tick>=S.length(track)){setStatus("Adicione um acorde, pausa ou compasso para tocar daqui.");return;}
+      player.seek(tick);transport();
+    },
+    drop:commit, warn:setStatus
+  });
+  const player=new TransportPlayer(mark,stop,()=>{stop();setStatus("Não foi possível iniciar o áudio.");});
+  const barLength=()=>S.meter(track.meter).bar;
+  const snapshot=():Revision=>({track,selected});
+  function setStatus(message:string){$("seqError").textContent=message;}
   function storeSeq(){
-    write("sequence",items);
+    write("sequence",track);
     write("transport",config);
   }
-  function setStatus(msg){$("seqError").textContent=msg;}
-  function commit(list,focus) {
-    stop();
-    history.push({items,selected});
-    if(history.length>60)history.shift();
-    items=list;
-    selected=Math.min(Math.max(focus,0),Math.max(0,items.length-1));
+  function updateScore(){
+    if(!track.clips.length){stop();return;}
+    if(player.running)player.update(track,analyses,config,prefs.volume);
+    else if(player.position>=S.length(track))player.seek(0);
+  }
+  function apply(next:Revision){
+    track=next.track;
+    selected=Math.max(0,Math.min(next.selected,track.clips.length-1));
+    config.meter=track.meter;
     scaleChoice="";
-    storeSeq();
-    drawStudio();
+    storeSeq();drawStudio();updateScore();
+    if(track.clips[selected])timeline.reveal(track.clips[selected].start);
   }
-  function push(list) {
-    commit([...items,...list],items.length+list.length-1);
+  function commit(clips:Clip[],focus:number,changes:Partial<Track>={}){
+    history.push(snapshot());
+    if(history.length>60)history.shift();
+    future.length=0;
+    apply({track:{...track,...changes,clips},selected:focus});
   }
-  function addInput(text) {
+  function push(shapes:(Shape|null)[],perBeat=false){
+    const clips=track.clips.slice();
+    for(const shape of shapes){
+      clips.push({shape,start:S.tail(clips),ticks:shape && !perBeat?barLength():S.unit,bar:!!shape && !perBeat});
+    }
+    commit(clips,clips.length-1);
+  }
+  function addInput(text:string){
     const names=text.trim().replace(/\s*\((sem\s*[35]ª?|omit[35])\)/g,(_,mark)=>"("+mark.replace(/\s/g,"")+")").split(/[\s|;→]+/).filter(Boolean);
     if(!names.length){$("addSymbols").focus();return;}
     const shapes=[];
-    for(const name of names) {
+    for(const name of names){
+      if(/^[-−—]$/.test(name)){shapes.push(null);continue;}
       const item=resolve(name);
       if(!item){setStatus("Confira a cifra “"+name+"”. A sequência não foi alterada.");return;}
       shapes.push(item.shape);
     }
-    push(shapes);$("addSymbols").value="";
-    if(compact.matches){$("addSymbols").blur();chooseTool("chord");}
+    push(shapes,shapes.includes(null) || text.includes("|"));$("addSymbols").value="";
   }
   let lastNotation="";
   syncProgression=()=>{
@@ -166,68 +194,49 @@
     const add=$("sendChord");
     add.disabled=!canAdd;
     add.innerHTML=canAdd?"<span>+ Adicionar "+symbolHTML(chord.symbol)+"</span>":"+ Adicionar acorde";
-    add.title=canAdd?"Adicionar "+chord.symbol+" à progressão com esta posição e afinação":"Monte um acorde no braço para adicioná-lo";
+    add.title=canAdd?"Adicionar "+chord.symbol+" com esta posição e afinação":"Monte um acorde no braço para adicioná-lo";
     const notation=prefs.notation+"|"+prefs.style;
-    if(lastNotation!==notation){
-      lastNotation=notation;
-      drawStudio();
-    }
+    if(lastNotation!==notation){lastNotation=notation;harmonicCache=new WeakMap();drawStudio();}
   };
   $("sendChord").onclick=()=>{
     if(mapMode || !chord || chord.tones.length<2)return;
-    // Guarde a digitação exata, inclusive cordas soltas, abafadas e o baixo.
-    const snapshot=structuredClone({...state,root:chord.root});
-    push([snapshot]);
-    toast(chord.symbol+" adicionado à progressão · "+items.length+" "+(items.length===1?"acorde":"acordes"));
+    push([structuredClone({...state,root:chord.root})]);
+    toast(chord.symbol+" adicionado à progressão");
   };
   $("addForm").onsubmit=e=>{e.preventDefault();addInput($("addSymbols").value);};
-  $("seqUndo").onclick=()=>{
-    if(!history.length)return;
-    stop();
-    ({items,selected}=history.pop());
-    scaleChoice="";storeSeq();drawStudio();
+  $("seqUndo").onclick=()=>{if(history.length){future.push(snapshot());apply(history.pop());}};
+  $("seqRedo").onclick=()=>{if(future.length){history.push(snapshot());apply(future.pop());}};
+  $("seqClear").onclick=()=>commit([],0,{bars:0});
+  $("addRest").onclick=()=>push([null]);
+  $("addBar").onclick=()=>{
+    const bars=S.bars(track)+1;
+    commit(track.clips,selected,{bars});
+    timeline.reveal((bars-1)*barLength());
   };
-  $("seqClear").onclick=()=>commit([],0);
-  // O celular e a janela larga compartilham a mesma sequência e os controles.
-  const compact=matchMedia("(max-width: 820px), (pointer: coarse) and (max-width: 1024px)");
-  const toolButtons=$("sequenceTools").querySelectorAll("button");
-  const transport=document.querySelector<HTMLElement>("#studio .transport");
-  const entry=$("typeChords");
-  function chooseTool(tool:string){
-    $("editor").dataset.tool=tool;
-    for(const btn of toolButtons)btn.setAttribute("aria-pressed",String(btn.dataset.tool===tool));
-    const typing=tool==="input" && !$("editor").hidden;
-    entry.setAttribute("aria-expanded",String(typing));
-    entry.textContent=typing?"Fechar cifras":"Digitar cifras";
-    setStatus("");
-  }
-  function arrangeEditor(){
-    $("studio").classList.toggle("compact",compact.matches);
-    if(compact.matches){
-      $("runLoop").before($("seqUndo"));
-      $("orderHint").append($("seqClear"));
-    }else transport.append($("seqUndo"),$("seqClear"));
-    $("addSymbols").placeholder=compact.matches?"Ex.: Dm7 G7 C7M":"Digite cifras, como Dm7 G7 C7M";
-    $("addForm").querySelector("button").textContent=compact.matches?"Adicionar":"+ Adicionar cifras";
-    chooseTool(!items.length?"input":playing?"scales":"chord");
-    revealStep(selected);
-  }
-  compact.addEventListener("change",arrangeEditor);
-  for(const button of toolButtons)button.onclick=()=>chooseTool(button.dataset.tool);
-  entry.onclick=()=>{
-    if(entry.getAttribute("aria-expanded")==="true"){
-      if(items.length)chooseTool("chord");else expand(false);
-    }else{
-      expand(true);chooseTool("input");$("addSymbols").focus();
-    }
+  $("removeBar").onclick=()=>{
+    const n=S.bars(track)-1;
+    const remove=()=>{
+      const next=S.removeBar(track,n);
+      commit(next.clips,selected,next);
+    };
+    if(S.tail(track.clips)<=n*barLength())return remove();
+    modal("Remover compasso "+(n+1)+"?",'<p>Os trechos dentro deste compasso serão removidos. Você pode desfazer essa alteração.</p><button id="confirmBar" class="primary">Remover compasso</button>');
+    $("confirmBar").onclick=()=>{closeModal();remove();};
   };
   function expand(open:boolean){
     $("editor").hidden=!open;
-    chooseTool(!items.length?"input":playing?"scales":"chord");
+    $("sequenceLine").hidden=open;
+    const quick=$("quickActions");
+    quick.hidden=open;
+    if(open){
+      document.querySelector(".transport").prepend($("runLoop"));
+      $("entryRow").prepend($("sendChord"));
+    }else quick.append($("sendChord"),$("runLoop"));
     for(const button of [$("progressions"),$("expandSequence")])button.setAttribute("aria-expanded",String(open));
     $("expandSequence").querySelector("span").textContent=open?"Recolher":"Editar";
     $("expandSequence").title=open?"Recolher edição":"Editar progressão";
     $("expandSequence").setAttribute("aria-label",$("expandSequence").title);
+    if(open)timeline.reveal(player.running?player.position:track.clips[selected]?.start??0);
   }
   $("expandSequence").onclick=$("progressions").onclick=e=>{
     const open=$("editor").hidden;
@@ -235,7 +244,7 @@
     if(open && e.currentTarget===$("progressions"))$("studio").scrollIntoView({block:"nearest",behavior:"smooth"});
   };
   function enterStudy(){
-    if(!items.length || studioMode)return;
+    if(!analyses.some(Boolean) || studioMode)return;
     Guitar.stop();
     prior={mapMode,mapRoot,mapType,start,previousStart};
     studioMode=true;
@@ -246,7 +255,6 @@
     $("leaveMap").lastChild.textContent="Voltar";
     $("sendChord").disabled=true;
     drawStudy();
-    document.querySelector(".instrument").scrollIntoView({block:"nearest"});
   }
   function leaveStudy(){
     if(!studioMode)return;
@@ -259,121 +267,94 @@
     start=Math.min(25-cols,start);
     render();
   }
-  closeStudy=()=>{stop();leaveStudy();};
+  closeStudy=leaveStudy;
   $("studyToggle").onclick=()=>studioMode?closeStudy():enterStudy();
   function editButton(id,text,title,disabled=false) {
     return `<button type="button" class="sub" id="${id}" aria-label="${title}" title="${title}" ${disabled?"disabled":""}>${text}</button>`;
   }
-  function moveStep(from:number,to:number){
-    if(playing||from===to||from<0||to<0||Math.max(from,to)>=items.length)return;
-    const list=items.slice();
-    const [item]=list.splice(from,1);
-    list.splice(to,0,item);
-    commit(list,to);
-    $("orderStatus").textContent=analyses[to].symbol+" na posição "+(to+1)+" de "+items.length;
-  }
-  const cancelDrag=enableStepDrag($("timeline"),()=>!playing && items.length>1,moveStep);
-
   for(const example of ["Dm7 G7 C7M","C G Am F","Bm7(b5) E7 Am7"]){
     const btn=document.createElement("button");
     btn.className="sub";btn.textContent=example;
     btn.onclick=()=>addInput(example);
     document.querySelector(".starter div").append(btn);
   }
-  function revealStep(index:number){
-    const list=$("timeline"),card=list.children[index] as HTMLElement;
-    if(!card)return;
-    if(compact.matches){
-      if(card.offsetTop<list.scrollTop)list.scrollTop=card.offsetTop;
-      else if(card.offsetTop+card.offsetHeight>list.scrollTop+list.clientHeight)
-        list.scrollTop=card.offsetTop+card.offsetHeight-list.clientHeight;
-      return;
-    }
-    if(card.offsetLeft<list.scrollLeft)list.scrollLeft=card.offsetLeft;
-    else if(card.offsetLeft+card.offsetWidth>list.scrollLeft+list.clientWidth)
-      list.scrollLeft=card.offsetLeft+card.offsetWidth-list.clientWidth;
+  function replace(shape:Shape|null){
+    commit(track.clips.map((s,i)=>i===selected?{...s,shape}:s),selected);
   }
-  function drawTimeline(){
-    cancelDrag();
-    const list=$("timeline");
-    list.replaceChildren();
-    $("seqUndo").disabled=!history.length;
-    $("seqClear").disabled=$("runLoop").disabled=!items.length;
-    $("stepCount").textContent=String(items.length);
-    $("studio").classList.toggle("hasSteps",!!items.length);
-    $("orderHint").classList.toggle("canMove",items.length>1);
-    if(!items.length)chooseTool("input");
-    else if($("editor").dataset.tool==="input" && !$("addSymbols").value)chooseTool("chord");
-    $("editBar").hidden=!items.length;
-    const starter=document.querySelector<HTMLElement>(".starter");
-    starter.hidden=!!items.length;
-    if(!items.length) {
-      list.innerHTML='<span class="emptySequence">Monte um acorde no braço ou digite cifras em Editar.</span>';
-      return;
-    }
-    items.forEach((item,i)=>{
-      const card=document.createElement("button");
-      const count=duration(item);
-      card.className="step";
-      card.title=analyses[i].symbol+" · Segure e arraste para reordenar";
-      card.dataset.size=analyses[i].symbol.length>7?"long":analyses[i].symbol.length>4?"medium":"normal";
-      card.setAttribute("aria-label",(i+1)+" de "+items.length+", "+analyses[i].symbol+", "+count+(count===1?" tempo":" tempos"));
-      card.setAttribute("aria-pressed",String(i===selected));
-      card.innerHTML=`<small>${String(i+1).padStart(2,"0")}</small><strong>${symbolHTML(analyses[i].symbol)}</strong><span>${count} ${count===1?"tempo":"tempos"}</span><b></b>`;
-      card.onclick=()=>{
-        if(playing)return;
-        selected=i;scaleChoice="";expand(true);
-        drawTimeline();suggest();drawStudy();
-      };
-      list.append(card);
-    });
-    revealStep(selected);
-    const item=items[selected];
+  function symbolDialog(tick?:number){
+    const item=tick===undefined?track.clips[selected]:null;
+    modal(item?"Trocar cifra":"Adicionar neste tempo",`<form id="swapForm"><input id="swap" aria-label="Cifra" placeholder="Digite a cifra" autocomplete="off" maxlength="28"><button class="primary">Aplicar</button></form><button class="sub" id="restHere">Inserir pausa</button><p id="swapError" role="alert"></p>`);
+    $("swap").value=item?analyses[selected]?.symbol??"":"";
+    $("swap").select();
+    const applyShape=(shape:Shape|null)=>{
+      if(item)replace(shape);
+      else{
+        const added={shape,start:tick,ticks:S.unit};
+        const list=S.place(track.clips,added);
+        if(!list){$("swapError").textContent="Este tempo já está ocupado.";return;}
+        commit(list,list.indexOf(added));
+      }
+      closeModal();
+    };
+    $("restHere").onclick=()=>applyShape(null);
+    $("swapForm").onsubmit=e=>{
+      e.preventDefault();
+      const match=resolve($("swap").value,item?.shape?.tuning??state.tuning);
+      if(!match){$("swapError").textContent="Não encontrei esta cifra na afinação selecionada.";return;}
+      applyShape(match.shape);
+    };
+  }
+  function drawEditor(){
+    const {clips}=track;
+    const item=clips[selected];
+    $("editBar").hidden=!item;
+    if(!item)return;
+    const name=analyses[selected]?.symbol??"Pausa";
+    const beats=item.ticks/S.unit;
+    const durations=Array.from({length:Math.max(16,Math.ceil(beats)+1)},(_,i)=>i+1);
+    if(!Number.isInteger(beats))durations.unshift(beats);
     $("editBar").innerHTML=`<div class="stepProperties">
-      ${editButton("previewStep",icon("play",16),"Ouvir acorde selecionado")}
-      <strong class="${analyses[selected].symbol.length>4?'wide':''}">${symbolHTML(analyses[selected].symbol)}</strong>
-      <select id="duration" aria-label="Duração do acorde"><option value="0">1 compasso</option>${Array.from({length:16},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+(i?" tempos":" tempo")+'</option>').join("")}</select>
-      ${editButton("moveLeft",icon("back",16),"Mover para a esquerda",!selected)}
-      ${editButton("moveRight",icon("forward",16),"Mover para a direita",selected===items.length-1)}</div>
-      ${editButton("loadStep","No braço","Carregar esta posição no braço")}
-      ${editButton("replaceStep","Trocar","Trocar cifra")}
-      ${editButton("duplicate","Duplicar","Duplicar acorde")}
-      ${editButton("removeStep","Remover","Remover acorde")}`;
-    $("duration").value=String(item.beats||0);
+      ${editButton("previewStep",icon("play",16),"Ouvir acorde selecionado",!item.shape)}
+      <strong>${symbolHTML(name)}</strong>
+      <select id="duration" aria-label="Duração"><option value="0">1 compasso</option>${durations.map(n=>'<option value="'+n+'">'+Number(n.toFixed(2)).toLocaleString("pt-BR")+(n===1?" tempo":" tempos")+'</option>').join("")}</select>
+      ${editButton("moveLeft",icon("back",16),"Mover para a esquerda",!selected && item.start===0)}
+      ${editButton("moveRight",icon("forward",16),"Mover para a direita")}</div>
+      ${editButton("loadStep","No braço","Carregar esta posição no braço",!item.shape)}
+      ${editButton("replaceStep","Trocar","Trocar cifra ou pausa")}
+      ${editButton("duplicate","Duplicar","Duplicar bloco")}
+      ${editButton("removeStep","Remover","Excluir o bloco sem mover os demais")}`;
+    $("duration").value=String(item.bar?0:beats);
     $("duration").onchange=()=>{
-      const list=items.slice();
-      list[selected]={...item,beats:Number($("duration").value)};
-      commit(list,selected);
+      const n=Number($("duration").value);
+      const result=S.resize(clips,selected,"right",item.start+(n?n*S.unit:barLength()),!n);
+      if(result)commit(result.clips,result.focus);
+      else{
+        $("duration").value=String(item.bar?0:beats);
+        setStatus("Sem espaço para essa duração. Mova o próximo bloco ou escolha um valor menor.");
+      }
     };
-    $("previewStep").onclick=()=>Guitar.play(notesOf(item),prefs.volume,prefs.delay);
-    $("moveLeft").onclick=()=>moveStep(selected,selected-1);
-    $("moveRight").onclick=()=>moveStep(selected,selected+1);
-    $("duplicate").onclick=()=>commit([...items.slice(0,selected+1),item,...items.slice(selected+1)],selected+1);
-    $("removeStep").onclick=()=>commit(items.filter((_,i)=>selected!==i),selected);
+    $("previewStep").onclick=()=>Guitar.play(notesOf(item.shape),prefs.volume,prefs.delay);
+    function shiftBy(delta:number){
+      const next=selected+delta;
+      const moved=S.move(clips,selected,item.start+delta*S.unit);
+      if(moved)commit(moved.clips,moved.focus);
+      else if(clips[next])commit(S.reorder(clips,selected,next),next);
+    }
+    $("moveLeft").onclick=()=>shiftBy(-1);
+    $("moveRight").onclick=()=>shiftBy(1);
+    $("duplicate").onclick=()=>commit(S.duplicate(clips,selected),selected+1);
+    $("removeStep").onclick=()=>commit(clips.filter((_,i)=>selected!==i),selected);
     $("loadStep").onclick=()=>{
-      const {beats,...shape}=structuredClone(item);
-      fitted(shape);
+      leaveStudy();
+      fitted(structuredClone(item.shape));
     };
-    $("replaceStep").onclick=()=>{
-      modal("Trocar cifra",'<form id="swapForm"><input id="swap" aria-label="Nova cifra" autocomplete="off" maxlength="28"><button class="primary">Aplicar</button></form><p id="swapError"></p>');
-      $("swap").value=analyses[selected].symbol;
-      $("swap").select();
-      $("swapForm").onsubmit=e=>{
-        e.preventDefault();
-        const match=resolve($("swap").value,item.tuning);
-        if(!match) {$("swapError").textContent="Não encontrei esta cifra na afinação selecionada.";return;}
-        closeModal();replace(match.shape);
-      };
-    };
+    $("replaceStep").onclick=()=>symbolDialog();
   }
-  function replace(shape){
-    commit(items.map((s,i)=>i===selected?{...shape,beats:s.beats}:s),selected);
-  }
-
   function suggest(){
     const area=$("suggestions");
     area.replaceChildren();
-    if(!items.length)return;
+    const chords=analyses.filter(Boolean);
+    if(!chords.length)return;
     function group(title,choices,next) {
       const section=document.createElement("section");
       section.innerHTML=`<h3>${symbolHTML(title)}</h3><div></div>`;
@@ -388,22 +369,22 @@
       if(!choices.length)row.textContent="Sem sugestão para esta posição.";
       area.append(section);
     }
-    const next=T.next(analyses).flatMap(n=>{
+    const next=T.next(chords).flatMap(n=>{
       const rec=resolve(n.symbol);
       return rec?[{...rec,why:n.why}]:[];
     });
     group("Próximos acordes",next,true);
-    group("Substituir "+analyses[selected].symbol,findSubs(analyses[selected],analyses,selected,items[selected].tuning),false);
+    if(analyses[selected])group("Substituir "+analyses[selected].symbol,findSubs(analyses[selected],chords,chords.indexOf(analyses[selected]),track.clips[selected].shape.tuning),false);
   }
   function drawStudy(){
-    const show=!!items.length;
+    const show=analyses.some(Boolean);
     $("studyBar").hidden=$("studyHint").hidden=!show;
     if(!show)return;
     const scope=$("scope");
     scope.options[0].disabled=!whole.length;
     if(!whole.length)scope.value="each";
     const follow=scope.value==="each";
-    const i=follow && playing && active>=0 ? active:selected;
+    const i=follow && player.running && analyses[active]?active:analyses[selected]?selected:analyses.findIndex(Boolean);
     contextIndex=i;
     const scales=follow?following[i]:whole;
     const list=scales.length?scales:[{name:"Cromática",type:"Cromática",root:analyses[i].root}];
@@ -417,13 +398,14 @@
     sizeBoard();
     chord=H.scale(mapRoot,mapType,prefs.style);
     drawBoard();
-    updateNow(playing && active>=0 ? active:selected);
+    updateNow(player.running?active:selected);
   }
   function updateNow(index) {
-    const name=analyses[index].symbol;
-    const next=analyses[index+1] || (config.loop && items.length>1 ? analyses[0]:null);
+    const name=analyses[index]?.symbol??"Pausa";
+    const followingIndex=analyses.findIndex((c,i)=>i>index && !!c);
+    const next=followingIndex>=0?analyses[followingIndex]:config.loop && analyses.length>1?analyses.find(Boolean):null;
     $("nowPlaying").innerHTML=`<strong>${symbolHTML(name)}</strong>${next?" → "+symbolHTML(next.symbol):""}`;
-    const current=analyses[index].tones.map(t=>t.pc);
+    const current=analyses[index]?.tones.map(t=>t.pc)??[];
     $("board").querySelectorAll<HTMLElement>(".cell[aria-pressed=true]").forEach(el=>{
       const pc=H.mod(state.tuning[+el.dataset.i]+Number(el.dataset.f));
       el.classList.toggle("chordTone",current.includes(pc));
@@ -431,214 +413,110 @@
   }
   $("scope").onchange=()=>{scaleChoice="";drawStudy();};
   $("studyScale").onchange=()=>{scaleChoice=$("studyScale").selectedOptions[0].textContent;drawStudy();};
-  function mark(index,beat) {
-    const cards=$("timeline").children;
-    if(active!==index) {
-      if(active>=0)cards[active]?.classList.remove("running");
-      active=index;
-      updateNow(index);
-      revealStep(index);
-    }
-    cards[index].classList.add("running");
-    (cards[index].lastElementChild as HTMLElement).style.width=100*(beat+1)/duration(items[index])+"%";
-    if($("scope").value==="each" && contextIndex!==index) drawStudy();
+  function mark(tick:number){
+    const index=timeline.paint(tick,player.running);
+    if(index===active)return;
+    active=index;
+    if(studioMode)updateNow(index);
+    if(index>=0 && analyses[index] && $("scope").value==="each" && contextIndex!==index)drawStudy();
   }
-  function stop() {
-    Guitar.stopBacking();
-    playing=false;
-    document.body.classList.remove("practicing");
-    $("runLoop").innerHTML=icon("play",17)+"Tocar";
-    $("timeline").querySelector(".running")?.classList.remove("running");
+  function transport(){
+    const running=player.running;
+    document.body.classList.toggle("practicing",running);
+    $("runLoop").innerHTML=running?icon("pause",16)+"Pausar":icon("play",16)+(player.position?"Retomar":"Tocar");
+    $("runLoop").title=running?"Pausar nesta posição":"Iniciar ou retomar a progressão";
+  }
+  function stop(){
+    player.stop();
     active=-1;
+    transport();
     leaveStudy();
-    revealStep(selected);
+    $("timeline").scrollLeft=0;
   }
   function play(){
-    if(!items.length)return;
+    if(!track.clips.length)return;
     if($("metronome").getAttribute("aria-checked")==="true")$("metronome").click();
     if($("tuner").getAttribute("aria-pressed")==="true")$("tuner").click();
+    setStatus("");
     enterStudy();
-    cancelDrag();
-    playing=true;
-    if(compact.matches && $("editor").dataset.tool!=="rhythm")chooseTool("scales");
-    document.body.classList.add("practicing");
-    $("timeline").scrollLeft=0;
-    $("runLoop").innerHTML=icon("stop",17)+"Parar";
-    Guitar.backing(items.map(item=>({pitches:notesOf(item),beats:duration(item)})),
-      {...config,meter:barLength(),volume:prefs.volume},
-      ({index,beat})=>mark(index,beat),stop).catch(()=>{stop();setStatus("Não foi possível iniciar o áudio.");});
+    timeline.resumeFollow();
+    player.update(track,analyses,config,prefs.volume);
+    transport();
   }
-  $("runLoop").onclick=()=>playing?stop():play();
+  $("runLoop").onclick=()=>{
+    if(player.running){player.pause();transport();leaveStudy();}
+    else play();
+  };
+  $("stopSequence").onclick=stop;
   $("seqMeter").innerHTML=$("meter").innerHTML;
+  $("instrument").innerHTML=options(Rhythm.instruments,config.instrument);
+  $("rhythm").innerHTML=options(Rhythm.styles,config.rhythm);
   function sync(){
-    $("seqTempo").value=config.bpm;
+    $("seqTempo").value=String(config.bpm);
     $("seqMeter").value=config.meter;
+    const metric=S.meter(config.meter);
+    const description=metric.beats+" tempos por compasso · BPM por "+metric.pulse;
+    $("seqMeter").title=$("seqTempo").title=description;
+    $("position").title="Compasso · tempo. "+description;
     $("rhythm").value=config.rhythm;
-    $("pulse").setAttribute("aria-pressed",config.click);
-    $("loop").setAttribute("aria-pressed",config.loop);
+    $("instrument").value=config.instrument;
+    $("mode").innerHTML=options(Rhythm.modes(config.instrument),config.mode);
+    $("rhythm").disabled=config.mode==="hold" || config.mode==="finger";
+    $("pulse").setAttribute("aria-pressed",String(config.click));
+    $("loop").setAttribute("aria-pressed",String(config.loop));
   }
-  function updateConfig(key,value) {
-    const resume=playing;
-    stop();config[key]=value;storeSeq();sync();drawTimeline();
-    if(resume)play();
+  function configure(values:Partial<Transport>){
+    Object.assign(config,values);
+    write("transport",config);sync();
+    if(player.running)updateScore();
   }
-  $("seqTempo").onchange=e=>updateConfig("bpm",Math.min(300,Math.max(20,Math.round(+(e.target as HTMLInputElement | HTMLSelectElement).value)||config.bpm)));
-  $("seqMeter").onchange=e=>updateConfig("meter",(e.target as HTMLInputElement | HTMLSelectElement).value);
-  $("rhythm").onchange=e=>updateConfig("rhythm",(e.target as HTMLInputElement | HTMLSelectElement).value);
-  $("loop").onclick=()=>updateConfig("loop",!config.loop);
-  $("pulse").onclick=()=>updateConfig("click",!config.click);
+  $("seqTempo").onchange=()=>configure({bpm:Math.min(300,Math.max(20,Math.round(+$("seqTempo").value)||config.bpm))});
+  $("seqMeter").onchange=()=>{
+    const next=S.remeter(track,$("seqMeter").value);
+    commit(next.clips,selected,next);
+  };
+  $("rhythm").onchange=()=>configure({rhythm:$("rhythm").value});
+  $("instrument").onchange=()=>{
+    const instrument=$("instrument").value;
+    const mode=Rhythm.bass(instrument)===Rhythm.bass(config.instrument)?config.mode:Rhythm.bass(instrument)?"root":"strum";
+    configure({instrument,mode});
+  };
+  $("mode").onchange=()=>configure({mode:$("mode").value});
+  $("loop").onclick=()=>configure({loop:!config.loop});
+  $("pulse").onclick=()=>configure({click:!config.click});
+  // Os objetos de posição são imutáveis e sobrevivem a movimentos e redimensionamentos.
+  let harmonicCache=new WeakMap<Shape,{chord:Chord;scales:ScaleInfo[]}>();
+  function examine(shape:Shape){
+    if(!harmonicCache.has(shape)){
+      const chord=selectedChord(shape);
+      harmonicCache.set(shape,{chord,scales:T.compatible([chord])});
+    }
+    return harmonicCache.get(shape);
+  }
   function drawStudio(){
     setStatus("");
-    analyses=items.map(selectedChord);
-    whole=T.compatible(analyses);
-    following=analyses.map(c=>T.compatible([c]));
+    const {clips}=track;
+    analyses=clips.map(c=>c.shape?examine(c.shape).chord:null);
+    const chords=analyses.filter(Boolean);
+    whole=chords.length?T.compatible(chords):[];
+    following=clips.map(c=>c.shape?examine(c.shape).scales:[]);
     if(whole.length && $("scope").options[0].disabled)$("scope").value="all";
-    sync();drawTimeline();suggest();drawStudy();
+    $("seqUndo").disabled=!history.length;
+    $("seqRedo").disabled=!future.length;
+    $("seqClear").disabled=$("removeBar").disabled=!S.length(track);
+    $("runLoop").disabled=!clips.length;
+    $("stepCount").textContent=String(chords.length);
+    $("ideas").hidden=$("improvise").hidden=!chords.length;
+    document.querySelector<HTMLElement>(".starter").hidden=!!clips.length;
+    if(!chords.length)leaveStudy();
+    sync();timeline.draw(track,analyses,selected);drawEditor();
+    active=timeline.paint(player.position,player.running);
+    suggest();drawStudy();
   }
   window.addEventListener("pagehide",stop);
-  for(const el of [$("range"),$("notes"),$("intervals")]) {
-    el.addEventListener(el.id==="range"?"change":"click",()=>{
-      if(studioMode && items.length)updateNow(active>=0?active:selected);
-    });
-  }
-  window.addEventListener("resize",()=>{if(studioMode && items.length)updateNow(active>=0?active:selected);});
-  arrangeEditor();
+  function refreshBoard(){if(studioMode)updateNow(player.running?active:selected);}
+  for(const el of [$("range"),$("notes"),$("intervals")])el.addEventListener(el.id==="range"?"change":"click",refreshBoard);
+  window.addEventListener("resize",refreshBoard);
   relatedView();
   syncProgression();
 })();
-
-// Use eventos de toque não passivos apenas na sequência. Um deslize antes
-// da espera é uma rolagem normal. Uma vez levantado, o cartão segue o dedo.
-function enableStepDrag(list:HTMLElement,enabled:()=>boolean,move:(from:number,to:number)=>void){
-  type Point={clientX:number;clientY:number};
-  type Drag={
-    source:HTMLElement; cards:HTMLElement[]; from:number; to:number;
-    x:number; y:number; timer:number; ghost?:HTMLElement;
-    frame?:number; pointer?:number; touch?:number;
-  };
-  let drag:Drag|null=null;
-  let suppressClick=false;
-  function start(target:EventTarget,p:Point,pointer?:number,touch?:number){
-    suppressClick=false;
-    if(!enabled()||drag)return;
-    const source=(target as Element).closest<HTMLElement>(".step");
-    if(!source || !list.contains(source))return;
-    const cards=Array.from(list.children) as HTMLElement[];
-    const from=cards.indexOf(source);
-    const current:Drag={source,cards,from,to:from,x:p.clientX,y:p.clientY,pointer,touch,timer:0};
-    drag=current;
-    current.timer=window.setTimeout(()=>{
-      if(drag!==current || !enabled() || !source.isConnected)return cancel();
-      const box=source.getBoundingClientRect();
-      const ghost=source.cloneNode(true) as HTMLElement;
-      ghost.classList.add("stepGhost");
-      ghost.setAttribute("aria-hidden","true");
-      ghost.tabIndex=-1;
-      ghost.style.width=box.width+"px";
-      ghost.style.height=box.height+"px";
-      document.body.append(ghost);
-      current.ghost=ghost;
-      source.classList.add("lifted");
-      list.classList.add("ordering");
-      cards.forEach((card,i)=>card.style.order=String(i));
-      suppressClick=true;
-      if(pointer!==undefined && source.hasPointerCapture(pointer)===false){
-        try{source.setPointerCapture(pointer);}catch{cancel();return;}
-      }
-      position(current);
-      current.frame=requestAnimationFrame(autoScroll);
-    },pointer===undefined?330:220);
-  }
-  function position(d:Drag){
-    const box=list.getBoundingClientRect();
-    const outside=d.x<box.left-36 || d.x>box.right+36 || d.y<box.top-48 || d.y>box.bottom+48;
-    d.ghost.style.transform="translate3d("+d.x+"px,"+d.y+"px,0) translate(-50%,"+(d.touch===undefined?"-58%":"-93%")+") scale(1.06)";
-    d.ghost.classList.toggle("outside",outside);
-    if(outside){d.to=-1;return;}
-    // Calcule a posição visual, inclusive depois de uma quebra de linha.
-    let nearest=Infinity,index=d.from;
-    for(const card of d.cards){
-      const rect=card.getBoundingClientRect();
-      const distance=Math.hypot(d.x-rect.left-rect.width/2,d.y-rect.top-rect.height/2);
-      if(distance<nearest){nearest=distance;index=Number(card.style.order);}
-    }
-    if(d.to===index)return;
-    d.to=index;
-    const order=d.cards.slice();
-    order.splice(d.from,1);
-    order.splice(index,0,d.source);
-    order.forEach((card,i)=>card.style.order=String(i));
-  }
-  function autoScroll(){
-    const d=drag;
-    if(!d?.ghost)return;
-    const rect=list.getBoundingClientRect();
-    const speed=(pos:number,low:number,high:number)=>pos<low+22?-6:pos>high-22?6:0;
-    if(d.to>=0){
-      const x=list.scrollLeft,y=list.scrollTop;
-      if(list.scrollWidth>list.clientWidth)list.scrollLeft+=speed(d.x,rect.left,rect.right);
-      if(list.scrollHeight>list.clientHeight)list.scrollTop+=speed(d.y,rect.top,rect.bottom);
-      if(x!==list.scrollLeft||y!==list.scrollTop)position(d);
-    }
-    d.frame=requestAnimationFrame(autoScroll);
-  }
-  function update(p:Point,e:Event){
-    const d=drag;
-    if(!d)return;
-    if(!d.ghost){
-      if(Math.hypot(p.clientX-d.x,p.clientY-d.y)>9)cancel();
-      return;
-    }
-    if(e.cancelable)e.preventDefault();
-    d.x=p.clientX;d.y=p.clientY;
-    position(d);
-  }
-  function finish(drop:boolean){
-    const d=drag;
-    if(!d)return;
-    drag=null;
-    clearTimeout(d.timer);
-    if(!d.ghost)return;
-    cancelAnimationFrame(d.frame);
-    d.ghost.remove();
-    d.cards.forEach(card=>card.style.removeProperty("order"));
-    d.source.classList.remove("lifted");
-    list.classList.remove("ordering");
-    if(d.pointer!==undefined && d.source.hasPointerCapture(d.pointer))d.source.releasePointerCapture(d.pointer);
-    if(drop && d.to>=0 && enabled())move(d.from,d.to);
-  }
-  function cancel(){finish(false);}
-  list.addEventListener("click",event=>{
-    if(suppressClick && event.detail){event.stopImmediatePropagation();event.preventDefault();suppressClick=false;}
-  },true);
-  list.addEventListener("contextmenu",event=>{if(enabled())event.preventDefault();});
-  list.addEventListener("touchstart",event=>{
-    if(event.touches.length!==1)return cancel();
-    const p=event.touches[0];
-    start(event.target,p,undefined,p.identifier);
-  },{passive:true});
-  list.addEventListener("touchmove",event=>{
-    if(!drag)return;
-    const p=event.touches[0];
-    if(event.touches.length!==1 || p.identifier!==drag.touch)return cancel();
-    update(p,event);
-  },{passive:false});
-  list.addEventListener("touchend",event=>{
-    if(!drag || drag.touch===undefined)return;
-    if(drag.ghost && event.cancelable)event.preventDefault();
-    finish(!event.touches.length);
-  },{passive:false});
-  list.addEventListener("touchcancel",cancel);
-  list.addEventListener("pointerdown",e=>{
-    if(e.pointerType!=="touch" && e.button===0)start(e.target,e,e.pointerId);
-  });
-  window.addEventListener("pointermove",e=>{if(drag?.pointer===e.pointerId)update(e,e);});
-  window.addEventListener("pointerup",e=>{if(drag?.pointer===e.pointerId)finish(true);});
-  list.addEventListener("pointercancel",e=>{if(drag?.pointer===e.pointerId)cancel();});
-  window.addEventListener("keydown",e=>{if(e.key==="Escape" && drag){cancel();e.stopImmediatePropagation();}},true);
-  document.addEventListener("touchstart",event=>{if(event.touches.length>1)cancel();},{passive:true,capture:true});
-  window.addEventListener("blur",cancel);
-  window.addEventListener("pagehide",cancel);
-  window.addEventListener("resize",cancel);
-  return cancel;
-}

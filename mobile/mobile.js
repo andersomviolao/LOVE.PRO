@@ -3,6 +3,7 @@
   if(!window.AudioContext && window.webkitAudioContext)window.AudioContext=window.webkitAudioContext;
   if(!window.AudioContext){
     const explain=()=>toast("O áudio não está disponível neste navegador. No iPhone, abra no Safari.");
+    Guitar.layer=async (_notes,_volume,_delay,done)=>{done();explain();};
     Guitar.play=async (_notes,_volume,_delay,done)=>{if(done){done();explain();}};
     document.addEventListener("click",event=>{
       if(event.target.closest?.("#runLoop,#tuner,#metronome,#previewStep")){
