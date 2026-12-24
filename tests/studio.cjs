@@ -11,6 +11,12 @@ const assert=require("node:assert/strict");
  page.setDefaultTimeout(9000);
  await page.goto(pathToFileURL(source).href);
  const click=selector=>page.locator(selector).first().click();
+ const checkEditor=async open=>{
+   assert.equal(await page.isVisible("#editor"),open);
+   for(const button of ["#progressions","#expandSequence"])
+     assert.equal(await page.getAttribute(button,"aria-expanded"),String(open));
+   assert.equal(await page.textContent("#expandSequence span"),open?"Recolher":"Editar");
+ };
  const shot=async id=>{await page.waitForTimeout(200);await page.screenshot({path:path.join(process.env.TEMP,"acordes-"+id+".png"),fullPage:true});};
  async function checkWidths(mode) {
   for(const width of [320,360,375,390,430,480,540,580,650,735,760,780,820,835,865,918,960,1024,1280,1366]){
@@ -33,6 +39,11 @@ const assert=require("node:assert/strict");
  const fret=(i,n)=>click('.cell[data-i="'+i+'"][data-f="'+n+'"]');
  for(const i of [1,2,3,4])await fret(i,2);
  assert.equal(await page.textContent("#symbol"),"B7(4/9)");
+ for(const view of ["shapes","subs","scales","inv"]){
+   await click(`#related [data-view="${view}"] svg`);
+   assert.equal(await page.getAttribute("#cards","data-view"),view);
+   assert.equal(await page.getAttribute("#related [aria-pressed=true]","data-view"),view);
+ }
  await click("#sendChord");
  assert.equal(await page.locator(".step strong").textContent(),"B7(4/9)");
  assert.equal(await page.locator(".cell[aria-pressed=true]").count(),4);
@@ -63,8 +74,12 @@ const assert=require("node:assert/strict");
  await click("#sendChord");
  assert.equal(await page.locator(".instrument").isVisible(),true);
  assert.equal(await page.locator("#timeline").isVisible(),true);
- assert.equal(await page.locator("#editor").isHidden(),true);
- await click("#progressions");
+ await checkEditor(false);
+ await click("#progressions");await checkEditor(true);
+ await click("#progressions");await checkEditor(false);
+ await click("#expandSequence");await checkEditor(true);
+ await click("#progressions");await checkEditor(false);
+ await click("#progressions");await checkEditor(true);
  assert.equal(await page.locator(".step strong").first().textContent(),"C/E");
  await click("#seqClear");
  await shot("emptyStudio");
@@ -94,7 +109,7 @@ const assert=require("node:assert/strict");
  await click("#seqUndo");await click("#suggestions section:last-child button");
  await click("#suggestions section:first-child button");
  assert.equal(await page.locator(".step").count(),4);
- await click("#expandSequence");assert.equal(await page.textContent("#symbol"),"C/E");
+ await click("#expandSequence");await checkEditor(false);assert.equal(await page.textContent("#symbol"),"C/E");
  await page.reload();await click("#progressions");
  assert.equal(await page.locator(".step").count(),4);
  await click("#seqClear");await click(".starter button:last-child");

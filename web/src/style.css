@@ -41,6 +41,8 @@ h1,h2{font-size:21px;font-weight:660;letter-spacing:-.5px;gap:11px;margin:0}
 .range svg{position:absolute;right:1px;pointer-events:none;color:#b8afc9}
 #range option{background:var(--panel)}
 .transpose{display:flex;align-items:center;gap:14px}
+.instrument:has(#board[dir=rtl]) .transpose{flex-direction:row-reverse}
+.instrument:has(#board[dir=rtl]) .transpose svg{transform:scaleX(-1)}
 .transpose span{font-size:14px;color:#c7c0d2;font-weight:500}
 .transpose strong{font-weight:680;color:#f2eefa}
 .transpose button{background:#35233a;border:1px solid #623965;border-radius:9px;color:var(--accent);width:42px;height:34px}
@@ -50,23 +52,23 @@ h1,h2{font-size:21px;font-weight:660;letter-spacing:-.5px;gap:11px;margin:0}
 #tuning{padding:0 12px;gap:10px}
 #tuning:hover,.sub:hover{background:#35303e}
 #tuning svg:last-child{color:#b8b8bf}
-#board{margin:20px 0 16px;position:relative;padding-left:70px}
+#board{margin:20px 0 16px;position:relative;padding-inline-start:70px}
 .neck{position:relative;background:#302821 url('../assets/ebony.webp') center/cover;border-radius:3px;box-shadow:inset 0 7px 14px #0e090878,inset 0 -8px 12px #0b0606a1,0 3px 8px #0004;border-block:2px solid #49352b}
 .nut,.wire{position:absolute;top:0;height:100%;pointer-events:none}
-.wire{width:4px;transform:translateX(-50%);border-radius:1px;background:linear-gradient(90deg,#645f58,#c6c6c2 27%,#e0dfd9 45%,#938f87 73%,#504e49);box-shadow:2px 0 3px #110a0873}
-.nut{left:-6px;width:12px;border-radius:3px;background:linear-gradient(90deg,#8e877d,#e8e4de 22%,#fcf8f1 60%,#ada89d);box-shadow:3px 0 4px #16100a80}
+.wire{width:4px;margin-inline-start:-2px;border-radius:1px;background:linear-gradient(90deg,#645f58,#c6c6c2 27%,#e0dfd9 45%,#938f87 73%,#504e49);box-shadow:2px 0 3px #110a0873}
+.nut{inset-inline-start:-6px;width:12px;border-radius:3px;background:linear-gradient(90deg,#8e877d,#e8e4de 22%,#fcf8f1 60%,#ada89d);box-shadow:3px 0 4px #16100a80}
 .string{position:relative;display:flex;align-items:center;height:var(--row)}
-.string:before{content:'';position:absolute;left:-7px;right:-2px;top:50%;transform:translateY(-50%);height:var(--gauge);background:linear-gradient(#efedf5b5,#fbffffb0 18%,#ede8f539 47%,#dbd4e552 72%,#f3f6f8ad 96%);box-shadow:0 3px 4px #0c0606d9,0 1px 1px #171614;pointer-events:none}
+.string:before{content:'';position:absolute;inset-inline:-7px -2px;top:50%;transform:translateY(-50%);height:var(--gauge);background:linear-gradient(#efedf5b5,#fbffffb0 18%,#ede8f539 47%,#dbd4e552 72%,#f3f6f8ad 96%);box-shadow:0 3px 4px #0c0606d9,0 1px 1px #171614;pointer-events:none}
 .string.wound:before{background:repeating-linear-gradient(100deg,#322c3c4f 0 .45px,transparent .7px 1.75px),linear-gradient(#909195,#f7f9fc 25%,#d9d7df 46%,#a7a4ae 72%,#6a6772)}
-.stringName{position:absolute;left:-69px;width:16px;text-align:center;color:#c5c5cb;font-size:15px;font-weight:600}
-.state{position:absolute;left:-50px;width:40px;height:100%;color:#dedee4}
+.stringName{position:absolute;inset-inline-start:-69px;width:16px;text-align:center;color:#c5c5cb;font-size:15px;font-weight:600}
+.state{position:absolute;inset-inline-start:-50px;width:40px;height:100%;color:#dedee4}
 .state:hover{color:var(--accent)}
 .state .ring{width:17px;height:17px;border:2px solid currentColor;border-radius:50%}
 .state .ring.ghost{width:13px;height:13px;border-width:1.5px;color:#777580}
 .state:hover .ring.ghost{color:inherit}
 .state .ring.root{color:var(--gold)}
 .state .outside{font-size:13px;font-weight:700;color:var(--accent)}
-.cell{position:relative;height:100%;flex:none}
+.cell{position:relative;height:100%;flex:none;direction:ltr}
 .marker{height:var(--marker);min-width:var(--marker);padding:0 4px;border-radius:40px;display:grid;place-items:center;background:#f8f6fd;color:#211b17;font-size:15px;font-weight:800;letter-spacing:-.35px;box-shadow:0 2px 5px #10060082,inset 0 -2px 1px #0002,0 0 0 1px #3824104d}
 .marker.root{background:var(--gold);box-shadow:0 2px 6px #120500b0,inset 0 -2px 2px #a16a2155,0 0 0 3px #f2c67540}
 .marker.long{font-size:12px}
@@ -155,11 +157,11 @@ dialog::backdrop{background:#050507aa;backdrop-filter:blur(4px)}
 .entry strong{font-size:19px;color:var(--accent)}
 .entry small{font-size:13px;color:#c0c0c8}
 select,.sub{background:#282235;border:1px solid #43414b;padding:9px;border-radius:8px;font-size:14px}
-.row{min-height:38px}
+.row{min-height:38px;text-wrap:balance}
 .custom{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .custom label{display:grid;gap:5px;font-size:13px;color:#ccc}
 input{accent-color:var(--accent);width:124px}
-input[type=checkbox]{width:18px;height:18px}
+input[type=checkbox]{width:18px;height:18px;flex-shrink:0}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#393740;color:white;padding:11px 17px;border-radius:10px;box-shadow:0 5px 40px #0006;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:12;width:max-content;max-width:90vw}
 #toast.show{opacity:1}
 .metro,.tempo,.tempo label,.meter,#beats,.scale{display:flex;align-items:center}
@@ -247,7 +249,7 @@ input[type=checkbox]{width:18px;height:18px}
   .container{width:94%}.actions{gap:6px}
   .control{font-size:12px}#tuning{gap:4px;padding:0 8px}
   #clear{font-size:13px;gap:3px}
-  #board{padding-left:55px;margin:17px 0 10px}.stringName{left:-59px}.state{left:-46px}
+  #board{padding-inline-start:55px;margin:17px 0 10px}.stringName{inset-inline-start:-59px}.state{inset-inline-start:-46px}
   .legend{gap:10px;font-size:12px}.legend span{gap:5px}.seg button{font-size:12px;padding:0 10px}
   #result{display:grid;grid-template-columns:1fr auto;padding:18px;gap:18px}
   .chord{max-width:100%;min-width:0;grid-column:1/-1}.chordLine{margin-bottom:3px}
@@ -293,7 +295,7 @@ input[type=checkbox]{width:18px;height:18px}
   .metro{gap:3px}.tempo .icon{width:22px}#metronome{font-size:12px;gap:5px}.tempo label{gap:1px;font-size:10px}
   #meter{width:55px;padding-left:6px}.meter svg{right:3px}
 }
-@media(max-width:350px){.actions span{display:none}#clear svg{display:block}.actions button{width:32px}.row{flex-wrap:wrap}}
+@media(max-width:350px){.actions span{display:none}#clear svg{display:block}.actions button{width:32px}.row:has(select){flex-wrap:wrap}}
 @media(min-width:761px) and (max-width:1160px){
   #result:not(.empty){flex-wrap:wrap;gap:14px 22px}
   .chord{min-width:23%;max-width:37%}

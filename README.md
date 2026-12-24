@@ -25,12 +25,12 @@ A biblioteca desta versão fica em `%APPDATA%\br.app.acordes.violao\biblioteca.j
 
 ## Primeiros passos
 
-1. O Love abre com a notação brasileira e todas as cordas abafadas, mesmo que você tenha montado um acorde ou escolhido a notação internacional na sessão anterior. No primeiro acesso, a 6ª corda (Mi grave na afinação padrão) fica no topo do braço.
+1. O Love abre com a notação brasileira e todas as cordas abafadas, mesmo que você tenha montado um acorde ou escolhido a notação internacional na sessão anterior. Por padrão, a 6ª corda (Mi grave na afinação padrão) fica no topo e as casas são numeradas da direita para a esquerda.
 2. Para experimentar **C7M**, Dó maior com sétima maior, abra **Configurações → Como usar → Carregar exemplo C7M**. Clique em **Ouvir acorde** ou em um botão de reprodução nas inversões. Use **Limpar** para recomeçar.
-3. Clique em uma casa para selecionar uma nota. Clique na mesma casa para abafar. À esquerda, o × indica uma corda abafada e o círculo claro indica uma corda solta. Ao prender uma nota, o círculo fica menor e cinza. Clique nesse controle para soltar a corda.
-4. Use o menu **Casas** para mudar a região do braço até a casa 24. Um número à esquerda indica uma nota fora da área visível. Clique nele para voltar àquela casa.
+3. Clique em uma casa para selecionar uma nota. Clique na mesma casa para abafar. Ao lado do nome da corda, o × indica uma corda abafada e o círculo claro indica uma corda solta. Ao prender uma nota, o círculo fica menor e cinza. Clique nesse controle para soltar a corda.
+4. Use o menu **Casas** para mudar a região do braço até a casa 24. Um número ao lado do nome da corda indica uma nota fora da área visível. Clique nele para voltar àquela casa.
 5. Clique na cifra para escolher outra interpretação. Use o coração para guardar a posição e a afinação. O histórico registra acordes de pelo menos duas notas distintas após uma pausa.
-6. Em **Configurações**, escolha a grafia, o volume, a reprodução simultânea, a batida ou o arpejo. Para colocar a 1ª corda no topo, desmarque **6ª corda no topo**. O Love guarda essa escolha no dispositivo. Use **Afinação padrão** para selecionar outra afinação ou definir seis alturas personalizadas.
+6. Em **Configurações**, desmarque **Braço da direita para a esquerda** para colocar a primeira casa à esquerda. Para colocar a 1ª corda no topo, desmarque **6ª corda no topo**. O Love salva as duas escolhas de forma independente no dispositivo. Ali também é possível ajustar a grafia, o volume e a reprodução. Use **Afinação padrão** para selecionar outra afinação ou definir seis alturas personalizadas.
 
 Para reproduzir o desenho de referência, comece em **Limpar** e marque a segunda casa das quatro cordas centrais. Na afinação padrão, a sequência da sexta para a primeira corda é **× 2 2 2 2 ×**. As notas são Si, Mi, Lá e Dó sustenido. A leitura sugerida é **B9sus4**, também exibida como **B7(4/9)** em *Configurações → Cifras → Brasileira*. A quarta substitui a terça e não há quinta nessa posição. A sétima é Lá.
 
@@ -38,8 +38,10 @@ Para reproduzir o desenho de referência, comece em **Limpar** e marque a segund
 
 Em **Buscar cifra**, digite por exemplo `C7M(9)`, `Dm7`, `G7(b9)`, `Bm7(b5)` ou `C/E` e pressione Enter. A busca aceita também símbolos internacionais como `Cmaj9`. Uma nona adicionada pode ser escrita como `C(9)` ou `Cadd9`. A cifra `C9` inclui a sétima menor.
 
-- **Montagens** mostra posições para as mesmas notas e o mesmo baixo, ordenadas pela facilidade estimada. O filtro de região considera a primeira casa pressionada. As posições são estimativas e a pestana é identificada pelo modelo de digitação. Uma quinta justa pode ser omitida se um acorde extenso não couber inteiro no braço.
+Depois de montar ou buscar um acorde, use os quatro botões abaixo de **Progressão**. O contorno rosa indica a opção selecionada.
+
 - **Inversões** muda o baixo para a terça, quinta ou sétima.
+- **Montagens** mostra posições para as mesmas notas e o mesmo baixo, ordenadas pela facilidade estimada. O filtro de região considera a primeira casa pressionada. As posições são estimativas e a pestana é identificada pelo modelo de digitação. Uma quinta justa pode ser omitida se um acorde extenso não couber inteiro no braço.
 - **Substitutos** sugere mudanças de cor, acordes relativos e outras opções como a substituição por trítono. Ouça com o botão de reprodução ou aplique pelo cartão. Use Desfazer para comparar.
 - **Escalas compatíveis** lista escalas que contêm todas as notas do acorde. Clique em uma para vê-la no braço.
 
@@ -49,7 +51,9 @@ Em **Buscar cifra**, digite por exemplo `C7M(9)`, `Dm7`, `G7(b9)`, `Bm7(b5)` ou 
 
 Monte um acorde no braço. Na faixa **Progressão**, logo abaixo da cifra, clique em **+ Adicionar** seguido do nome do acorde. A posição entra no fim da lista e permanece no braço. Você pode alterar as notas e adicionar a próxima posição. Cada entrada guarda as casas, as cordas soltas ou abafadas, a afinação e a interpretação escolhida. O programa salva a sequência e seus controles neste dispositivo.
 
-No celular, toque em **Digitar cifras** para inserir uma ou várias cifras (por exemplo, `Dm7 G7 C7M`). O toque curto em um cartão abre **Acorde**. As outras opções do painel são **Ritmo**, **Sugestões** e **Escalas**. A seta ao lado de **Tocar** abre ou recolhe o editor. Em telas largas, use **Editar** ou o atalho **Progressões** no topo.
+Clique em **Progressões** no topo para abrir o editor. O botão fica rosa enquanto o editor está aberto. Clique nele novamente para recolher. Também é possível usar **Editar** e **Recolher** na própria seção ou a seta ao lado de **Tocar** no celular.
+
+No celular, toque em **Digitar cifras** para inserir uma ou várias cifras (por exemplo, `Dm7 G7 C7M`). O toque curto em um cartão abre **Acorde**. As outras opções do painel são **Ritmo**, **Sugestões** e **Escalas**.
 
 Para mudar a ordem, segure o cartão até ele se destacar, arraste até a posição desejada e solte. A duração, a afinação e a posição de cada acorde acompanham a mudança. Para cancelar, solte longe da sequência. Use a seta curva da progressão para desfazer. Também é possível mover o acorde selecionado pelas setas de edição. Durante a reprodução, pare primeiro para editar.
 
@@ -61,7 +65,7 @@ Em **Toda a sequência**, o programa compara a união das notas com as escalas d
 
 ## Transposição, arpejos e escalas
 
-Use **←** e **→** acima do braço ou no teclado para descer e subir meio tom. As cordas soltas também são transpostas. Ao ultrapassar o limite de uma corda, o programa procura outra posição com as mesmas alturas. Quando isso é impossível, pode oferecer uma alternativa em outra oitava. Você decide se deseja usá-la.
+Use **←** e **→** acima do braço ou no teclado para transpor meio tom na direção da seta. Com a primeira casa à direita, **←** sobe meio tom e **→** desce. Com a primeira casa à esquerda, o sentido se inverte. As cordas soltas também são transpostas. Ao ultrapassar o limite de uma corda, o programa procura outra posição com as mesmas alturas. Quando isso é impossível, pode oferecer uma alternativa em outra oitava. Você decide se deseja usá-la.
 
 Com um acorde montado, clique em **Arpejo** ao lado de **Ouvir acorde**. O braço mostra as notas do acorde em todas as oitavas visíveis. Em **Escalas**, escolha a tônica e uma das 20 escalas. A seleção inicial usa a tônica do acorde atual, se houver.
 
@@ -135,3 +139,9 @@ O processamento das notas acontece no dispositivo. O aplicativo usa 12 amostras 
 O desenho original da escala usa como referências o [violão clássico Stella MR](https://www.kohno-guitar.org/so-kimishima-model-stella-mr.html) e as [cordas de nylon D’Addario EJ45](https://www.daddario.com/products/ej45-pro-arte-nylon-classical-guitar-strings-normal-tension).
 
 **Tipografia.** Usar Outfit 750 no nome Love ao lado do símbolo, Onest nas áreas de maior peso visual (títulos, cifras e controles em destaque) e Figtree no corpo, nas descrições e nos controles comuns. As três famílias são locais e usam a SIL Open Font License. Os créditos e as licenças acompanham a distribuição em `web/assets/OFL.txt`.
+
+## Novidades da versão 1.4.6 · 24/12/2026
+
+O braço agora começa com a primeira casa à direita e a sexta corda no topo. As duas opções podem ser ajustadas separadamente em **Configurações**. As setas de transposição acompanham a direção do braço.
+
+Clique novamente em **Progressões** para recolher o editor. Os botões **Inversões**, **Montagens**, **Substitutos** e **Escalas compatíveis** ganharam ícones, mais contraste e uma área de toque maior.

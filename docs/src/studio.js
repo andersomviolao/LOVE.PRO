@@ -116,9 +116,7 @@
       grid.append(item);
     }
   };
-  $("related").onclick = (e) => {
-    if (e.target.dataset.view) chooseView(e.target.dataset.view);
-  };
+  for (const button of $("related").querySelectorAll("button")) button.onclick = () => chooseView(button.dataset.view);
   $("region").onchange = $("barre").onchange = () => chooseView("shapes");
   $("firstPage").onclick = () => {
     page = 0;
@@ -281,10 +279,10 @@
     $("expandSequence").title = open ? "Recolher edição" : "Editar progressão";
     $("expandSequence").setAttribute("aria-label", $("expandSequence").title);
   }
-  $("expandSequence").onclick = () => expand($("editor").hidden);
-  $("progressions").onclick = () => {
-    expand(true);
-    $("studio").scrollIntoView({ block: "nearest", behavior: "smooth" });
+  $("expandSequence").onclick = $("progressions").onclick = (e) => {
+    const open = $("editor").hidden;
+    expand(open);
+    if (open && e.currentTarget === $("progressions")) $("studio").scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
   function enterStudy() {
     if (!items.length || studioMode) return;

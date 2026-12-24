@@ -1,7 +1,7 @@
 // Gerado com uma lista fechada de recursos públicos do próprio aplicativo.
 // Não guardar respostas de autenticação, permissões nem conteúdo do usuário.
 const prefix="acordes-static-";
-const cacheName=prefix+"f03f8cd739f17893";
+const cacheName=prefix+"bfe982a8974bf25a";
 const root=new URL("./",self.registration.scope);
 const resources=new Set(["assets/icon.svg","assets/outfit.woff2","assets/onest.woff2","assets/figtree.woff2","assets/ebony.webp","assets/OFL.txt","src/engine.js","src/sound.js","src/app.js","src/studio.js","src/bootstrap.js","src/studio.css","src/style.css","manifest.webmanifest","mobile.css","mobile.js","src/practice.js","assets/love-180.png","assets/love-192.png","assets/love-512.png","assets/nylon.js","index.html"].map(name=>new URL(name,root).href));
 const home=new URL("index.html",root).href;

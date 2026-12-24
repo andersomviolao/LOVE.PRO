@@ -15,7 +15,17 @@ try {
  const symbol=async want=>assert.equal(await page.textContent("#symbol"),want);
  const cell=async(i,f)=>click('[data-i="'+i+'"][data-f="'+f+'"]');
  assert.ok(await page.locator(".brand img").evaluate(img=>img.complete && img.naturalWidth>0));
- const startup=async(sixthOnTop=true)=>{
+ const checkDirection=async rtl=>{
+   const x=async q=>{
+     const box=await page.locator(q).first().boundingBox();
+     return box.x+box.width/2;
+   };
+   const order=await Promise.all([".stringName",".state",".nut",".cell[data-f='1']",".cell[data-f='2']"].map(x));
+   assert.ok(order.every((n,i)=>!i || (rtl?n<order[i-1]:n>order[i-1])),JSON.stringify(order));
+   assert.ok(Math.abs(await x(".fretNumbers span")-order[3])<1);
+   assert.equal(await x("#raise")<await x("#lower"),rtl);
+ };
+ const startup=async(sixthOnTop=true,rtl=true)=>{
    await symbol("Monte um acorde");
    assert.equal(await page.locator(".cell[aria-pressed=true]").count(),0);
    assert.equal(await page.locator(".state .x").count(),6);
@@ -24,8 +34,10 @@ try {
    await click("#settings");
    assert.equal(await page.inputValue("#notation"),"br");
    assert.equal(await page.isChecked("#flip"),sixthOnTop);
+   assert.equal(await page.isChecked("#rightToLeft"),rtl);
    assert.match(await page.locator("#board .state").first().getAttribute("aria-label"),sixthOnTop?/^6ª corda/:/^1ª corda/);
    await click("#ok");
+   await checkDirection(rtl);
  };
  await startup();
  await click("#scales");
@@ -48,7 +60,17 @@ try {
  await click("#lower");await symbol("B7M");
  await click("#play");await click("#leaveMap");await symbol("C7M");
  await click("#raise"); await symbol("Db7M");
- await page.keyboard.press("ArrowLeft"); await symbol("C7M");
+ await page.keyboard.press("ArrowRight"); await symbol("C7M");
+ await page.selectOption("#range","13");
+ assert.equal(await page.locator(".state .outside").first().textContent(),"3›");
+ await click("#settings");await click("#rightToLeft");await click("#ok");
+ assert.equal(await page.locator(".state .outside").first().textContent(),"‹3");
+ await click(".state .outside");
+ assert.equal(await page.inputValue("#range"),"2");
+ await page.selectOption("#range","1");
+ await checkDirection(false);await symbol("C7M");
+ await page.keyboard.press("ArrowRight");await symbol("Db7M");
+ await page.keyboard.press("ArrowLeft");await symbol("C7M");
  for(const [index,bass] of [[1,"E"],[2,"G"],[3,"B"]]) {
    const card=".invCard:nth-child("+index+")";
    await click(card+" .preview");
@@ -70,7 +92,7 @@ try {
  await click("#play");assert.ok(await page.isVisible("#play.playing"));
  await click("#save");
  await page.waitForTimeout(950);await page.reload();
- await startup();
+ await startup(true,false);
  await click("#favorites");await click(".entry button");await symbol("B7(4/9)");
  await click("#clear");
  for (const [i,f] of [[1,3],[2,2],[3,0],[4,1],[5,0]]) await cell(i,f);
@@ -103,7 +125,7 @@ try {
       const arr=[];
       for (const frets of [[-1,3,5,4,5,3],[0,0,1,0,2,1],[2,3,6,7,5,4],[-1,-1,-1,-1,-1,-1]]) {
         state={...state,frets}; render();
-        for (const s of ["body","#result","#cards",".toolbar",".metro",".under",".actions","#tuner",".bar",".practice"]) {
+        for (const s of ["body","#result","#related","#cards",".toolbar",".metro",".under",".actions","#tuner",".bar",".practice"]) {
           const el=document.querySelector(s);
           if(el.scrollWidth>el.clientWidth+1) arr.push([s,el.scrollWidth-el.clientWidth]);
         }
@@ -114,7 +136,15 @@ try {
  }
  // A opção desmarcada pelo usuário deve prevalecer sobre o padrão na reabertura.
  await page.reload();
- await startup(false);
+ await startup(false,false);
+ // Quem já tinha preferências salvas recebe a nova direção sem mudar a corda do topo.
+ await page.evaluate(()=>{
+   const prefs=JSON.parse(localStorage.getItem("acordes.prefs"));
+   delete prefs.rightToLeft;
+   localStorage.setItem("acordes.prefs",JSON.stringify(prefs));
+ });
+ await page.reload();
+ await startup(false,true);
  assert.deepEqual(errors,[]);
  console.log("Interface offline aprovada",source);
 } finally {await browser.close();}

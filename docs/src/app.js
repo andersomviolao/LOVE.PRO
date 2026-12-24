@@ -7,6 +7,9 @@ const paths = {
   sequence: '<path d="M3 6h14M3 12h9M3 18h9"/><path d="m16 11 6 4-6 4z"/>',
   repeat: '<path d="m15 3 4 4-4 4M4 12V9q0-2 2-2h13M9 21l-4-4 4-4m11-1v3q0 2-2 2H5"/>',
   scaleNotes: '<path d="M8 17V5l13-3v12M8 9l13-3"/><ellipse cx="5" cy="18" rx="3" ry="2.6"/><ellipse cx="18" cy="15" rx="3" ry="2.6"/>',
+  swapVertical: '<path d="M7 20V4L3 8m4-4 4 4m6-4v16l4-4m-4 4-4-4"/>',
+  voicings: '<path d="M4 21V3h16v18M12 3v18M4 10h16M4 17h16"/><g fill="currentColor"><circle cx="12" cy="7" r="1.6"/><circle cx="4" cy="14" r="1.6"/><circle cx="20" cy="14" r="1.6"/></g>',
+  substitutes: '<path d="M3 6h2c6 0 8 12 14 12h2m-4-4 4 4-4 4M3 18h2c2 0 3.5-1.5 5-3.5m4-5C15.5 7.5 17 6 19 6h2m-4-4 4 4-4 4"/>',
   arp: '<path d="M2 19h4v-5h5V9h5V4h6"/>',
   history: '<path d="M3 5v5h5M3.5 10a9 9 0 1 1 1 7M12 7v5l3.2 2"/>',
   heart: '<path d="M20.6 5.9a5.55 5.55 0 0 0-7.86 0L12 6.7l-.76-.8a5.55 5.55 0 1 0-7.85 7.86L12 22l8.6-8.24a5.56 5.56 0 0 0 0-7.86Z" transform="translate(0 -1)"/>',
@@ -43,7 +46,7 @@ const tunings = {
 const H = Harmony;
 const standard = tunings["Padrão"];
 const demo = { frets: [-1, 3, 5, 4, 5, 3], tuning: standard, root: null };
-const defaults = { style: "auto", volume: 70, delay: 0.045, sound: true, intervals: false, flip: true, bpm: 90, meter: "4/4" };
+const defaults = { style: "auto", volume: 70, delay: 0.045, sound: true, intervals: false, flip: true, rightToLeft: true, bpm: 90, meter: "4/4" };
 const libraryData = window.__ACORDES_DATA__;
 function read(key, fallback) {
   if (libraryData) return libraryData[key] ?? fallback;
@@ -140,6 +143,10 @@ function selectFret(i, f) {
   if (prefs.sound && frets[i] >= 0) Guitar.play([state.tuning[i] + f], prefs.volume, 0);
 }
 function drawBoard() {
+  const rtl = prefs.rightToLeft;
+  $("board").dir = rtl ? "rtl" : "ltr";
+  $("lower").title = rtl ? "Descer meio tom (→)" : "Descer meio tom (←)";
+  $("raise").title = rtl ? "Subir meio tom (←)" : "Subir meio tom (→)";
   const label = tuningName(state.tuning);
   $("tuning").querySelector("span").textContent = label === "Padrão" ? "Afinação padrão" : label;
   if ($("range").options.length !== 25 - cols) {
@@ -153,10 +160,10 @@ function drawBoard() {
   const total = widths.reduce((a, b) => a + b);
   const frets = widths.map((w, i) => ({ n: start + i, width: 100 * w / total }));
   let end = 0, markup = '<div class="neck">';
-  markup += start === 1 ? '<b class="nut"></b>' : '<b class="wire" style="left:0"></b>';
+  markup += start === 1 ? '<b class="nut"></b>' : '<b class="wire" style="inset-inline-start:0"></b>';
   for (const { n, width } of frets) {
     end += width;
-    markup += `<b class="wire" style="left:${end}%"></b>`;
+    markup += `<b class="wire" style="inset-inline-start:${end}%"></b>`;
   }
   for (let j = 0; j < 6; j++) {
     const i = prefs.flip ? j : 5 - j;
@@ -164,15 +171,16 @@ function drawBoard() {
     const openTone = chord?.tones.find((t) => t.pc === H.mod(open));
     const f = mapMode ? openTone ? 0 : -1 : state.frets[i];
     const off = f > 0 && (f < start || f >= start + cols);
+    const offLeft = rtl ? f >= start + cols : f < start;
     const str = 6 - i + "ª corda";
     const isRoot = H.mod(open) === chord?.root;
     const name = H.note(open, prefs.style);
     const action = off ? "Mostrar casa " + f : f === 0 ? "Abafar corda" : "Tocar corda solta";
     const displayed = !f && openTone ? prefs.intervals ? openTone.label : openTone.name : name;
     markup += `<div class="string ${i < 3 ? "wound" : ""}" style="--gauge:${[5.6, 5, 4, 5, 4, 3.5][i]}px">
-      <span class="stringName">${displayed}</span>
+      <span class="stringName"><bdi>${displayed}</bdi></span>
       <button class="state" data-i="${i}" data-f="${off ? f : 0}" data-off="${off}" aria-label="${str}, ${name}. ${mapMode ? "Ouvir corda solta" : action}" title="${str} · ${name} · ${mapMode ? "Ouvir corda solta" : action}">
-      ${off ? `<span class="outside">${f < start ? "‹" : ""}${f}${f >= start + cols ? "›" : ""}</span>` : f < 0 ? mapMode ? "" : icon("x", 22) : `<b class="ring ${f > 0 ? "ghost" : isRoot ? "root" : ""}"></b>`}</button>`;
+      ${off ? `<span class="outside" dir="ltr">${offLeft ? "‹" + f : f + "›"}</span>` : f < 0 ? mapMode ? "" : icon("x", 22) : `<b class="ring ${f > 0 ? "ghost" : isRoot ? "root" : ""}"></b>`}</button>`;
     for (const { n, width } of frets) {
       const pc = H.mod(open + n);
       const tone = chord?.tones.find((t) => t.pc === pc);
@@ -494,8 +502,9 @@ $("settings").onclick = () => {
     <label class="row">Cifras<select id="notation">${options({ international: "Internacional · Cmaj7", br: "Brasileira · C7M" }, prefs.notation)}</select></label>
     <label class="row">Acidentes<select id="style">${options({ auto: "Automático", sharp: "Preferir #", flat: "Preferir b" }, prefs.style)}</select></label>
     <label class="row">6ª corda no topo<input type="checkbox" id="flip" ${prefs.flip ? "checked" : ""}></label>
+    <label class="row">Braço da direita para a esquerda<input type="checkbox" id="rightToLeft" ${prefs.rightToLeft ? "checked" : ""}></label>
     <button class="sub" id="help">Como usar</button><button class="primary" id="ok">Concluir</button>`);
-  for (const k of ["sound", "volume", "delay", "style", "notation", "flip"]) $(k).onchange = () => {
+  for (const k of ["sound", "volume", "delay", "style", "notation", "flip", "rightToLeft"]) $(k).onchange = () => {
     const input = $(k);
     prefs[k] = input instanceof HTMLInputElement && input.type === "checkbox" ? input.checked : ["style", "notation"].includes(k) ? input.value : Number(input.value);
     write("prefs", prefs);
@@ -503,8 +512,8 @@ $("settings").onclick = () => {
   };
   $("ok").onclick = closeModal;
   $("help").onclick = () => {
-    modal("Como usar", `<p>Clique em uma casa para prender a corda. Clique na mesma nota para abafar. Use os círculos ou × à esquerda para alternar entre corda solta e abafada.</p>
-    <p>As setas transpõem todas as notas em meio tom. Use o menu Casas para mudar a área visível sem alterar o acorde. Clique em um número à esquerda para ver uma nota fora da área.</p>
+    modal("Como usar", `<p>Clique em uma casa para prender a corda. Clique na mesma nota para abafar. Use o círculo ou o × ao lado do nome da corda para alternar entre solta e abafada.</p>
+    <p>As setas transpõem o acorde em meio tom na direção indicada. Use o menu Casas para mudar a área visível sem alterar o acorde. Se aparecer um número ao lado do nome da corda, clique nele para ver a nota fora da área.</p>
     <p>Em Escalas, escolha a tônica e o tipo. Em Arpejo, veja todas as posições das notas do acorde. Toque em uma casa para ouvi-la ou use a reprodução para acompanhar a sequência. Voltar restaura a posição inicial.</p>
     <p>Com duas notas distintas, a nota mais grave sugere a fundamental. Em G(♭5) <sup class="omission">(sem 3ª)</sup>, o Ré bemol é a quinta diminuta de Sol. Na cifra internacional, a indicação é <sup class="omission">(omit3)</sup>.</p>
     <p>Clique na cifra para mudar a interpretação. Os intervalos são relativos à tônica. M e m indicam maior e menor, J indica justo, A indica aumentado e d indica diminuto.</p>
@@ -558,7 +567,8 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && mapMode) switchMap(null);
   if (!e.ctrlKey && !e.altKey && !e.metaKey && ["ArrowLeft", "ArrowRight"].includes(e.key)) {
     e.preventDefault();
-    shift(e.key === "ArrowLeft" ? -1 : 1);
+    const raiseKey = prefs.rightToLeft ? "ArrowLeft" : "ArrowRight";
+    shift(e.key === raiseKey ? 1 : -1);
   }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
     e.preventDefault();
