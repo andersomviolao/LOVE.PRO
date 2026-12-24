@@ -6,7 +6,7 @@ Monte um acorde no braço do violão ou pesquise pela cifra. Explore inversões 
 
 **[Versão 1.4.6](https://github.com/andersomviolao/LOVE.PRO/releases/tag/v1.4.6) · 24/12/2026** — A primeira casa fica à direita por padrão. O botão **Progressões** abre e recolhe o editor. Os quatro botões para explorar o acorde ganharam ícones, mais contraste e uma área de toque maior.
 
-[Primeiros passos](#primeiros-passos) · [Progressões](#progressões) · [Como a análise funciona](#como-a-análise-funciona) · [Compilar e testar](#compilar-e-testar) · [Fontes e licenças](#fontes-e-licenças)
+[Primeiros passos](#primeiros-passos) · [Progressões](#progressões) · [Como a análise funciona](#como-a-análise-funciona) · [Compilar e testar](#compilar-e-testar) · [Publicar](#publicar-o-site-e-os-downloads) · [Fontes e licenças](#fontes-e-licenças)
 
 ![Love com C7M no braço, primeira casa à direita e três inversões abaixo da progressão](preview/love.png)
 
@@ -126,35 +126,60 @@ Nos diagramas verticais, as cordas vão da sexta à primeira, da esquerda para a
 
 ## Estrutura do projeto
 
-- **engine** contém a biblioteca Rust de harmonia, escalas, posições, transposição, sugestões, detecção de frequência, metrônomo e programação de batidas. O mesmo código compila para Windows e WebAssembly.
-- **src-tauri** cria a janela, gerencia a biblioteca local e calcula o plano de reprodução das progressões em Rust nativo.
-- **web** reúne a interface em HTML, CSS e TypeScript. Ela chama o motor Rust compilado para WebAssembly durante a interação com o braço e o afinador. A Web Audio API faz a reprodução e a captura do microfone.
-- **build.cjs** gera a pasta `dist` com os arquivos locais que o Tauri incorpora ao executável. As alterações devem ser feitas em `web`, `engine` ou `src-tauri`.
-- **tests** contém testes de integração e de interface. Os testes nativos ficam junto ao código Rust.
+O [repositório LOVE.PRO](https://github.com/andersomviolao/LOVE.PRO) reúne o código, a documentação, os testes e o site. A pasta local `LOVE.PRO` é a própria cópia de trabalho do GitHub. Faça as alterações nessa pasta e envie os commits para o mesmo repositório.
+
+| Caminho a partir da raiz | Função |
+| --- | --- |
+| [engine/](engine/) | Motor musical em Rust, compilado para código nativo e WebAssembly. |
+| [web/](web/) | Interface compartilhada, estilos, TypeScript, imagens, sons e fontes. |
+| [src-tauri/](src-tauri/) | Janela do Windows, biblioteca local e planejamento da reprodução em Rust nativo. |
+| [mobile/](mobile/) | Instalação do aplicativo web, ajustes para telas móveis, manifesto e cache offline. |
+| [tests/](tests/) | Testes de interface, áudio, gestos e funcionamento offline. Os testes nativos acompanham o código Rust. |
+| [docs/](docs/) | Site pronto para publicação, gerado por [pwa.cjs](pwa.cjs) e versionado no GitHub. |
+| `dist/` e `Love.exe` | Interface gerada por [build.cjs](build.cjs) e executável portátil. Ambos ficam fora do controle de versão. |
 
 ## Compilar e testar
 
-Abra o PowerShell na pasta que contém o arquivo compilar.ps1. Feche o executável antes de substituí-lo.
+Em um novo ambiente Windows x64, instale Git, Node.js com npm, Rust estável via rustup, as ferramentas de C++ do Visual Studio com Windows SDK e o WebView2. Para obter a primeira cópia, execute no PowerShell os comandos abaixo. Se a pasta `LOVE.PRO` já existe, abra o PowerShell nela e prossiga com a instalação das dependências.
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\compilar.ps1
+git clone https://github.com/andersomviolao/LOVE.PRO.git
+Set-Location -LiteralPath .\LOVE.PRO
 ```
 
-Em outra máquina Windows x64, instale Node.js com npm, Rust estável via rustup, ferramentas de C++ do Visual Studio com Windows SDK e WebView2. Execute `rustup target add wasm32-unknown-unknown` e `npm.cmd ci` antes de compilar.
+Instale as dependências na raiz do projeto, onde fica [compilar.ps1](compilar.ps1).
 
-Para repetir a compilação com verificação de tipos e testes nativos, musicais e de interface, use o comando abaixo. Os testes de interface usam o Edge com Playwright e simulam a entrada de microfone.
+```powershell
+rustup target add wasm32-unknown-unknown
+npm.cmd ci
+```
+
+Feche o executável antes de substituí-lo. O primeiro comando compila o Love para Windows e executa os testes nativos, musicais e de interface. O segundo gera o site e testa a reabertura offline. Os testes da interface usam o Edge com Playwright e simulam a entrada de microfone.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\compilar.ps1 -Testar
+powershell -NoProfile -ExecutionPolicy Bypass -File .\compilar.ps1 -Pwa -Testar
 ```
 
-## Gerar a versão instalável para navegador
+Para gerar apenas o executável, use o primeiro comando sem `-Testar`. Para exportar apenas o site com as ferramentas disponíveis no PATH, use `npm run pwa`.
 
-Use `powershell -NoProfile -ExecutionPolicy Bypass -File .\compilar.ps1 -Pwa -Testar` para gerar e testar a versão móvel sem alterar o executável. Em um ambiente com as dependências no PATH, `npm run pwa` produz o mesmo pacote. O código específico da PWA fica em `mobile` e `pwa.cjs`. A exportação inclui ícones, manifesto, estilos com áreas seguras, amostras em MP3 e cache com versão calculada a partir dos arquivos.
+| Verificação adicional | Comando |
+| --- | --- |
+| Arrastar cartões entre fileiras, desfazer e preservar a duração | `node tests/reorder.cjs` |
+| Instalação e cache no caminho `/LOVE.PRO/` do GitHub Pages | `node tests/pwa.cjs --pages` |
+| Interface e cache no WebKit do Playwright | `node tests/pwa.cjs --webkit` |
 
-O conteúdo de `docs` é o site pronto. Cada envio para `main` no repositório `andersomviolao/LOVE.PRO` publica essa pasta automaticamente no Cloudflare Pages, em [love.pro.br](https://love.pro.br/). O [GitHub Pages](https://andersomviolao.github.io/LOVE.PRO/) oferece uma cópia do aplicativo em outro endereço. A exportação já inclui o motor WebAssembly. Não é preciso compilar Rust no servidor. Atualize os arquivos gerados no mesmo commit das mudanças de código. Para refazer os ícones do Windows a partir de `web/assets/icon.svg`, rode `node icons.cjs` antes de compilar.
+O teste com WebKit exige o navegador de teste instalado. No Windows, ele pode não oferecer Web Audio. Confira a reprodução, o microfone e o uso em modo avião em um aparelho físico.
 
-Use `node tests/pwa.cjs --pages` para testar sob `/LOVE.PRO/`. O teste `node tests/reorder.cjs` simula gestos de toque e verifica ordem, duração e histórico. O teste `node tests/pwa.cjs` desliga o servidor local e reabre o app para testar o funcionamento offline. A variante `node tests/pwa.cjs --webkit` usa o WebKit do Playwright. No Windows, esse navegador de teste pode não oferecer Web Audio.
+## Publicar o site e os downloads
+
+A branch `main` alimenta o [Cloudflare Pages](https://love.pro.br/) e o [GitHub Pages](https://andersomviolao.github.io/LOVE.PRO/). Os dois servem a pasta `docs/` do mesmo repositório. O pacote já contém o motor WebAssembly, os ícones, o manifesto, as amostras em MP3 e os arquivos para uso offline.
+
+1. Edite os arquivos de origem. Se alterar [o símbolo do Love](web/assets/icon.svg), execute `node icons.cjs` antes da compilação. Ao alterar as fontes, confira os [créditos e as licenças](#fontes-e-licenças).
+2. Para uma nova versão, alinhe a numeração em `package.json`, `package-lock.json`, nos arquivos `Cargo.toml` e `Cargo.lock` de `engine/` e `src-tauri/`, e em `src-tauri/tauri.conf.json`. Atualize as notas da versão e as imagens do guia quando necessário.
+3. Compile e teste as versões afetadas. Para mudanças no site, gere `docs/` pelo script e inclua a saída no mesmo commit das fontes. Confira `git status` e `git diff` antes de enviar para `origin/main`.
+4. Após o envio, compare a revisão `acordes-version` de [docs/index.html](docs/index.html) com a servida por [love.pro.br](https://love.pro.br/), [www.love.pro.br](https://www.love.pro.br/) e pelo [GitHub Pages](https://andersomviolao.github.io/LOVE.PRO/). Essa revisão identifica o conteúdo do cache e pode permanecer igual em atualizações só de documentação.
+5. Para distribuir uma nova versão, publique a tag correspondente em [GitHub Releases](https://github.com/andersomviolao/LOVE.PRO/releases). Anexe `Love-Windows-x64.exe`, `Love-Web.zip` com o conteúdo de `docs/` e `SHA256SUMS.txt`. Confira os downloads e os hashes. O botão de download do site usa o nome fixo do executável.
 
 ## Créditos
 

@@ -5,3 +5,6 @@
 /engine/target/
 /PWA/
 /Love.exe
+
+# Arquivos locais e backups
+/.local/
