@@ -134,4 +134,4 @@ O processamento das notas acontece no dispositivo. O aplicativo usa 12 amostras 
 
 O desenho original da escala usa como referências o [violão clássico Stella MR](https://www.kohno-guitar.org/so-kimishima-model-stella-mr.html) e as [cordas de nylon D’Addario EJ45](https://www.daddario.com/products/ej45-pro-arte-nylon-classical-guitar-strings-normal-tension).
 
-A fonte DM Sans acompanha a licença em `web/assets/OFL.txt`.
+**Tipografia.** Usar Outfit 750 no nome Love ao lado do símbolo, Onest nas áreas de maior peso visual (títulos, cifras e controles em destaque) e Figtree no corpo, nas descrições e nos controles comuns. As três famílias são locais e usam a SIL Open Font License. Os créditos e as licenças acompanham a distribuição em `web/assets/OFL.txt`.

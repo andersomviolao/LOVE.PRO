@@ -64,7 +64,10 @@ const safari=process.argv.includes("--webkit");
       const cache=await caches.open((await caches.keys()).find(x=>x.startsWith("acordes-static-")));
       return (await cache.keys()).length;
     });
-    assert.equal(count,20);
+    assert.equal(count,22);
+    for(const font of ["750 24px Outfit","700 18px Onest","400 15px Figtree"]){
+      assert.ok(await p.evaluate(async spec=>(await document.fonts.load(spec)).length>0,font),font);
+    }
     console.log("Recursos em cache:",count);
     await p.fill("#lookup","Dm7");await p.press("#lookup","Enter");
     await tap("#sendChord");await tap("#save");

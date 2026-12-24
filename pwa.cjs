@@ -8,7 +8,7 @@ const destination="docs";
 const windows="https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/Love-Windows-x64.exe";
 const files=new Map();
 const read=file=>fs.readFileSync(file,"utf8");
-for(const file of ["assets/icon.svg","assets/dm-sans.woff2","assets/ebony.webp","assets/OFL.txt",
+for(const file of ["assets/icon.svg","assets/outfit.woff2","assets/onest.woff2","assets/figtree.woff2","assets/ebony.webp","assets/OFL.txt",
                    "src/engine.js","src/sound.js","src/app.js","src/studio.js","src/bootstrap.js","src/studio.css","src/style.css"])
   files.set(file,file.endsWith(".css")?read("dist/"+file).replace(/[ \t]+$/gm,""):fs.readFileSync("dist/"+file));
 for(const file of ["manifest.webmanifest","mobile.css","mobile.js"])
