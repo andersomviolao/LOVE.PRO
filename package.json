@@ -1,6 +1,6 @@
 {
   "name": "love-violao",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "scripts": {
     "web": "node build.cjs",

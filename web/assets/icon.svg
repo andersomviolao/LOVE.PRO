@@ -1,3 +1,6 @@
-<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-  <path fill="#ec62e3" d="M30 59C19 51 2.5 36 2.5 21.5C2.5 6.5 20-1 32 13.5L28 28C16 25.5 10 39 19 43C25 46 33 42 35 34L40.5 11C52-2 68 10 60 29C56 39 42 52 34.5 59Q32.3 60.6 30 59Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g transform="scale(.64)">
+    <circle cx="50" cy="50" r="50" fill="#F35ED0"/>
+    <path transform="translate(-5 -5) scale(1.1)" d="M17 35.5V48.5 M25.25 26V58.5 M33.5 23V66.5 M41.75 26V73.5 M50 35.5V81 M58.25 26V73.5 M66.5 23V66.5 M74.75 26V58.5 M83 35.5V48.5" fill="none" stroke="#201126" stroke-width="6" stroke-linecap="round"/>
+  </g>
 </svg>

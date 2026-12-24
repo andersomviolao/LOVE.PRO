@@ -48,6 +48,22 @@ const safari=process.argv.includes("--webkit");
     offline.on("pageerror",e=>errors.push(e.message));
     await offline.goto(url);
     await offline.waitForSelector(".step strong");
+    const icons=await offline.evaluate(async()=>{
+      const app=await (await fetch(document.querySelector('link[rel=manifest]').href)).json();
+      const urls=[document.querySelector('.brand img').src,document.querySelector('#installTitle img').src,
+        ...Array.from(document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]'),el=>el.href),
+        ...app.icons.map(icon=>new URL(icon.src,location.href).href)];
+      return await Promise.all([...new Set(urls)].map(async url=>{
+        const img=new Image();
+        img.src=url;
+        await img.decode();
+        return [new URL(url).search,img.naturalWidth>0];
+      }));
+    });
+    assert.equal(icons.length,4);
+    assert.match(icons[0][0],/^\?v=[a-f0-9]{12}$/);
+    assert.ok(icons.every(([query,decoded])=>query===icons[0][0] && decoded));
+    console.log("Logo e ícones de instalação disponíveis offline.");
     assert.equal(await offline.textContent(".step strong"),"Dm7");
     await offline.tap("#favorites");assert.match(await offline.textContent("#content"),/Dm7/);await offline.tap("#close");
     for(const i of [1,2,3,4])await offline.tap('.cell[data-i="'+i+'"][data-f="2"]');

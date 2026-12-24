@@ -35,6 +35,8 @@ self.addEventListener("fetch",event=>{
   const req=event.request;
   if(req.method!=="GET")return;
   const url=new URL(req.url);
+  // Os ícones versionados usam os arquivos locais desta revisão.
+  if(url.search==="?v=__ICON_VERSION__" && url.pathname.startsWith(root.pathname+"assets/"))url.search="";
   if(url.origin!==root.origin || url.search)return;
   const key=url.href===root.href?home:url.href;
   if(!resources.has(key))return;

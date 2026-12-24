@@ -1,10 +1,13 @@
 const fs=require("node:fs");
 const {Resvg}=require("@resvg/resvg-js");
-const mark=fs.readFileSync(__dirname+"/web/assets/icon.svg","utf8").replace(/^[^>]*>/,"").replace("</svg>","");
+const source=fs.readFileSync(__dirname+"/web/assets/icon.svg","utf8");
+const mark=source.replace(/^[^>]*>/,"").replace("</svg>","");
 
 function icon(size,desktop=false){
+  // O Windows preserva a transparência. No celular, reserve margem para a máscara do sistema.
+  if(desktop)return new Resvg(source,{fitTo:{mode:"width",value:size}}).render().asPng();
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 84 84">
-    <rect width="84" height="84" rx="${desktop?18:0}" fill="#201426"/>
+    <rect width="84" height="84" fill="#201426"/>
     <g transform="translate(10 10)">${mark}</g></svg>`;
   return new Resvg(svg).render().asPng();
 }

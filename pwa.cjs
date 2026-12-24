@@ -17,6 +17,10 @@ files.set("src/practice.js",read("dist/src/practice.js")
   .replace("no navegador e no Windows","no navegador e nos ajustes do dispositivo"));
 
 for(const size of [180,192,512])files.set("assets/love-"+size+".png",icon(size));
+// Uma URL nova evita que o navegador reutilize o ícone da versão anterior.
+const iconVersion=crypto.createHash("sha256").update(files.get("assets/icon.svg")).digest("hex").slice(0,12);
+const versionIcons=text=>text.replace(/assets\/(?:icon\.svg|love-\d+\.png)(?=")/g,file=>file+"?v="+iconVersion);
+files.set("manifest.webmanifest",versionIcons(files.get("manifest.webmanifest")));
 
 // Converte as gravações CC0 para que o Safari não dependa do codec Vorbis.
 const source=read("web/assets/nylon.js");
@@ -46,11 +50,12 @@ const template=read("dist/index.html")
   .replace("</main>","</main>\n"+read("mobile/install.html").replaceAll("__WINDOWS__",windows))
   .replace("</head>",'<link rel="stylesheet" href="./mobile.css">\n<script defer src="./mobile.js"></script>\n</head>');
 if(!template.includes("acordes-version")||!template.includes("installLove")||!template.includes(windows))throw Error("Revise o cabeçalho do aplicativo móvel");
-const worker=read("mobile/sw.js");
-const hash=crypto.createHash("sha256").update(template).update(worker);
+const html=versionIcons(template);
+const worker=read("mobile/sw.js").replace("__ICON_VERSION__",iconVersion);
+const hash=crypto.createHash("sha256").update(html).update(worker);
 for(const [file,content] of files)hash.update(file).update(content);
 const revision=hash.digest("hex").slice(0,16);
-files.set("index.html",template.replace("__REVISION__",revision));
+files.set("index.html",html.replace("__REVISION__",revision));
 files.set("sw.js",worker.replace("__REVISION__",revision).replace("__FILES__",JSON.stringify([...files.keys()])));
 for(const [file,data] of files){
   const out=path.join(destination,file);
