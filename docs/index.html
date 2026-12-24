@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100e15">
+<title>Love • Acordes e escalas para violão</title>
+<meta name="description" content="Monte acordes no braço do violão, visualize escalas e inversões e pratique progressões. Com afinador, metrônomo e acesso offline.">
+<meta name="acordes-version" content="4e4fd852c8404674">
+<meta name="apple-mobile-web-app-title" content="Love">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/love-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="src/style.css">
+<link rel="stylesheet" href="src/studio.css">
+<script defer src="src/engine.js"></script>
+<script defer src="assets/nylon.js"></script>
+<script defer src="src/sound.js"></script>
+<script defer src="src/practice.js"></script>
+<script defer src="src/bootstrap.js"></script>
+<link rel="stylesheet" href="./mobile.css">
+<script defer src="./mobile.js"></script>
+</head>
+<body>
+<header>
+  <div class="container bar">
+    <h1 class="brand"><img src="assets/icon.svg" alt="" width="40" height="42">Love</h1>
+    <nav aria-label="Biblioteca e preferências">
+      <button id="progressions" title="Progressões" aria-label="Progressões" aria-controls="editor" aria-expanded="false"><i data-icon="sequence"></i><span>Progressões</span></button>
+      <button id="scales" title="Escalas" aria-label="Escalas" aria-pressed="false"><i data-icon="scaleNotes"></i><span>Escalas</span></button>
+      <button id="history" title="Histórico" aria-label="Histórico"><i data-icon="history"></i><span>Histórico</span></button>
+      <button id="favorites" title="Favoritos" aria-label="Favoritos"><i data-icon="heart"></i><span>Favoritos</span></button>
+      <button id="installLove" aria-haspopup="dialog" aria-label="Instalar Love" title="Instalar Love">
+        <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        <span>Instalar</span></button>
+      <button id="settings" class="icon" aria-label="Configurações" title="Configurações"><i data-icon="settings"></i></button>
+    </nav>
+  </div>
+</header>
+<main class="container">
+    <div class="practice">
+      <form id="searchForm" role="search">
+        <i data-icon="search"></i>
+        <input id="lookup" type="text" placeholder="Buscar cifra" aria-label="Buscar acorde por cifra" autocomplete="off" maxlength="28" spellcheck="false">
+        <button aria-label="Buscar acorde" title="Buscar acorde"><i data-icon="forward"></i></button>
+      </form>
+      <button id="tuning" class="control"><i data-icon="tune"></i><span>Afinação padrão</span><i data-icon="down"></i></button>
+      <div id="scaleChooser" hidden>
+        <select id="scaleRoot" aria-label="Tônica da escala"></select>
+        <select id="scaleType" aria-label="Tipo de escala"></select>
+      </div>
+      <div class="metro" role="group" aria-label="Metrônomo">
+        <button id="metronome" role="switch" aria-checked="false" title="Ligar metrônomo"><span class="switch"></span>Metrônomo</button>
+        <div class="tempo control">
+          <button class="icon" id="slower" aria-label="Diminuir BPM">−</button>
+          <label><input type="number" id="bpm" min="20" max="300" step="1" value="90" inputmode="numeric" aria-label="Batidas por minuto">BPM</label>
+          <button class="icon" id="faster" aria-label="Aumentar BPM">+</button>
+        </div>
+        <label class="meter control">
+          <select id="meter" aria-label="Compasso" title="Compasso">
+            <option>2/4</option><option>3/4</option><option selected>4/4</option>
+            <option>5/4</option><option>6/4</option><option>7/4</option>
+            <option>2/2</option><option>3/8</option><option>6/8</option>
+            <option>7/8</option><option>9/8</option><option>12/8</option>
+          </select><i data-icon="down"></i>
+        </label>
+        <div id="beats" aria-hidden="true"></div>
+      </div>
+    </div>
+  <section class="panel instrument" aria-label="Braço do violão">
+    <div class="toolbar">
+      <label class="range">
+        <select id="range" aria-label="Casas visíveis"></select><i data-icon="down"></i>
+      </label>
+      <div class="transpose" role="group" aria-label="Transpor meio tom">
+        <button id="lower" aria-label="Descer meio tom" title="Descer meio tom (←)"><i data-icon="back"></i></button>
+        <span>Transpor <strong>½ tom</strong></span>
+        <button id="raise" aria-label="Subir meio tom" title="Subir meio tom (→)"><i data-icon="forward"></i></button>
+      </div>
+      <div class="actions">
+        <div id="nowPlaying"></div>
+        <button id="leaveMap" hidden><i data-icon="x"></i>Voltar ao acorde</button>
+        <button id="undo" aria-label="Desfazer" title="Desfazer (Ctrl+Z)"><i data-icon="undo"></i><span>Desfazer</span></button>
+        <button id="clear" aria-label="Limpar braço" title="Limpar braço"><i data-icon="eraser"></i><span>Limpar</span></button>
+      </div>
+    </div>
+    <div id="board"></div>
+    <div class="under">
+      <div class="legend">
+        <span><b class="dot tonic"></b>Tônica</span>
+        <span><b class="dot"></b>Nota</span>
+        <span><b class="dot open"></b>Corda solta</span>
+        <span id="mutedKey"><i data-icon="x"></i>Abafada</span>
+        <span id="chordKey"><b class="dot"></b>No acorde</span>
+      </div>
+      <button id="tuner" aria-pressed="false" aria-label="Ligar afinador" title="Ligar afinador pelo microfone">
+        <i data-icon="mic"></i>
+        <span id="pitch">Afinador</span>
+        <span class="scale" aria-hidden="true"><span>♭</span><span class="track"><b></b></span><span>♯</span></span>
+        <span id="cents">—</span>
+      </button>
+      <div class="seg" aria-label="Exibição do braço">
+        <button id="notes">Notas</button>
+        <button id="intervals">Intervalos</button>
+      </div>
+    </div>
+  </section>
+  <section id="result" class="panel" aria-label="Acorde identificado">
+    <div class="chord">
+      <div class="chordLine">
+        <button id="symbol" title="Ver interpretações" aria-label="Ver interpretações"></button>
+        <button class="icon" id="save" aria-label="Adicionar aos favoritos"><i data-icon="heart"></i></button>
+      </div>
+      <div id="description" aria-live="polite"></div>
+    </div>
+    <div id="tones"></div>
+    <div class="listen">
+      <svg id="wave" aria-hidden="true" viewBox="0 0 200 76" preserveAspectRatio="none"></svg>
+      <button id="arpeggio" class="sub" aria-pressed="false" title="Mostrar arpejo do acorde no braço" hidden><i data-icon="arp"></i>Arpejo</button>
+      <button class="primary" id="play"><i data-icon="play"></i>Ouvir acorde</button>
+    </div>
+  </section>
+  <section id="studio" class="panel arrangement" aria-label="Progressão">
+    <div class="sequenceBar">
+      <h2><i data-icon="sequence"></i>Progressão <span id="stepCount"></span></h2>
+      <button id="sendChord" class="sub" title="Adicionar o acorde atual à progressão" disabled>+ Adicionar acorde</button>
+      <button id="typeChords" class="sub" aria-expanded="false" aria-controls="addForm">Digitar cifras</button>
+      <div id="timeline" role="group" aria-label="Acordes da progressão"></div>
+      <button class="primary" id="runLoop" disabled><i data-icon="play"></i>Tocar</button>
+      <button id="expandSequence" class="sub" aria-controls="editor" aria-expanded="false" title="Editar progressão"><span>Editar</span><i data-icon="down"></i></button>
+    </div>
+    <div id="orderHint"><span>Segure e arraste para reordenar</span></div>
+    <div id="editor" data-tool="chord" hidden>
+      <div id="sequenceTools" role="group" aria-label="Controles da progressão">
+        <button data-tool="chord" aria-pressed="true">Acorde</button>
+        <button data-tool="rhythm" aria-pressed="false">Ritmo</button>
+        <button data-tool="ideas" aria-pressed="false">Sugestões</button>
+        <button data-tool="scales" aria-pressed="false">Escalas</button>
+      </div>
+      <div class="transport">
+        <button class="sub" aria-pressed="true" id="loop"><i data-icon="repeat"></i>Loop</button>
+        <label class="control tempoLabel"><input id="seqTempo" type="number" min="20" max="300" aria-label="BPM da progressão">BPM</label>
+        <select id="seqMeter" aria-label="Compasso da progressão"></select>
+        <select id="rhythm" aria-label="Ritmo de acompanhamento"><option value="strum">Batida</option><option value="arp">Arpejado</option><option value="hold">Sustentado</option></select>
+        <button class="sub" id="pulse" aria-pressed="false" title="Clique do metrônomo">Metrônomo</button>
+        <button id="seqUndo" class="icon" title="Desfazer" aria-label="Desfazer edição"><i data-icon="undo"></i></button>
+        <button id="seqClear" title="Limpar progressão"><i data-icon="eraser"></i>Limpar</button>
+      </div>
+      <div id="editBar"></div>
+      <form id="addForm">
+        <input id="addSymbols" aria-label="Cifras da sequência" placeholder="Digite cifras, como Dm7 G7 C7M" autocomplete="off" spellcheck="false" maxlength="600">
+        <button class="sub">+ Adicionar cifras</button>
+      </form>
+      <div class="starter"><span>Exemplos</span><div></div></div>
+      <div id="suggestions"></div>
+      <div id="studyBar">
+        <h2>Escalas para improvisar</h2>
+        <select id="scope" aria-label="Contexto da escala"><option value="all">Toda a sequência</option><option value="each">Acompanhar cada acorde</option></select>
+        <select id="studyScale" aria-label="Escala para improvisar"></select>
+        <button id="studyToggle" class="sub" aria-pressed="false">Mostrar no braço</button>
+      </div>
+      <div id="studyHint"></div>
+    </div>
+    <div id="seqError" role="status"></div>
+    <div id="orderStatus" role="status" class="screenReader"></div>
+  </section>
+  <section class="inversions">
+    <div class="invHeading">
+      <div id="related">
+        <button data-view="inv" aria-pressed="true">Inversões</button>
+        <button data-view="shapes">Montagens</button>
+        <button data-view="subs">Substitutos</button>
+        <button data-view="scales">Escalas compatíveis</button>
+      </div>
+    </div>
+    <div id="shapeFilters" hidden>
+      <select aria-label="Região do braço" id="region"><option value="0">Todas as casas</option><option value="1">1ª a 5ª</option><option value="6">6ª a 10ª</option><option value="11">11ª a 15ª</option><option value="16">16ª a 20ª</option><option value="21">21ª a 24ª</option></select>
+      <select aria-label="Filtrar montagens" id="barre"><option value="any">Todas as posições</option><option value="no">Sem pestana</option><option value="yes">Com pestana</option><option value="open">Com corda solta</option></select>
+      <div class="paging">
+        <button id="firstPage" title="Primeira página">«</button><button id="prevPage" aria-label="Página anterior">‹</button>
+        <span id="pageText"></span>
+        <button id="nextPage" aria-label="Próxima página">›</button><button id="lastPage" title="Última página">»</button>
+      </div>
+    </div>
+    <div id="cards"></div>
+  </section>
+</main>
+<dialog id="installPanel" aria-labelledby="installTitle">
+  <div class="modalHead">
+    <h2 id="installTitle"><img src="./assets/icon.svg" width="32" height="32" alt="">Instalar Love</h2>
+    <form method="dialog"><button class="icon" aria-label="Fechar instalação" autofocus>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button></form>
+  </div>
+  <p>Use o Love no navegador ou instale no seu dispositivo para estudar offline.</p>
+  <details id="installIOS" name="device">
+    <summary>iPhone e iPad</summary>
+    <ol>
+      <li>Abra este site no <strong>Safari</strong> e toque em <strong>Compartilhar</strong>. Se necessário, abra o menu de mais opções.</li>
+      <li>Escolha <strong>Adicionar à Tela de Início</strong>.</li>
+      <li>Ative <strong>Abrir como App da Web</strong>, se aparecer, e toque em <strong>Adicionar</strong>.</li>
+    </ol>
+  </details>
+  <details id="installAndroid" name="device">
+    <summary>Android</summary>
+    <ol>
+      <li>Abra este site no <strong>Chrome</strong> e toque no menu de três pontos.</li>
+      <li>Escolha <strong>Adicionar à tela inicial</strong> e, se aparecer, <strong>Instalar</strong>.</li>
+      <li>Confirme e abra o Love pelo novo ícone.</li>
+    </ol>
+  </details>
+  <p class="installHint">No celular, abra pelo ícone com internet. Espere aparecer “Disponível offline” em Configurações. Seus favoritos e progressões ficam neste dispositivo.</p>
+  <a class="downloadLove" href="https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/Love-Windows-x64.exe">
+    <svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3l7-1v7H1zm8.5-1.2L19 .5V9H9.5zM1 10.5h7V18l-7-1zm8.5 0H19v9l-9.5-1.3z"/></svg>Baixar para Windows
+  </a>
+  <small>Windows x64 · Versão portátil · Requer WebView2<br>Executável sem assinatura digital</small>
+</dialog>
+<footer class="distribution">
+  <button type="button" id="howToInstall">Instalar no celular</button>
+  <a href="https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/Love-Windows-x64.exe">Baixar para Windows</a>
+  <a href="https://github.com/andersomviolao/LOVE.PRO/releases">Todas as versões</a>
+</footer>
+
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="modalHead"><h2 id="modalTitle"></h2><button class="icon" id="close" aria-label="Fechar"><i data-icon="x"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>

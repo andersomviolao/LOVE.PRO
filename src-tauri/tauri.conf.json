@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Love",
+  "version": "1.4.0",
+  "identifier": "br.app.acordes.violao",
+  "build": {"frontendDist": "../dist", "beforeBuildCommand":"npm run web"},
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{"create":false,"label":"main","title":"Love • Violão","width":1300,"height":930,"minWidth":320,"minHeight":480,"resizable":true,"center":true,"backgroundColor":"#100e15"}],
+    "security": {"csp": "default-src 'self'; connect-src ipc: http://ipc.localhost 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'"}
+  },
+  "bundle": {"active":false,"icon":["icons/icon.ico","icons/icon.png"]}
+}

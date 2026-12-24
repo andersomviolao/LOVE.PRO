@@ -1,0 +1,35 @@
+<dialog id="installPanel" aria-labelledby="installTitle">
+  <div class="modalHead">
+    <h2 id="installTitle"><img src="./assets/icon.svg" width="32" height="32" alt="">Instalar Love</h2>
+    <form method="dialog"><button class="icon" aria-label="Fechar instalação" autofocus>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button></form>
+  </div>
+  <p>Use o Love no navegador ou instale no seu dispositivo para estudar offline.</p>
+  <details id="installIOS" name="device">
+    <summary>iPhone e iPad</summary>
+    <ol>
+      <li>Abra este site no <strong>Safari</strong> e toque em <strong>Compartilhar</strong>. Se necessário, abra o menu de mais opções.</li>
+      <li>Escolha <strong>Adicionar à Tela de Início</strong>.</li>
+      <li>Ative <strong>Abrir como App da Web</strong>, se aparecer, e toque em <strong>Adicionar</strong>.</li>
+    </ol>
+  </details>
+  <details id="installAndroid" name="device">
+    <summary>Android</summary>
+    <ol>
+      <li>Abra este site no <strong>Chrome</strong> e toque no menu de três pontos.</li>
+      <li>Escolha <strong>Adicionar à tela inicial</strong> e, se aparecer, <strong>Instalar</strong>.</li>
+      <li>Confirme e abra o Love pelo novo ícone.</li>
+    </ol>
+  </details>
+  <p class="installHint">No celular, abra pelo ícone com internet. Espere aparecer “Disponível offline” em Configurações. Seus favoritos e progressões ficam neste dispositivo.</p>
+  <a class="downloadLove" href="__WINDOWS__">
+    <svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 3l7-1v7H1zm8.5-1.2L19 .5V9H9.5zM1 10.5h7V18l-7-1zm8.5 0H19v9l-9.5-1.3z"/></svg>Baixar para Windows
+  </a>
+  <small>Windows x64 · Versão portátil · Requer WebView2<br>Executável sem assinatura digital</small>
+</dialog>
+<footer class="distribution">
+  <button type="button" id="howToInstall">Instalar no celular</button>
+  <a href="__WINDOWS__">Baixar para Windows</a>
+  <a href="https://github.com/andersomviolao/LOVE.PRO/releases">Todas as versões</a>
+</footer>

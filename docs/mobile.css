@@ -1,0 +1,72 @@
+html{background:#15121b;-webkit-text-size-adjust:100%}
+body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);min-height:100dvh}
+header{padding-top:env(safe-area-inset-top)}
+button,select,input,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,.neck,.toolbar,.legend{-webkit-user-select:none;user-select:none}
+#toast{bottom:calc(18px + env(safe-area-inset-bottom));max-width:92vw;width:max-content}
+dialog{max-height:calc(94dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.appInfo{margin:14px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px}
+.appInfo p{margin:0;color:#c2bace;line-height:1.45}
+.appInfo button{margin-top:8px;color:var(--accent)}
+@media (pointer:coarse){
+  body :is(input,select):focus{font-size:16px!important}
+  .cell:not([aria-pressed=true]):hover .hint{opacity:0}
+  #timeline{-webkit-overflow-scrolling:touch}
+  #board .cell:active .marker{opacity:1}
+}
+@media(max-width:540px){
+  .bar{height:54px}
+  main.container{padding-top:10px}
+  .practice{gap:8px;margin-bottom:10px}
+  .instrument{padding:10px 12px 12px}
+  #board{margin:11px 0 7px}
+  .under{gap:8px}
+  #result,#studio{margin-top:11px}
+  body #result{padding:14px;gap:12px;min-height:0}
+  .chordLine #symbol{font-size:36px}
+  .chordLine #symbol.long{font-size:24px}
+  #description{font-size:14px}
+  #result .tone strong{height:34px;min-width:34px;font-size:16px}
+  #result .listen #play{height:42px}
+  #studio #sendChord{min-height:42px}
+  #studio #timeline{scroll-snap-type:x proximity}
+  #studio .step{scroll-snap-align:start}
+  .inversions{margin-top:18px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  :root{--row:34px;--marker:29px}
+  #board{margin:9px 0}
+  .instrument{padding-block:10px}
+  .under{gap:8px}
+}
+
+#installLove{border:1px solid #f2c67547;border-radius:10px;padding:0 13px;color:var(--gold);background:#f2c6750c;gap:7px}
+#installLove:hover{background:#f2c67521}
+#installPanel{width:min(440px,94vw);padding:22px;line-height:1.5;overscroll-behavior:contain}
+#installTitle{gap:10px;font-size:23px;letter-spacing:-.7px}
+#installPanel p,#installPanel li{color:#d1c7d9;font-size:15px}
+#installPanel details{border-block-start:1px solid var(--line)}
+#installPanel details:last-of-type{border-block-end:1px solid var(--line)}
+#installPanel summary{cursor:pointer;font-weight:650;padding:13px 0;color:var(--text);font-size:16px}
+#installPanel summary::marker,#installPanel details[open] summary{color:var(--gold)}
+#installPanel ol{margin:0 0 14px;padding:0 0 0 22px}
+#installPanel li{padding-left:3px;margin-bottom:7px}
+#installPanel strong{color:var(--text)}
+#installPanel .installHint,#installPanel small{color:var(--muted);font-size:13px}
+#installPanel small{display:block;text-align:center;margin-top:10px}
+.downloadLove{display:flex;gap:10px;align-items:center;justify-content:center;min-height:46px;border-radius:11px;color:#251129;background:var(--accent);font-weight:750;text-decoration:none;margin-top:18px}
+.downloadLove:hover{filter:brightness(1.08)}
+.distribution{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 22px;padding:10px 16px 24px;font-size:14px;border-top:1px solid var(--line)}
+.distribution a,.distribution button{color:var(--accent);text-decoration:none;padding:10px 0}
+.distribution a:hover,.distribution button:hover{text-decoration:underline}
+@media(max-width:1000px){.bar nav{gap:14px}#installLove span{display:none}#installLove{width:36px;padding:0}}
+@media(max-width:650px){
+  .bar nav{gap:8px}#installLove{width:30px;min-height:32px}
+  #scales span{display:none}#scales svg{display:block}
+}
+@media(max-width:415px){
+  #progressions span{display:none}#progressions svg{display:block}
+  .bar nav{gap:5px}.bar nav button:not(#installLove){width:clamp(26px,8vw,33px)}
+  #installPanel{padding:18px}
+}
+@media(display-mode:standalone){.distribution,#installLove{display:none}}

@@ -1,0 +1,85 @@
+const {chromium,webkit}=require("playwright-core");
+const assert=require("node:assert/strict");
+const path=require("node:path");
+const serve=require("./pwa-server.cjs");
+const safari=process.argv.includes("--webkit");
+(async()=>{
+  const browser=safari?await webkit.launch():await chromium.launch({channel:"msedge"});
+  const {server,url}=await serve(process.argv.includes("--pages")?"/LOVE.PRO/":"/");
+  try{
+    const ctx=await browser.newContext({isMobile:true,hasTouch:true,viewport:{width:390,height:844}});
+    const p=await ctx.newPage();
+    p.setDefaultTimeout(12000);
+    const errors=[];
+    p.on("pageerror",e=>{errors.push(e.message);console.log(e.message.slice(0,140))});
+    await p.goto(url);
+    await p.waitForSelector("#stepCount");
+    const tap=sel=>p.locator(sel).first().tap();
+    const check=async()=>{
+      const width=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);
+      assert(width[0]<=width[1]+1,JSON.stringify(width));
+    };
+    await check();
+    await tap("#installLove");
+    await p.waitForSelector("#installPanel[open]");
+    assert.match(await p.getAttribute("#installPanel a","href"),/LOVE\.PRO\/releases\/latest\/download\/Love-Windows-x64\.exe$/);
+    await tap("#installIOS summary"); await check();
+    await p.screenshot({path:path.join(process.env.TEMP,"love-install.png")});
+    await tap("#installAndroid summary"); await check();
+    await tap("#installPanel button");
+    await tap("#settings");await p.waitForSelector("#offlineStatus");
+    await p.waitForFunction(()=>document.querySelector("#offlineStatus").textContent.includes("Disponível offline"));
+    await tap("#ok");
+    await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+    assert.equal(await p.evaluate(()=>navigator.serviceWorker.ready.then(r=>r.scope)),url);
+    const count=await p.evaluate(async()=>{
+      const cache=await caches.open((await caches.keys()).find(x=>x.startsWith("acordes-static-")));
+      return (await cache.keys()).length;
+    });
+    assert.equal(count,20);
+    console.log("Recursos em cache:",count);
+    await p.fill("#lookup","Dm7");await p.press("#lookup","Enter");
+    await tap("#sendChord");await tap("#save");
+    await check();
+    await p.screenshot({path:path.join(process.env.TEMP,"acordes-pwa-"+(safari?"webkit":"edge")+".png")});
+    await p.close();
+    await new Promise(done=>{server.close(done);server.closeAllConnections()});
+    const offline=await ctx.newPage();offline.setDefaultTimeout(12000);
+    offline.on("pageerror",e=>errors.push(e.message));
+    await offline.goto(url);
+    await offline.waitForSelector(".step strong");
+    assert.equal(await offline.textContent(".step strong"),"Dm7");
+    await offline.tap("#favorites");assert.match(await offline.textContent("#content"),/Dm7/);await offline.tap("#close");
+    for(const i of [1,2,3,4])await offline.tap('.cell[data-i="'+i+'"][data-f="2"]');
+    assert.equal(await offline.textContent("#symbol"),"B7(4/9)");
+    await offline.tap("#sendChord");await offline.tap("#expandSequence");
+    for(const [width,height] of [[320,568],[375,667],[390,844],[430,932],[844,390],[932,430]]){
+      await offline.setViewportSize({width,height});
+      await offline.waitForTimeout(120);
+      assert(await offline.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Largura "+width);
+    }
+    if(await offline.evaluate(()=>typeof AudioContext==="function")){
+    await offline.tap("#runLoop");
+    await offline.waitForSelector(".step.running",{timeout:5000}).catch(async e=>{
+      console.log(await offline.evaluate(()=>[typeof AudioContext,document.querySelector("#seqError").textContent,document.querySelector("#runLoop").textContent,document.body.className]),errors);
+      throw e;
+    });await offline.tap("#runLoop");
+    const n=await offline.evaluate(async()=>{
+      const ctx=new AudioContext();
+      const results=await Promise.all(Object.values(nylonSamples).map(b=>ctx.decodeAudioData(Uint8Array.from(atob(b),s=>s.charCodeAt(0)).buffer)));
+      await ctx.close();return results.filter(b=>b.duration>0).length;
+    });
+    assert.equal(n,12);
+    console.log("Reprodução e 12 amostras MP3 aprovadas.");
+    }else{
+      assert(safari);
+      await offline.tap("#runLoop");
+      await offline.waitForSelector("#toast.show");
+      assert.match(await offline.textContent("#toast"),/áudio não está disponível/);
+      console.log("Sem Web Audio neste ambiente. Reprodução não verificada.");
+    }
+    await offline.tap("#scales");await offline.waitForSelector("#scaleType");
+    assert.deepEqual(errors,[]);
+    console.log("Sem servidor: motor, posições, favoritos, progressão e escalas aprovados.");
+  }finally{if(server.listening)server.close();await browser.close()}
+})().catch(e=>{console.error(e.message.slice(0,600),e.stack.split("\n").slice(-3));process.exitCode=1});

@@ -1,0 +1,354 @@
+/* Busca, posições e ferramentas harmônicas */
+.practice{gap:14px}
+.practice .metro{margin-left:auto}
+#searchForm,#addForm,#swapForm,.transport,#editBar,#shapeFilters,.paging,#related,#studyBar{display:flex;align-items:center}
+#searchForm{height:36px;border-radius:9px;gap:9px;padding-left:12px;border:1px solid #463d56;background:#1c1726;color:#aa9fbc}
+#searchForm:focus-within,#addSymbols:focus,#swap:focus{border-color:var(--accent)}
+#searchForm input,#addSymbols,#swap,.tempoLabel input{background:none;border:none;outline:none;min-width:0;color:var(--text);font-size:14px}
+#searchForm input{width:136px}
+#searchForm button{height:100%;width:34px;color:var(--accent)}
+#searchForm svg{width:17px}
+input::placeholder{color:#ada5bb;opacity:1}
+#lookup:placeholder-shown+button{color:#776c88}
+.mapping #searchForm,.inStudio .practice,.inStudio #result,.inStudio .inversions,.inStudio #tuner,.inStudio .transpose,.inStudio #scales,.inStudio #favorites,.inStudio #history,.inStudio nav .divide,.inStudio #settings{display:none}
+#progressions[aria-expanded=true]{color:var(--accent)}
+#nowPlaying,.legend #chordKey{display:none}
+.inStudio .practice,.inStudio #mutedKey,.inStudio #undo,.inStudio #clear{display:none!important}
+.inStudio .legend #chordKey{display:flex}
+#chordKey .dot{background:#1e1a26;border:2px solid var(--accent)}
+.inStudio #nowPlaying{display:block;color:#beb5cf;overflow-wrap:anywhere;text-align:right}
+#nowPlaying strong{color:var(--accent);font-size:19px;margin-right:6px}
+.inStudio .chordTone .marker{box-shadow:0 0 0 1.5px #100e15,0 0 0 3.5px var(--accent)}
+.practicing :is(#editBar,#addForm,#suggestions,#seqUndo,#seqClear){display:none}
+.practicing #timeline .step{cursor:default}
+.invHeading{justify-content:space-between;gap:20px}
+#related{gap:25px;flex-wrap:wrap}
+#related button{font-size:15px;color:#aaa0bc;height:34px;border-bottom:2px solid transparent}
+#related button:hover{color:var(--text)}
+#related button[aria-pressed=true]{color:var(--text);border-color:var(--accent)}
+#sendChord{border-color:#463d52;color:var(--accent);font-size:13px;padding:7px 13px}
+#shapeFilters{gap:12px;margin:8px 0 15px}
+#shapeFilters select{padding:6px 10px;font-size:13px}
+.paging{margin-left:auto;gap:6px;font-size:13px;color:#c9c0d8}
+.paging span{text-align:center;min-width:90px}
+.paging button{width:28px;height:30px;background:#282235;border-radius:6px;font-size:18px}
+.positionCard small{font-size:12px;color:#aca2bc;margin-left:9px;vertical-align:middle}
+.positionCard h3{font-variant-numeric:tabular-nums;font-size:22px;letter-spacing:0}
+.positionCard .preview{vertical-align:middle}
+.invCard.selected{border-color:#ac5ca4}
+.scaleResult{display:grid;justify-content:start;text-align:left;white-space:normal;gap:7px;border-radius:13px;padding:16px 20px;background:var(--panel);border:1px solid var(--line)}
+.scaleResult strong{font-size:16px;color:#eeeaf1}
+.scaleResult span,.emptyRelated{color:#b9b0c8;font-size:14px}
+.emptyRelated{grid-column:1/-1;margin:14px 0}
+.scaleResult:hover,.step:hover,#suggestions button:hover{border-color:#90528f;background:#312035}
+/* Progressões */
+
+
+.arrangement{margin-top:16px;padding:14px 18px;scroll-margin:12px}
+.sequenceBar{display:grid;align-items:center;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:12px}
+.sequenceBar h2{font-size:16px;letter-spacing:-.35px;gap:8px}
+.sequenceBar h2 i{color:var(--accent)}
+#stepCount{display:inline-grid;place-items:center;min-width:23px;height:22px;padding-inline:5px;border-radius:7px;background:#332c3f;color:#d4cde1;font-size:12px}
+#studio #sendChord{min-height:38px;min-width:155px;background:#38213d;border-color:#764376;font-size:14px;white-space:normal;overflow-wrap:anywhere;max-width:220px}
+#studio #sendChord:enabled:hover{background:#542c57;border-color:var(--accent)}
+#studio #sendChord:disabled{background:#2a2435;color:#bfb6cc;border-color:#443d50;opacity:.75}
+#expandSequence{height:38px;gap:5px;padding-inline:12px}
+#expandSequence svg{width:16px}
+#expandSequence[aria-expanded=true] svg{transform:rotate(180deg)}
+#editor{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+#editBar:not([hidden]){margin-top:14px}
+#addForm{margin-top:14px}
+#studyToggle[aria-pressed=true]{color:var(--accent);border-color:#764376}
+#studyHint{margin-bottom:2px}
+.inStudio #sendChord{display:none}
+.inStudio .sequenceBar{grid-template-columns:auto minmax(0,1fr) auto auto}
+.inStudio #result,.inStudio .inversions{display:none}
+.inStudio .actions{min-width:0}
+#nowPlaying{font-size:13px}
+#studio #timeline{display:flex;min-width:0;align-items:stretch;gap:7px;margin:0;position:relative;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#504661 transparent}
+#timeline .emptySequence{align-self:center;font-size:13px;color:#b4aac5;padding:0 8px}
+#studio .step{flex:0 0 auto;grid-template-columns:auto auto;grid-template-rows:auto auto;align-items:center;gap:0 9px;padding:6px 14px;border-radius:9px;min-width:94px}
+#studio .step small{grid-row:span 2;color:#aa9dbe;font-size:11px}
+#studio .step strong{font-size:17px;letter-spacing:-.3px;line-height:1.2}
+#studio .step span{font-size:11px}
+#studio .step.running{border-color:var(--accent)}
+#studio .step.running:after{display:none}
+#studio .starter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:12px}
+#studio .starter div{display:flex;gap:8px;flex-wrap:wrap}
+#studio .starter button{font-size:13px;padding:6px 10px;color:var(--accent)}
+.transport{gap:10px;flex-wrap:wrap}
+.transport :is(select,button,label),#addForm button{height:38px}
+#runLoop{min-width:98px;height:38px;border-radius:9px;padding:0 16px;font-size:14px}
+.transport .sub,#addForm button{padding-inline:14px}
+.transport .sub[aria-pressed=true]{border-color:#764376;color:var(--accent);background:#38213d}
+.transport .sub svg{width:17px}
+#seqUndo{margin-left:auto}
+.tempoLabel{display:flex;align-items:center;gap:4px;padding:0 11px;color:#b7aec6;font-weight:600;font-size:12px}
+.tempoLabel input{width:38px;text-align:center;font-weight:700;appearance:textfield}
+.tempoLabel input::-webkit-inner-spin-button{appearance:none}
+#studio select,#shapeFilters select{background-color:#272133;border-color:#40394f;cursor:pointer}
+.transport select{padding:0 8px}
+
+
+
+
+
+.step{position:relative;text-align:left;display:grid;gap:4px;justify-content:stretch;padding:14px 18px 16px;background:#161220;border:1px solid #403750;overflow:hidden;border-radius:12px}
+.step strong{color:var(--text);font-size:26px;letter-spacing:-.65px;white-space:normal;overflow-wrap:anywhere}
+.step small,.step span{color:#b4aac6;font-size:12px;font-weight:500}
+.step[aria-pressed=true]{border-color:#da67d8;background:#342038}
+.step[aria-pressed=true] strong,.step.running strong{color:var(--accent)}
+.step b{display:none;position:absolute;bottom:0;left:0;height:4px;background:var(--accent)}
+.step.running b{display:block}
+.step.running{background:#402546}
+.practicing .step[aria-pressed=true]:not(.running){border-color:#403750;background:#161220}
+.practicing .step:not(.running) strong{color:var(--text)}
+.step.running:after{content:"";position:absolute;top:17px;right:18px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px #ec73e480}
+#editBar{flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#editBar button,#editBar select{height:32px;font-size:13px;min-width:32px;padding:0 10px}
+#editBar button svg{width:15px}
+#editBar strong{color:var(--accent);margin-right:4px}
+#editBar #removeStep{border-color:transparent;background:transparent;color:#d9a4a9}
+#editBar #removeStep:hover{background:#41232a}
+#addForm,#swapForm{gap:10px}
+#addSymbols,#swap{background:#16121f;border-radius:9px;border:1px solid #433b51;height:39px;padding:0 14px;flex:1}
+#swapForm .primary{height:40px}
+#seqError:not(:empty){margin-top:10px;color:#ffafb5;font-size:14px}
+#suggestions{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#suggestions h3{font-size:16px;margin:19px 0 10px;font-weight:600;letter-spacing:-.3px}
+#suggestions section>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#suggestions button{white-space:normal;align-content:start;text-align:left;display:grid;justify-content:stretch;padding:12px 14px;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:11px}
+#suggestions button strong{font-size:17px;color:var(--accent)}
+#suggestions small{color:#beb5cd;font-size:12px;line-height:1.4}
+#studyBar{margin:24px 0 10px;gap:10px;flex-wrap:wrap}
+#studyBar h2{font-size:18px;margin-right:auto}
+#studyBar select{max-width:100%;font-size:13px;padding:7px}
+#studyHint{font-size:13px;color:#bbb1ca;margin-bottom:12px}
+.inStudio .toolbar{display:flex;justify-content:space-between}
+.inStudio .instrument{padding-block:10px 14px}
+.inStudio #board{margin:8px 0 12px}
+.inStudio .under{display:flex;flex-direction:row;justify-content:space-between}
+@media(max-width:1050px){
+  nav{gap:18px}
+  #searchForm input{width:108px}
+  .practice{gap:9px}
+  #related{gap:14px}
+  #suggestions{gap:14px}
+  #suggestions button{padding:10px}
+  #suggestions small{font-size:11px}
+
+  .positionCard small{font-size:11px}
+  #studyBar h2{width:100%}
+}
+@media(max-width:920px){
+  .practice:not(:has(#scaleChooser:not([hidden]))){flex-wrap:wrap}
+  #related button{font-size:14px}
+  .invHeading{flex-wrap:wrap;gap:8px 14px}
+  #searchForm input{width:95px}
+  #suggestions{grid-template-columns:1fr;gap:0}
+  .transport{gap:8px}
+  .transport .sub{padding-inline:9px}
+  .transport :is(select,button,label){font-size:13px}
+  #cards:not([data-view=inv]){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .positionCard{flex-direction:row;text-align:left;gap:5px}
+  .positionCard .diagram{max-width:38%}
+  #progressions span{display:inline}
+}
+@media(max-width:820px){
+  .bar nav{gap:14px}
+  nav span,nav .divide{display:none}
+  #scales span{display:inline}
+  .practice:not(:has(#scaleChooser:not([hidden]))){display:grid;grid-template-columns:1fr 1fr}
+  #searchForm input{width:100%}
+  .practice .metro{grid-column:1/-1;justify-content:space-between}
+  .practice:not(:has(#scaleChooser:not([hidden]))) .metro{width:100%}
+  .practice #tuning{justify-content:space-between}
+  #shapeFilters{flex-wrap:wrap;gap:8px}
+  .paging{margin:0}
+  #editBar button,#editBar select{padding-inline:7px}
+  #addForm{flex-wrap:wrap}
+  #addSymbols{flex-basis:100%;width:100%}
+  #seqUndo{margin-left:0}
+}
+@media(max-width:650px){
+  .practice:not(:has(#scaleChooser:not([hidden]))){grid-template-columns:minmax(0,1fr) auto}
+  .practice #tuning{font-size:12px;gap:6px;padding-inline:9px}
+  #searchForm{gap:4px;padding:0 4px 0 8px}
+  #searchForm button{width:26px}
+  #searchForm input{font-size:13px}
+  #progressions span,#scales span{font-size:12px}
+  #progressions svg,#scales svg{display:none}
+  .bar nav{gap:10px}
+  #cards:not([data-view=inv]){grid-template-columns:1fr}
+  #related{gap:4px 14px}
+  #related button{font-size:13px}
+  #studyBar select{width:100%;height:38px}
+
+  .step{padding:10px 12px 12px}
+  .step strong{font-size:21px}
+  .arrangement{padding-inline:12px}
+
+  #suggestions button{padding:10px 8px}
+  #suggestions section>div{gap:6px}
+  #suggestions small{overflow-wrap:anywhere}
+
+
+  .inStudio .under{flex-direction:column}
+  .inStudio .instrument .seg{width:100%}
+}
+@media(max-width:480px){
+  .brand{font-size:21px;gap:5px}.brand img{width:30px}
+  .bar nav{gap:9px}
+  nav #settings{width:21px}
+  nav #settings svg,nav #history svg,nav #favorites svg{width:18px}
+  #related{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+  #related button{justify-content:start}
+  .invHeading{margin-bottom:14px}
+
+  #shapeFilters select{flex:1;width:44%;padding:7px 4px;font-size:12px}
+  .paging{margin:auto;flex-basis:100%;justify-content:center}
+  .transport{gap:7px}
+  .transport #seqClear{font-size:12px}
+  #seqClear svg{display:none}
+  .transport #seqUndo{width:24px}
+  .transport .sub,.transport select{padding-inline:6px;font-size:12px}
+  .transport #runLoop{min-width:89px;padding-inline:10px}
+
+  .inStudio .legend{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+
+}
+@media(max-width:380px){
+  #scales span{display:none}#scales svg{display:block;width:18px}
+  #tuning svg:first-child{display:none}
+  #searchForm>svg{display:none}
+  .practice #tuning{max-width:134px}
+  .practice #tuning span{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+  #addForm button{padding-inline:8px;font-size:12px}
+  #runLoop{min-width:84px;padding-inline:8px}
+}
+@media(max-width:960px){
+  #studio .sequenceBar{grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px}
+  #studio #timeline{grid-column:1/-1;grid-row:2}
+  #timeline .emptySequence{padding:2px 0}
+  .inStudio #studio .sequenceBar{grid-template-columns:minmax(0,1fr) auto auto}
+}
+@media(max-width:650px){
+  #studio{padding:12px}
+  #studio .sequenceBar{grid-template-columns:minmax(0,1fr) auto auto;gap:10px 8px}
+  #studio #timeline{grid-row:3}
+  #studio #sendChord{grid-column:1/-1;grid-row:2;max-width:none;width:100%}
+  .inStudio #studio #timeline{grid-row:2}
+  .sequenceBar h2{font-size:15px;gap:5px}
+  .sequenceBar h2 i,#expandSequence span{display:none}
+  #studio #expandSequence{width:34px;padding:0}
+  #studio #runLoop{min-width:78px;padding:0 9px;gap:5px;font-size:13px}
+  #studio .step{min-width:82px;padding:6px 10px;column-gap:6px}
+  #studio #addForm{gap:6px}
+  #studio #addSymbols{font-size:13px}
+  #studio #addForm button,#studyToggle{width:100%;height:34px;font-size:13px}
+  #studio .starter div{gap:5px}
+  #studio .starter button{font-size:12px;padding:6px}
+  .inStudio #nowPlaying{font-size:12px}
+  .inStudio #nowPlaying strong{font-size:15px}
+}
+
+/* Organização da progressão em telas estreitas */
+#sequenceTools,#typeChords,#orderHint{display:none}
+.screenReader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#timeline .step,.stepGhost{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#timeline .step *{pointer-events:none}
+#studio #timeline.ordering{scroll-snap-type:none;overscroll-behavior:contain}
+#studio #timeline.ordering .step.lifted{background:#ec73e410;border:1px dashed var(--accent);transform:none}
+.step.lifted>*{visibility:hidden}
+button.stepGhost{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;background:#422349;border:1.5px solid var(--accent);color:var(--accent);box-shadow:0 8px 24px #08060b99;display:flex;flex-direction:column;gap:2px;padding:4px;align-items:center;justify-content:center}
+button.stepGhost small{display:none}
+button.stepGhost strong{max-width:100%;color:var(--accent);font-size:17px;overflow-wrap:anywhere;text-align:center}
+button.stepGhost span{font-size:11px}
+button.stepGhost.outside{opacity:.45}
+#studio.compact{padding:14px;--thin:#383146}
+#studio.compact .sequenceBar{grid-template-columns:minmax(0,1fr) auto auto auto;gap:12px 8px}
+.compact .sequenceBar h2{grid-row:1;grid-column:1;font-size:16px;gap:7px}
+.compact .sequenceBar h2 i,.compact #expandSequence span{display:none}
+#studio.compact #seqUndo{grid-row:1;grid-column:2;width:34px;height:38px;margin:0}
+#studio.compact #seqUndo svg{width:18px}
+#studio.compact #runLoop{grid-row:1;grid-column:3;min-width:82px;height:38px;padding:0 11px;gap:6px}
+#studio.compact #expandSequence{grid-row:1;grid-column:4;width:36px;padding:0}
+#studio.compact #sendChord,#studio.compact #typeChords{grid-row:2;min-width:0;max-width:none;width:100%;min-height:40px;font-size:14px;padding:7px 4px}
+#studio.compact #sendChord{grid-column:1/3}
+#studio.compact #typeChords{grid-column:3/5;display:flex;background:transparent;border:1px solid #473e56;color:#cfc7dd}
+#studio.compact #typeChords[aria-expanded=true]{color:var(--accent);border-color:#9b569c}
+#studio.compact #timeline{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;overflow-x:hidden;overflow-y:auto;max-height:254px;scrollbar-width:thin;scroll-snap-type:none}
+#studio.compact:not(.hasSteps) #timeline,#studio.compact:not(.hasSteps) #sequenceTools{display:none}
+#studio.compact .step{min-width:0;width:100%;padding:9px 2px;display:flex;gap:3px;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:57px}
+#studio.compact .step small{display:none}
+#studio.compact .step strong{font-size:19px;max-width:100%;line-height:1.12;overflow-wrap:anywhere}
+#studio.compact .step[data-size=medium] strong,.stepGhost[data-size=medium] strong{font-size:15px}
+#studio.compact .step[data-size=long] strong,.stepGhost[data-size=long] strong{font-size:13px}
+#studio.compact .step span{font-size:11px;font-weight:500;color:#b4aac5}
+#studio.compact .step[aria-pressed=true]{background:#39203c}
+#studio.compact .step[aria-pressed=true] span{color:#e7b5e5}
+#studio.compact.hasSteps #orderHint{display:flex;align-items:center;justify-content:flex-end;min-height:32px;margin:4px 0 -6px;color:#aca1bf;gap:6px;font-size:12px}
+#orderHint:not(.canMove) span{display:none}
+#orderHint #seqClear{font-size:12px;margin-left:auto;min-height:34px;color:#c2b9d2;padding-inline:5px;gap:5px}
+#orderHint #seqClear svg{display:block;width:15px}
+#studio.compact #editor{padding:0;margin-top:14px;border-top:1px solid var(--thin)}
+.compact #sequenceTools{display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr;margin-bottom:14px;border-bottom:1px solid var(--thin)}
+#sequenceTools button{height:43px;font-size:14px;color:#afa6bf;font-weight:600;letter-spacing:-.15px}
+#sequenceTools button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+#studio.compact #editor:not([data-tool=chord]) #editBar,
+#studio.compact #editor:not([data-tool=rhythm]) .transport,
+#studio.compact #editor:not([data-tool=ideas]) #suggestions,
+#studio.compact #editor:not([data-tool=scales]) :is(#studyBar,#studyHint),
+#studio.compact #editor:not([data-tool=input]) :is(#addForm,.starter),
+#studio.compact #editor[data-tool=input] #sequenceTools{display:none}
+#studio.compact #editBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px;align-items:center;margin:0}
+#studio.compact #editBar .stepProperties{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(108px,auto) 36px 36px;align-items:center;gap:6px}
+#studio.compact #editBar strong{font-size:17px;overflow-wrap:anywhere;margin:0;line-height:1.2}
+#studio.compact #editBar .stepProperties:has(strong.wide) strong{grid-column:1/-1;grid-row:1;text-align:center;font-size:16px}
+#studio.compact #editBar .stepProperties:has(strong.wide) select{grid-column:2/4}
+#studio.compact #editBar :is(button,select){min-width:0;padding:0 3px;height:38px;font-size:13px;font-weight:550}
+#studio.compact #editBar :is(#moveLeft,#moveRight,#previewStep){width:36px;border-color:var(--thin)}
+#studio.compact #previewStep{color:var(--accent)}
+#studio.compact #editBar select{background:#191423;border-color:var(--thin);width:100%}
+#studio.compact #editBar>button{background:#2a2337;border:0}
+#studio.compact #editBar #removeStep{color:#edabb2;background:#33262f}
+#studio.compact .transport{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#studio.compact .transport :is(button,select,label){height:42px;font-size:14px;min-width:0;width:100%;justify-content:center}
+#studio.compact .tempoLabel{grid-row:1;grid-column:1}
+#studio.compact #seqMeter{grid-row:1;grid-column:2}
+#studio.compact #rhythm{grid-row:2;grid-column:1/-1}
+#studio.compact .transport select{text-align:center}
+#studio.compact #addForm{display:flex;flex-wrap:nowrap;gap:7px}
+#studio.compact #addForm input{flex:1;width:0;padding-inline:10px;font-size:16px;height:42px}
+#studio.compact #addForm button{width:auto;height:42px;padding-inline:12px;font-size:13px;color:var(--accent)}
+#studio.compact #suggestions{grid-template-columns:1fr;gap:16px}
+#studio.compact #suggestions h3{margin:0 0 9px;font-size:14px;color:#d4cce2}
+#studio.compact #suggestions section>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#studio.compact #suggestions button{background:#181322;padding:10px 8px;overflow-wrap:anywhere}
+#studio.compact #suggestions button strong{font-size:16px}
+#studio.compact #studyBar{margin:0;gap:9px}
+#studio.compact #studyBar h2{display:none}
+#studio.compact #studyBar :is(select,button){width:100%;height:41px;font-size:14px}
+#studio.compact #studyHint{margin:9px 0 0}
+.inStudio #studio.compact #typeChords,.practicing #studio.compact :is(#seqUndo,#orderHint),
+.practicing #sequenceTools :is([data-tool=chord],[data-tool=ideas]){display:none}
+.inStudio #studio.compact #timeline{grid-row:2}
+.practicing #studio.compact #sequenceTools{grid-template-columns:1fr 1fr}
+@media(min-width:550px){
+  #studio.compact #timeline{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #studio.compact #sendChord{justify-self:stretch}
+}
+@media(max-width:370px){
+  #studio.compact{padding:10px}
+  #studio.compact .sequenceBar{gap:10px 5px}
+  #studio.compact .sequenceBar h2{gap:4px;font-size:14px}
+  #studio.compact #runLoop{font-size:13px;min-width:72px;padding:0 6px}
+  #studio.compact #timeline{gap:5px}
+  #studio.compact .step span{font-size:10px}
+  #studio.compact .step[data-size=medium] strong{font-size:12.5px}
+  #studio.compact #editBar .stepProperties{gap:4px;grid-template-columns:31px minmax(0,1fr) 99px 31px 31px}
+  #studio.compact #editBar :is(#moveLeft,#moveRight,#previewStep){width:31px}
+  #studio.compact #editBar :is(button,select),#sequenceTools button{font-size:12px}
+  #studio.compact #orderHint{font-size:11px}
+}
+#editBar .stepProperties{display:contents}
