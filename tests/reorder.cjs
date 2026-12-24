@@ -4,7 +4,7 @@ const path=require("node:path");
 const serve=require("./pwa-server.cjs");
 (async()=>{
   const local=process.argv.includes("--live")?null:await serve("/LOVE.PRO/");
-  const url=local?.url||process.env.LOVE_URL||"https://andersomviolao.github.io/LOVE.PRO/";
+  const url=local?.url||process.env.LOVE_URL||"https://love.pro.br/";
   const browser=await chromium.launch({channel:"msedge"});
   try{
     const p=await browser.newPage({isMobile:true,hasTouch:true,viewport:{width:390,height:844}});

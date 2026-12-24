@@ -1,6 +1,6 @@
 # Love • Violão
 
-[Usar online](https://andersomviolao.github.io/LOVE.PRO/) · [Baixar para Windows](https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/Love-Windows-x64.exe) · [Versões e downloads](https://github.com/andersomviolao/LOVE.PRO/releases)
+[Usar online](https://love.pro.br/) · [Baixar para Windows](https://github.com/andersomviolao/LOVE.PRO/releases/latest/download/Love-Windows-x64.exe) · [Versões e downloads](https://github.com/andersomviolao/LOVE.PRO/releases)
 
 Monte um acorde no braço do violão ou pesquise pela cifra. Explore inversões e escalas, crie progressões e pratique com o afinador e o metrônomo.
 
@@ -8,7 +8,7 @@ Monte um acorde no braço do violão ou pesquise pela cifra. Explore inversões 
 
 ## Instalar no celular
 
-Abra o [Love](https://andersomviolao.github.io/LOVE.PRO/) ou leia o [QR Code](Love-celular.png). O botão **Instalar** no topo da tela reúne as instruções e o download para Windows.
+Abra o [Love](https://love.pro.br/) ou leia o [QR Code](Love-celular.png). O botão **Instalar** no topo da tela reúne as instruções e o download para Windows.
 
 - **iPhone e iPad** — Abra no Safari, toque em **Compartilhar → Adicionar à Tela de Início**. Ative **Abrir como App da Web** se a opção aparecer e toque em **Adicionar**.
 - **Android** — No Chrome, abra o menu de três pontos e selecione **Adicionar à tela inicial**. Escolha **Instalar**, se disponível, e confirme.
@@ -109,7 +109,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\compilar.ps1 -Testar
 
 Use `powershell -NoProfile -ExecutionPolicy Bypass -File .\compilar.ps1 -Pwa -Testar` para gerar e testar a versão móvel sem alterar o executável. Em um ambiente com as dependências no PATH, `npm run pwa` produz o mesmo pacote. O código específico da PWA fica em `mobile` e `pwa.cjs`. A exportação inclui ícones, manifesto, estilos com áreas seguras, amostras em MP3 e cache com versão calculada a partir dos arquivos.
 
-O conteúdo de `docs` é o site pronto. Publique essa pasta a partir de `main` no GitHub Pages ou na Cloudflare Pages. A exportação já inclui o motor WebAssembly. Não é preciso compilar Rust no servidor. Atualize os arquivos gerados no mesmo commit das mudanças de código. Para refazer os ícones do Windows a partir de `web/assets/icon.svg`, rode `node icons.cjs` antes de compilar.
+O conteúdo de `docs` é o site pronto. Cada envio para `main` no repositório `andersomviolao/LOVE.PRO` publica essa pasta automaticamente no Cloudflare Pages, em [love.pro.br](https://love.pro.br/). O [GitHub Pages](https://andersomviolao.github.io/LOVE.PRO/) oferece uma cópia do aplicativo em outro endereço. A exportação já inclui o motor WebAssembly. Não é preciso compilar Rust no servidor. Atualize os arquivos gerados no mesmo commit das mudanças de código. Para refazer os ícones do Windows a partir de `web/assets/icon.svg`, rode `node icons.cjs` antes de compilar.
 
 Use `node tests/pwa.cjs --pages` para testar sob `/LOVE.PRO/`. O teste `node tests/reorder.cjs` simula gestos de toque e verifica ordem, duração e histórico. O teste `node tests/pwa.cjs` desliga o servidor local e reabre o app para testar o funcionamento offline. A variante `node tests/pwa.cjs --webkit` usa o WebKit do Playwright. No Windows, esse navegador de teste pode não oferecer Web Audio.
 
