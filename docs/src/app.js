@@ -378,6 +378,7 @@ $("scaleRoot").onchange = () => {
 function render() {
   candidates = identify(state);
   chord = candidates.find((c) => c.root === state.root) || candidates[0];
+  const returnLabel = chord?.interval ? "Voltar ao intervalo" : chord ? "Voltar ao acorde" : "Voltar";
   const scale = mapMode === "scale";
   if (scale) {
     chord = H.scale(mapRoot, mapType, prefs.style);
@@ -398,14 +399,15 @@ function render() {
   $("scaleChooser").hidden = !scale;
   $("tuning").hidden = scale;
   $("leaveMap").hidden = !mapMode;
-  $("leaveMap").lastChild.textContent = notesOf(state).length ? "Voltar ao acorde" : "Voltar";
+  $("leaveMap").lastChild.textContent = returnLabel;
   $("undo").hidden = $("clear").hidden = $("mutedKey").hidden = !!mapMode;
   $("arpeggio").hidden = !!mapMode || !chord || chord.tones.length < 2;
   $("wave").toggleAttribute("hidden", !!mapMode || !$("arpeggio").hidden);
-  if (!currentPlay) $("play").innerHTML = icon("play", 18) + (scale ? "Ouvir escala" : mapMode ? "Ouvir arpejo" : "Ouvir acorde");
+  if (!currentPlay) $("play").innerHTML = icon("play", 18) + (scale ? "Ouvir escala" : mapMode ? "Ouvir arpejo" : chord?.interval ? "Ouvir intervalo" : "Ouvir acorde");
   drawBoard();
   $("result").classList.toggle("empty", !chord);
-  const text = chord?.symbol || "Monte um acorde";
+  const intervalName = chord?.interval && chord.tones[1].description;
+  const text = intervalName ? intervalName[0].toUpperCase() + intervalName.slice(1) : chord?.symbol || "Monte um acorde";
   $("symbol").innerHTML = text + (!mapMode && candidates.length > 1 ? icon("down", 20) : "");
   $("symbol").className = text.length >= 11 ? "long" : text.length >= 7 ? "medium" : "";
   $("symbol").disabled = !!mapMode || candidates.length < 2;
@@ -428,7 +430,7 @@ $("save").onclick = () => {
   favorites = saved ? favorites.filter((s) => keyOf(s) !== keyOf(state)) : [state, ...favorites];
   write("favorites", favorites);
   syncSave();
-  toast(saved ? "Removido dos favoritos" : "Acorde salvo nos favoritos");
+  toast(saved ? "Removido dos favoritos" : chord.interval ? "Intervalo salvo nos favoritos" : "Acorde salvo nos favoritos");
 };
 $("wave").innerHTML = Array.from({ length: 49 }, (_, i) => {
   const env = Math.sin(i * Math.PI / 48);

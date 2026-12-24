@@ -383,13 +383,8 @@ pub fn analyze(pitches: &[i32], style: &str) -> Vec<Chord> {
         if diff != 7 {
             let base = note(bass, style);
             let other = Tone::new(n, BASIC[diff as usize], base);
-            let title = format!(
-                "{} e {} · {}",
-                full(base),
-                full(&other.name),
-                other.description
-            );
-            let symbol = format!("{} + {}", base, other.name);
+            let title = format!("Intervalo de {} a {}", full(base), full(&other.name));
+            let symbol = format!("{} e {}", base, other.name);
             return vec![Chord {
                 root: bass,
                 bass,

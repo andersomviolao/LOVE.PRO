@@ -16,6 +16,19 @@ test("Posições do violão",()=>{
   assert.equal(H.analyze([55,52,60])[0].symbol,"C/E");
   assert.equal(H.analyze([48,52,55,59])[0].title,"Dó maior com sétima maior");
 });
+test("Duas notas distintas formam um intervalo ou uma quinta justa com cifra",()=>{
+  const [tritone]=H.analyze(notes("3xx023"));
+  assert.equal(tritone.interval,true);
+  assert.equal(tritone.symbol,"G e Db");
+  assert.equal(tritone.title,"Intervalo de Sol a Ré bemol");
+  assert.equal(tritone.tones[1].description,"quinta diminuta");
+  for(let bass=48;bass<60;bass++) for(let distance=1;distance<12;distance++){
+    const [result]=H.analyze([bass+12,bass,bass+distance]);
+    assert.equal(result.interval??false,distance!==7);
+    const [low,high]=result.tones;
+    assert.equal(result.symbol,distance===7?low.name+"5":low.name+" e "+high.name);
+  }
+});
 test("Extensões e alterações em doze tonalidades",()=>{
   const examples={
     "7(b9)":[4,10,13],"7(#9)":[4,10,15], "7(#5)":[4,8,10], "7(b5)":[4,6,10],

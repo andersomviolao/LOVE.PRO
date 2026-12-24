@@ -77,6 +77,8 @@ Toque uma corda por vez. O afinador é cromático, com referência Lá4 = 440 Hz
 
 ## Como a análise funciona
 
+Quando há duas notas distintas, mesmo repetidas em outras oitavas, o Love mostra o nome do intervalo. Por exemplo, **3 × × 0 2 3** na afinação padrão mostra **Quinta diminuta**, de Sol a Ré bemol. A quinta justa mantém a cifra de duas notas, como **G5** para Sol e Ré.
+
 O programa calcula a altura de cada corda ativa e usa a nota mais grave como baixo. Agrupa notas repetidas em oitavas diferentes e avalia cada nota presente como possível tônica. A classificação pondera a estrutura do acorde, as extensões, os graus ausentes e a posição do baixo. Sem o contexto da música, algumas formações admitem mais de uma cifra. Por exemplo, Dó, Mi, Sol e Lá podem ser C6 ou Am7/C.
 
 As inversões preservam as classes de altura selecionadas. Cada cartão procura uma posição com o baixo indicado, até quatro dedos e até cinco casas consecutivas, considerando a possibilidade de pestana. A busca não avalia o alcance individual da mão. Graus ausentes ficam indisponíveis. Nos diagramas, as seis cordas vão da sexta à primeira, da esquerda para a direita. O baixo aparece em turquesa. Clique no cartão para aplicar a posição ou use seu botão de reprodução para ouvir sem alterar o braço.

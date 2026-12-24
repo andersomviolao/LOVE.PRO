@@ -356,7 +356,7 @@
     };
     $("replaceStep").onclick=()=>{
       modal("Trocar cifra",'<form id="swapForm"><input id="swap" aria-label="Nova cifra" autocomplete="off" maxlength="28"><button class="primary">Aplicar</button></form><p id="swapError"></p>');
-      $("swap").value=analyses[selected].symbol;
+      $("swap").value=analyses[selected].interval?"":analyses[selected].symbol;
       $("swap").select();
       $("swapForm").onsubmit=e=>{
         e.preventDefault();
