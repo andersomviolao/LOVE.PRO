@@ -164,5 +164,5 @@ const Practice=(()=>{
     tuner.onclick=()=>active?stopTuner():startTuner();
     window.addEventListener("pagehide",()=>{stopTuner();stopMetro();});
   }
-  return {detector,reading,measure,connect};
+  return {connect};
 })();

@@ -7,6 +7,8 @@ const target="wasm32-unknown-unknown";
 execFileSync("cargo",["build","--locked","--manifest-path","engine/Cargo.toml","--release","--target",target],{stdio:"inherit"});
 const file=path.join(process.env.CARGO_TARGET_DIR||"engine/target",target,"release/acordes_engine.wasm");
 const encoded=fs.readFileSync(file).toString("base64");
+// O Tauri incorpora todo o dist, inclusive sobras de versões anteriores.
+fs.rmSync("dist",{recursive:true,force:true});
 fs.mkdirSync("dist/src",{recursive:true});
 fs.cpSync("web/assets","dist/assets",{recursive:true});
 fs.copyFileSync("web/index.html","dist/index.html");

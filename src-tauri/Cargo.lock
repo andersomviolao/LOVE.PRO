@@ -4,10 +4,9 @@ version = 4
 
 [[package]]
 name = "acordes"
-version = "1.4.6"
+version = "1.4.7"
 dependencies = [
  "acordes-engine",
- "serde",
  "serde_json",
  "tauri",
  "tauri-build",
@@ -15,7 +14,7 @@ dependencies = [
 
 [[package]]
 name = "acordes-engine"
-version = "1.4.6"
+version = "1.4.7"
 dependencies = [
  "serde",
  "serde_json",

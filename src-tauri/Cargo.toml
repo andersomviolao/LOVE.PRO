@@ -1,6 +1,6 @@
 [package]
 name = "acordes"
-version = "1.4.6"
+version = "1.4.7"
 edition = "2021"
 default-run = "Love"
 
@@ -19,7 +19,6 @@ tauri-build = { version = "2", features = [] }
 acordes-engine = {path = "../engine"}
 tauri = { version = "2", features = [] }
 serde_json = "1"
-serde = { version = "1", features = ["derive"] }
 
 [features]
 default = ["custom-protocol"]

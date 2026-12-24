@@ -151,7 +151,7 @@ const Guitar = (() => {
       while(scheduled<=exact+1.1/beatDuration && (options.loop || scheduled<timeline.length))schedule(scheduled++);
       if(pos>=0 && pos!==shown) {
         shown=pos;
-        show(timeline[pos%timeline.length],pos%timeline.length%options.meter);
+        show(timeline[pos%timeline.length]);
       }
     }
     current.timer=setInterval(tick,30);

@@ -4,9 +4,9 @@ pub mod harmony;
 mod tables;
 pub mod theory;
 use fretboard::{fingers, pitches, positions, transpose};
-use harmony::{analyze, full, hypothesis, note};
+use harmony::{analyze, full, note};
 use serde_json::{from_value, json, Value};
-use theory::{compatible, key, next, parse, scale_info, shape, substitutes};
+use theory::{compatible, next, parse, scale_info, shape, substitutes};
 pub fn dispatch(op: &str, args: Value) -> Result<Value, serde_json::Error> {
     macro_rules! arg {
         ($n:expr) => {
@@ -24,7 +24,6 @@ pub fn dispatch(op: &str, args: Value) -> Result<Value, serde_json::Error> {
         "full" => json!(full(s(0))),
         "scales" => json!(tables::SCALES),
         "analyze" => json!(analyze(vecarg!(0), s(1))),
-        "hypothesis" => json!(hypothesis(vecarg!(0), arg!(1), arg!(2), s(3))),
         "scale" => scale_info(arg!(0), s(1), s(2)),
         "positions" => {
             let all: bool = arg!(4);
@@ -42,7 +41,6 @@ pub fn dispatch(op: &str, args: Value) -> Result<Value, serde_json::Error> {
         "shape" => shape(arg!(0), arg!(1)),
         "scales_for" => json!(compatible(vecarg!(0))),
         "next" => json!(next(vecarg!(0))),
-        "key" => json!(key(vecarg!(0))),
         "subs" => json!(substitutes(&arg!(0), vecarg!(1), arg!(2))),
         "reading" => {
             let (midi, cents) = audio::reading(arg!(0));

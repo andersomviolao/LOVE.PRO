@@ -46,7 +46,6 @@ const Harmony={
   },
   fullName:(s:string)=>rust<string>("full",s),
   analyze:(pitches:number[],style="auto")=>rust<Chord[]>("analyze",pitches,style),
-  hypothesis:(pcs:number[],bass:number,root:number,style="auto")=>rust<Chord>("hypothesis",pcs,bass,root,style),
   scales:Object.fromEntries(rust<[string,string][]>("scales")),
   scale:(root:number,type:string,style="auto")=>rust<ScaleInfo & {symbol:string;title:string}>("scale",root,type,style),
   findShape:(tones:Tone[],bass:number,tuning:Frets,max=24,all=false)=>rust<Frets|Position[]|null>("positions",tones.map(t=>t.pc),bass,tuning,max,all),
@@ -63,7 +62,6 @@ const Theory={
   shape:(s:string|Formula,tuning:Frets)=>rust<Shape|null>("shape",typeof s==="string"?Theory.parse(s):s,tuning),
   compatible:(cs:Chord[])=>rust<ScaleInfo[]>("scales_for",cs.map(summarize)),
   next:(cs:Chord[])=>rust<Suggestion[]>("next",cs.map(summarize)),
-  key:(cs:Chord[])=>rust<ScaleInfo>("key",cs.map(summarize)),
   substitutes:(c:Chord,ctx=[c],index=0)=>rust<Suggestion[]>("subs",summarize(c),ctx.map(summarize),index)
 };
 const MusicAudio={

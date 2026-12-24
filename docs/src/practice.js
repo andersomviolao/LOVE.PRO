@@ -187,5 +187,5 @@ const Practice = (() => {
       stopMetro();
     });
   }
-  return { detector, reading, measure, connect };
+  return { connect };
 })();

@@ -4,7 +4,7 @@
 
 Monte um acorde no braço do violão ou pesquise pela cifra. Explore inversões e escalas, crie progressões e pratique com o afinador e o metrônomo.
 
-**[Versão 1.4.6](https://github.com/andersomviolao/LOVE.PRO/releases/tag/v1.4.6) · 24/12/2026** — A primeira casa fica à direita por padrão. O botão **Progressões** abre e recolhe o editor. Os quatro botões para explorar o acorde ganharam ícones, mais contraste e uma área de toque maior.
+**[Versão 1.4.7](https://github.com/andersomviolao/LOVE.PRO/releases/tag/v1.4.7) · 24/12/2026** — O executável para Windows ficou menor com a remoção de arquivos antigos. A análise musical mantém os resultados da versão anterior nas 2.509 combinações de notas e nas 240 escalas verificadas.
 
 [Primeiros passos](#primeiros-passos) · [Progressões](#progressões) · [Como a análise funciona](#como-a-análise-funciona) · [Compilar e testar](#compilar-e-testar) · [Publicar](#publicar-o-site-e-os-downloads) · [Fontes e licenças](#fontes-e-licenças)
 
@@ -138,6 +138,8 @@ O [repositório LOVE.PRO](https://github.com/andersomviolao/LOVE.PRO) reúne o c
 | [docs/](docs/) | Site pronto para publicação, gerado por [pwa.cjs](pwa.cjs) e versionado no GitHub. |
 | `dist/` e `Love.exe` | Interface gerada por [build.cjs](build.cjs) e executável portátil. Ambos ficam fora do controle de versão. |
 
+Edite a interface em `web/` e as adaptações para celular em `mobile/`. A compilação recria `dist/` do zero para impedir que arquivos antigos entrem no executável. Guarde os arquivos de origem fora dessa pasta. Para atualizar o site, gere `docs/` a partir das fontes.
+
 ## Compilar e testar
 
 Em um novo ambiente Windows x64, instale Git, Node.js com npm, Rust estável via rustup, as ferramentas de C++ do Visual Studio com Windows SDK e o WebView2. Para obter a primeira cópia, execute no PowerShell os comandos abaixo. Se a pasta `LOVE.PRO` já existe, abra o PowerShell nela e prossiga com a instalação das dependências.
@@ -162,6 +164,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\compilar.ps1 -Pwa -Testar
 ```
 
 Para gerar apenas o executável, use o primeiro comando sem `-Testar`. Para exportar apenas o site com as ferramentas disponíveis no PATH, use `npm run pwa`.
+
+O script `compilar.ps1` verifica os tipos antes de compilar e interrompe a geração se o TypeScript detectar variáveis locais ou parâmetros sem uso. Para executar só essa verificação após instalar as dependências, use `npx tsc`.
 
 | Verificação adicional | Comando |
 | --- | --- |

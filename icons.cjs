@@ -30,7 +30,6 @@ if(require.main===module){
     return png;
   });
   fs.writeFileSync("src-tauri/icons/icon.png",icon(512,true));
-  for(const dest of ["src-tauri/icons","web/assets"])
-    fs.writeFileSync(dest+"/icon.ico",Buffer.concat([header,...icons]));
+  fs.writeFileSync("src-tauri/icons/icon.ico",Buffer.concat([header,...icons]));
 }
 module.exports=icon;

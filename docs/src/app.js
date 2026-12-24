@@ -161,7 +161,7 @@ function drawBoard() {
   const frets = widths.map((w, i) => ({ n: start + i, width: 100 * w / total }));
   let end = 0, markup = '<div class="neck">';
   markup += start === 1 ? '<b class="nut"></b>' : '<b class="wire" style="inset-inline-start:0"></b>';
-  for (const { n, width } of frets) {
+  for (const { width } of frets) {
     end += width;
     markup += `<b class="wire" style="inset-inline-start:${end}%"></b>`;
   }

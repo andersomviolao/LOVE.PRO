@@ -46,8 +46,7 @@ const H = Harmony;
 const standard = tunings["Padrão"];
 const demo = {frets:[-1,3,5,4,5,3], tuning:standard, root:null};
 const defaults = {style:"auto", volume:70, delay:0.045, sound:true, intervals:false, flip:true, rightToLeft:true, bpm:90, meter:"4/4"};
-// No desktop, a biblioteca é carregada pelo Tauri antes de criar a janela.
-// Os testes de navegador usam um armazenamento isolado.
+// O bootstrap carrega a biblioteca do Tauri. No navegador, usamos localStorage.
 const libraryData=window.__ACORDES_DATA__;
 function read(key:string,fallback:any) {
   if(libraryData)return libraryData[key]??fallback;
@@ -147,7 +146,7 @@ function drawBoard() {
   const frets = widths.map((w,i)=>({n:start+i, width:100*w/total}));
   let end=0, markup='<div class="neck">';
   markup += start===1 ? '<b class="nut"></b>' : '<b class="wire" style="inset-inline-start:0"></b>';
-  for (const {n,width} of frets) {
+  for (const {width} of frets) {
     end += width;
     markup+=`<b class="wire" style="inset-inline-start:${end}%"></b>`;
   }
